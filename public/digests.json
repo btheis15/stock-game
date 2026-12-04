@@ -7,14 +7,14 @@
         "dataMaturity" : "insufficient",
         "daysOfData" : 0,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:14.647Z"
+        "generatedAt" : "2026-12-04T23:10:12.694Z"
       },
       "1W" : {
         "articleCount" : 0,
         "dataMaturity" : "insufficient",
         "daysOfData" : 0,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:14.647Z"
+        "generatedAt" : "2026-12-04T23:10:12.694Z"
       }
     },
     "cellular-communication-x2rsz" : {
@@ -23,14 +23,14 @@
         "dataMaturity" : "full",
         "daysOfData" : 206,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:14.648Z"
+        "generatedAt" : "2026-12-04T23:10:12.695Z"
       },
       "1W" : {
         "articleCount" : 0,
         "dataMaturity" : "full",
         "daysOfData" : 206,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:14.648Z"
+        "generatedAt" : "2026-12-04T23:10:12.695Z"
       }
     },
     "health-care-oddgl" : {
@@ -39,14 +39,14 @@
         "dataMaturity" : "full",
         "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:14.647Z"
+        "generatedAt" : "2026-12-04T23:10:12.693Z"
       },
       "1W" : {
         "articleCount" : 0,
         "dataMaturity" : "full",
         "daysOfData" : 207,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:14.647Z"
+        "generatedAt" : "2026-12-04T23:10:12.693Z"
       }
     },
     "legacy-auto" : {
@@ -55,14 +55,14 @@
         "dataMaturity" : "full",
         "daysOfData" : 206,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:14.647Z"
+        "generatedAt" : "2026-12-04T23:10:12.693Z"
       },
       "1W" : {
         "articleCount" : 0,
         "dataMaturity" : "full",
         "daysOfData" : 206,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:14.647Z"
+        "generatedAt" : "2026-12-04T23:10:12.693Z"
       }
     },
     "nasdaq-jcost" : {
@@ -71,14 +71,14 @@
         "dataMaturity" : "insufficient",
         "daysOfData" : 0,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:14.647Z"
+        "generatedAt" : "2026-12-04T23:10:12.694Z"
       },
       "1W" : {
         "articleCount" : 0,
         "dataMaturity" : "insufficient",
         "daysOfData" : 0,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:14.647Z"
+        "generatedAt" : "2026-12-04T23:10:12.694Z"
       }
     },
     "spacex-f5tck" : {
@@ -87,14 +87,14 @@
         "dataMaturity" : "insufficient",
         "daysOfData" : 0,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:14.648Z"
+        "generatedAt" : "2026-12-04T23:10:12.695Z"
       },
       "1W" : {
         "articleCount" : 0,
         "dataMaturity" : "insufficient",
         "daysOfData" : 0,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:14.648Z"
+        "generatedAt" : "2026-12-04T23:10:12.695Z"
       }
     },
     "tesla-tgcj7" : {
@@ -103,14 +103,14 @@
         "dataMaturity" : "full",
         "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:14.648Z"
+        "generatedAt" : "2026-12-04T23:10:12.695Z"
       },
       "1W" : {
         "articleCount" : 0,
         "dataMaturity" : "full",
         "daysOfData" : 207,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:14.648Z"
+        "generatedAt" : "2026-12-04T23:10:12.695Z"
       }
     }
   },
@@ -128,66 +128,66 @@
       },
       "daysOfData" : 207,
       "daysRequired" : 1,
-      "digest" : "S [+20.13%] made the day's biggest move — it's held by Rick [-3.86%]. VVOS [-28.57%] swung hardest the other way, a position of Gene [-4.21%]. GM [+3.44%] is worth watching next for Lee [+0.71%].",
-      "digestTemplate" : "S {{S}} made the day's biggest move — it's held by Rick {{user:rick}}. VVOS {{VVOS}} swung hardest the other way, a position of Gene {{user:gene}}. GM {{GM}} is worth watching next for Lee {{user:lee}}.",
-      "generatedAt" : "2026-12-04T23:00:26.372Z",
-      "narrativeGeneratedAt" : "2026-12-04T22:10:10.407Z",
+      "digest" : "S [+20.13%] made the day's biggest move — it's held by Rick [-3.86%]. VVOS [-28.57%] swung hardest the other way, a position of Gene [-4.21%]. MRVL [-7.62%] is worth watching next for Kevin [-6.46%].",
+      "digestTemplate" : "S {{S}} made the day's biggest move — it's held by Rick {{user:rick}}. VVOS {{VVOS}} swung hardest the other way, a position of Gene {{user:gene}}. MRVL {{MRVL}} is worth watching next for Kevin {{user:kevin}}.",
+      "generatedAt" : "2026-12-04T23:10:15.006Z",
+      "narrativeGeneratedAt" : "2026-12-04T23:10:07.570Z",
       "sources" : [
         {
           "date" : "2026-11-30",
-          "link" : "https:\/\/finance.yahoo.com\/technology\/articles\/siemens-automation-chief-silicon-valley-101500580.html?.tsrc=rss",
+          "link" : "https:\/\/stocktwits.com\/news-articles\/markets\/equity\/nasdaq-futures-rise-as-tech-stocks-extend-gains-nvda-skhy-mrvl-sndk-in-focus\/cNR4aSiR9FL?.tsrc=rss",
           "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Siemens’ U.S. automation chief on the exciting ‘greenfield’ era of data centers and factories — and how Silicon Valley has confused the country"
+          "source" : "stocktwits.com",
+          "title" : "Nasdaq Futures Rise As Tech Stocks Extend Gains — NVDA, SKHY, MRVL, SNDK In Focus"
         },
         {
           "date" : "2026-11-30",
-          "link" : "https:\/\/finance.yahoo.com\/economy\/policy\/articles\/u-tariff-wall-stay-ing-081712679.html?.tsrc=rss",
+          "link" : "https:\/\/stocktwits.com\/news-articles\/markets\/equity\/jensen-huang-s-congress-hearings-reports-from-marvell-and-salesforce-to-keep-ai-investors-busy-this-week\/cNR45u1R9FG?.tsrc=rss",
           "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Is the U.S. tariff wall here to stay? ING weighs in"
+          "source" : "stocktwits.com",
+          "title" : "Jensen Huang’s Congress Hearings, Reports From Marvell And Salesforce To Keep AI Investors Busy This Week"
         },
         {
-          "date" : "2026-12-01",
-          "link" : "https:\/\/www.trefis.com\/stock\/gm\/articles\/630136\/could-gm-be-the-value-stock-your-portfolio-needs\/2026-12-01?.tsrc=rss",
+          "date" : "2026-11-30",
+          "link" : "https:\/\/www.tikr.com\/blog\/marvells-worst-november-since-2000-is-lumentums-problem-heres-the-number-that-matters?ref=yahoofinance&tlnk=yf-261129-jwrwj7wg&.tsrc=rss",
           "score" : 8,
-          "source" : "trefis.com",
-          "title" : "Could GM Be The Value Stock Your Portfolio Needs?"
+          "source" : "tikr.com",
+          "title" : "Marvell’s Worst November Since 2000 Is Lumentum’s Problem. Here’s the Number That Matters"
         },
         {
-          "date" : "2026-12-01",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/moody-affirms-gm-baa2-rating-211022050.html?.tsrc=rss",
+          "date" : "2026-11-30",
+          "link" : "https:\/\/stocktwits.com\/news-articles\/markets\/equity\/what-to-expect-markets-this-week-nov-29-2026\/cNR5bmkR9n1?.tsrc=rss",
           "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Moody’s affirms GM’s Baa2 rating, revises outlook to positive on profit trajectory"
+          "source" : "stocktwits.com",
+          "title" : "What To Expect In Markets This Week: MRVL, OKTA, MDB, CRM, AI Earnings, Jobs Report And More"
         },
         {
-          "date" : "2026-12-01",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/fords-software-parts-businesses-drive-122700131.html?.tsrc=rss",
-          "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Can Ford's Software and Parts Businesses Drive Future Growth?"
-        },
-        {
-          "date" : "2026-12-02",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/sector-consumer-stocks-rise-afternoon-183944770.html?.tsrc=rss",
-          "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Sector Update: Consumer Stocks Rise in Afternoon Trading"
-        },
-        {
-          "date" : "2026-12-02",
-          "link" : "https:\/\/finance.yahoo.com\/media-advertising\/articles\/fluent-adds-leaders-across-retail-150000723.html?.tsrc=rss",
-          "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Fluent Adds Leaders Across Retail and AdTech to Commerce Media Board of Advisors"
-        },
-        {
-          "date" : "2026-12-02",
-          "link" : "https:\/\/247wallst.com\/investing\/2026\/12\/02\/mp-materials-is-still-down-19-this-year-can-mp-stock-get-back-to-70-in-2027\/?.tsrc=rss",
+          "date" : "2026-11-30",
+          "link" : "https:\/\/247wallst.com\/investing\/2026\/11\/28\/marvell-stock-heads-into-tuesdays-earnings-on-pace-for-its-worst-november-since-2000\/?.tsrc=rss",
           "score" : 8,
           "source" : "247wallst.com",
-          "title" : "MP Materials Is Still Down 19% This Year. Can MP Stock Get Back to $70 in 2027?"
+          "title" : "Marvell Stock Heads Into Tuesday’s Earnings on Pace for Its Worst November Since 2000"
+        },
+        {
+          "date" : "2026-11-30",
+          "link" : "https:\/\/finance.yahoo.com\/m\/6c7a7ac0-e966-3020-a442-28fa1e2ca2f0\/why-spacex-stock-is-missing.html?.tsrc=rss",
+          "score" : 8,
+          "source" : "Yahoo Finance",
+          "title" : "Why SpaceX Stock Is Missing Out On the AI Rebound"
+        },
+        {
+          "date" : "2026-11-30",
+          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/five-things-watch-markets-week-104009127.html?.tsrc=rss",
+          "score" : 8,
+          "source" : "Yahoo Finance",
+          "title" : "Five things to watch in markets in the week ahead"
+        },
+        {
+          "date" : "2026-11-30",
+          "link" : "https:\/\/www.barchart.com\/story\/news\/9049495\/rate-hike-bets-nvidia-testimony-and-other-key-things-to-watch-this-week?.tsrc=rss",
+          "score" : 8,
+          "source" : "barchart.com",
+          "title" : "Rate Hike Bets, Nvidia Testimony and Other Key Things to Watch this Week"
         }
       ]
     },
@@ -204,66 +204,66 @@
       },
       "daysOfData" : 207,
       "daysRequired" : 1,
-      "digest" : "S [+35.76%] made the month's biggest move — it's held by Rick [-0.04%]. VVOS [-81.98%] swung hardest the other way, a position of Gene [-2.46%]. GM [-8.70%] is worth watching next for Lee [-2.80%].",
-      "digestTemplate" : "S {{S}} made the month's biggest move — it's held by Rick {{user:rick}}. VVOS {{VVOS}} swung hardest the other way, a position of Gene {{user:gene}}. GM {{GM}} is worth watching next for Lee {{user:lee}}.",
-      "generatedAt" : "2026-12-04T23:00:26.372Z",
-      "narrativeGeneratedAt" : "2026-12-04T22:10:10.407Z",
+      "digest" : "S [+35.76%] made the month's biggest move — it's held by Rick [-0.04%]. VVOS [-81.98%] swung hardest the other way, a position of Gene [-2.46%]. PFE [-6.27%] is worth watching next for Lee [-2.80%].",
+      "digestTemplate" : "S {{S}} made the month's biggest move — it's held by Rick {{user:rick}}. VVOS {{VVOS}} swung hardest the other way, a position of Gene {{user:gene}}. PFE {{PFE}} is worth watching next for Lee {{user:lee}}.",
+      "generatedAt" : "2026-12-04T23:10:15.006Z",
+      "narrativeGeneratedAt" : "2026-12-04T23:10:07.570Z",
       "sources" : [
         {
           "date" : "2026-11-05",
-          "link" : "https:\/\/www.tikr.com\/blog\/general-motors-gains-12-in-a-week-to-a-52-week-high-is-there-room-to-run?ref=yahoofinance&tlnk=yf-261105-qmxxwphq&.tsrc=rss",
+          "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/pfizer-pfe-q3-earnings-rebuild-021004804.html?.tsrc=rss",
+          "score" : 8,
+          "source" : "Yahoo Finance",
+          "title" : "Pfizer (PFE) Q3 Earnings Rebuild Confidence As New Drugs Gain Ground"
+        },
+        {
+          "date" : "2026-11-05",
+          "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/missed-pfizers-run-holders-saw-001830506.html?.tsrc=rss",
+          "score" : 8,
+          "source" : "Yahoo Finance",
+          "title" : "Missed Out On Pfizer's Run? Here Is What Holders Saw"
+        },
+        {
+          "date" : "2026-11-05",
+          "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/pfizer-just-raised-guidance-bigger-170809403.html?.tsrc=rss",
+          "score" : 8,
+          "source" : "Yahoo Finance",
+          "title" : "Pfizer Just Raised Guidance. The Bigger Test Comes Next"
+        },
+        {
+          "date" : "2026-11-05",
+          "link" : "https:\/\/www.tikr.com\/blog\/moderna-soared-8-on-cancer-data-fridays-report-shows-whether-it-can-afford-the-pipeline?ref=yahoofinance&tlnk=yf-261105-crx4j8gq&.tsrc=rss",
           "score" : 8,
           "source" : "tikr.com",
-          "title" : "General Motors Gains 12% in a Week to a 52-Week High: Is There Room to Run?"
+          "title" : "Moderna Soared 8% on Cancer Data. Friday’s Report Shows Whether It Can Afford the Pipeline"
         },
         {
           "date" : "2026-11-05",
-          "link" : "https:\/\/247wallst.com\/investing\/2026\/11\/04\/spacex-declines-6-tesla-falls-5-as-democratic-sweep-raises-merger-and-regulatory-risks-general-motors-rises-2\/?.tsrc=rss",
+          "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/opko-health-inc-opk-q3-052004442.html?.tsrc=rss",
+          "score" : 8,
+          "source" : "Yahoo Finance",
+          "title" : "OPKO Health Inc (OPK) (Q3 2026) Earnings Call Highlights: Revenue Climbs 16% as LabCorp Deal ..."
+        },
+        {
+          "date" : "2026-11-05",
+          "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/medicus-pharma-host-third-quarter-210500947.html?.tsrc=rss",
+          "score" : 8,
+          "source" : "Yahoo Finance",
+          "title" : "Medicus Pharma to Host Third Quarter 2026 Financial Performance and Business Update Call on November 9, 2026"
+        },
+        {
+          "date" : "2026-11-05",
+          "link" : "https:\/\/247wallst.com\/investing\/2026\/11\/05\/are-your-dividends-safe-4-companies-whose-debt-is-competing-with-the-payout\/?.tsrc=rss",
           "score" : 8,
           "source" : "247wallst.com",
-          "title" : "SpaceX Declines 6%, Tesla Falls 5% as Democratic Sweep Raises Merger and Regulatory Risks; General Motors Rises 2%"
+          "title" : "Are Your Dividends Safe? 4 Companies Whose Debt Is Competing With the Payout"
         },
         {
           "date" : "2026-11-05",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/ford-vs-general-motors-stock-125100886.html?.tsrc=rss",
+          "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/adaptive-biotechnologies-corp-adpt-q3-071447835.html?.tsrc=rss",
           "score" : 8,
           "source" : "Yahoo Finance",
-          "title" : "Ford vs. General Motors: Which Stock Looks Stronger After Q3?"
-        },
-        {
-          "date" : "2026-11-05",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/ford-pro-regain-profitability-momentum-115600189.html?.tsrc=rss",
-          "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Will Ford Pro Regain Its Profitability Momentum After Q3's Decline?"
-        },
-        {
-          "date" : "2026-11-05",
-          "link" : "https:\/\/www.fool.com\/earnings\/takeaways\/2026\/11\/04\/nucor-3-key-takeaways-for-long-term-investors\/?.tsrc=rss",
-          "score" : 8,
-          "source" : "Motley Fool",
-          "title" : "Nucor: 3 Key Takeaways for Long-Term Investors"
-        },
-        {
-          "date" : "2026-11-06",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/general-motors-gm-takes-38-181338861.html?.tsrc=rss",
-          "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "General Motors (GM) Takes 38% Of Thacker Pass In U.S. Lithium Push"
-        },
-        {
-          "date" : "2026-11-06",
-          "link" : "https:\/\/stocktwits.com\/news-articles\/markets\/equity\/citi-loads-up-on-tesla-lucid-and-rivian-in-q3-while-slashing-x-peng-general-motors\/cNG1oswR94W?.tsrc=rss",
-          "score" : 8,
-          "source" : "stocktwits.com",
-          "title" : "Citi Loads Up On Tesla, Lucid And Rivian In Q3 While Slashing XPeng, General Motors"
-        },
-        {
-          "date" : "2026-11-06",
-          "link" : "https:\/\/www.supplychaindive.com\/news\/lear-to-open-automated-factory-as-blueprint-for-global-network\/873888\/?.tsrc=rss",
-          "score" : 8,
-          "source" : "supplychaindive.com",
-          "title" : "Lear to open automated factory as ‘blueprint’ for global network"
+          "title" : "Adaptive Biotechnologies Corp (ADPT) Q3 2026 Earnings Call Highlights: First Profitable Quarter ..."
         }
       ]
     },
@@ -280,66 +280,66 @@
       },
       "daysOfData" : 207,
       "daysRequired" : 7,
-      "digest" : "S [+26.10%] made the week's biggest move — it's held by Rick [+10.59%]. VVOS [-47.37%] swung hardest the other way, a position of Gene [+5.16%]. AAPL [-3.53%] is worth watching next for Brian [-1.67%] and Lee [-2.53%].",
-      "digestTemplate" : "S {{S}} made the week's biggest move — it's held by Rick {{user:rick}}. VVOS {{VVOS}} swung hardest the other way, a position of Gene {{user:gene}}. AAPL {{AAPL}} is worth watching next for Brian {{user:brian}} and Lee {{user:lee}}.",
-      "generatedAt" : "2026-12-04T23:00:26.372Z",
-      "narrativeGeneratedAt" : "2026-12-04T22:10:10.407Z",
+      "digest" : "S [+26.10%] made the week's biggest move — it's held by Rick [+10.59%]. VVOS [-47.37%] swung hardest the other way, a position of Gene [+5.16%]. UBER [-3.11%] is worth watching next for Brian [-1.67%].",
+      "digestTemplate" : "S {{S}} made the week's biggest move — it's held by Rick {{user:rick}}. VVOS {{VVOS}} swung hardest the other way, a position of Gene {{user:gene}}. UBER {{UBER}} is worth watching next for Brian {{user:brian}}.",
+      "generatedAt" : "2026-12-04T23:10:15.006Z",
+      "narrativeGeneratedAt" : "2026-12-04T23:10:07.570Z",
       "sources" : [
         {
           "date" : "2026-11-25",
-          "link" : "https:\/\/www.trefis.com\/stock\/aapl\/articles\/628917\/does-apple-s-new-silence-mean-you-should-worry\/2026-11-25?.tsrc=rss",
-          "score" : 8,
-          "source" : "trefis.com",
-          "title" : "Does Apple's New Silence Mean You Should Worry?"
-        },
-        {
-          "date" : "2026-11-25",
-          "link" : "https:\/\/www.trefis.com\/stock\/mu\/articles\/628762\/is-micron-s-record-margin-squeezing-apple-and-hp\/2026-11-25?.tsrc=rss",
-          "score" : 8,
-          "source" : "trefis.com",
-          "title" : "Is Micron's Record Margin Squeezing Apple And HP?"
-        },
-        {
-          "date" : "2026-11-25",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/direxion-daily-technology-bull-3x-110437163.html?.tsrc=rss",
+          "link" : "https:\/\/finance.yahoo.com\/video\/nvidia-is-cheap-on-paper-so-why-wont-the-market-buy-it-192215326.html?.tsrc=rss",
           "score" : 8,
           "source" : "Yahoo Finance",
-          "title" : "What Direxion Daily Technology Bull 3X ETF (TECL) Sold: Apple Leads on Monday"
+          "title" : "Nvidia is cheap on paper, so why won't the market buy it?"
         },
         {
           "date" : "2026-11-25",
-          "link" : "https:\/\/finance.yahoo.com\/technology\/articles\/market-chatter-trump-preside-over-130436480.html?.tsrc=rss",
+          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/anthony-scaramucci-told-uber-founders-190006039.html?.tsrc=rss",
           "score" : 8,
           "source" : "Yahoo Finance",
-          "title" : "Market Chatter: Trump to Preside Over Taiwan Semiconductor Plant Expansion Ceremony in Arizona"
+          "title" : "Anthony Scaramucci Told Uber’s Founders to ‘Get The Hell Out of My Office’ Before Passing On $500,000 Investment: ‘I Totally Missed It’"
         },
         {
           "date" : "2026-11-25",
-          "link" : "https:\/\/www.tikr.com\/blog\/xiaomis-memory-squeezed-phone-sales-are-bad-news-for-qualcomm-heres-the-number-that-matters?ref=yahoofinance&tlnk=yf-261125-m6342pj2&.tsrc=rss",
+          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/ubers-expansion-auto-parts-delivery-160300266.html?.tsrc=rss",
+          "score" : 8,
+          "source" : "Yahoo Finance",
+          "title" : "Is UBER's Expansion in Auto Parts Delivery Business a Growth Catalyst?"
+        },
+        {
+          "date" : "2026-11-25",
+          "link" : "https:\/\/www.trefis.com\/stock\/uber\/articles\/628770\/do-you-like-cash-consider-uber-stock-2\/2026-11-25?.tsrc=rss",
+          "score" : 8,
+          "source" : "trefis.com",
+          "title" : "Do You Like Cash? Consider Uber Stock"
+        },
+        {
+          "date" : "2026-11-25",
+          "link" : "https:\/\/www.tikr.com\/blog\/lightshed-analyst-rode-teslas-fsd-v15-and-came-away-worried-about-uber?ref=yahoofinance&tlnk=yf-261125-cvxgxfhf&.tsrc=rss",
           "score" : 8,
           "source" : "tikr.com",
-          "title" : "Xiaomi’s Memory-Squeezed Phone Sales Are Bad News for Qualcomm. Here’s the Number That Matters"
+          "title" : "LightShed Analyst Rode Tesla’s FSD v15 and “Came Away Worried About Uber”"
         },
         {
           "date" : "2026-11-25",
-          "link" : "https:\/\/finance.yahoo.com\/video\/is-the-market-experiencing-a-dead-cat-bounce-212704552.html?.tsrc=rss",
+          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/lucid-lcid-stock-still-trades-181300700.html?.tsrc=rss",
           "score" : 8,
           "source" : "Yahoo Finance",
-          "title" : "Is the market experiencing a 'dead cat' bounce?"
+          "title" : "Lucid (LCID) Stock Still Trades At A Premium Following A 99% Slide"
         },
         {
           "date" : "2026-11-25",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/crypto\/articles\/apple-aapl-pushes-back-24-211147818.html?.tsrc=rss",
+          "link" : "https:\/\/www.tikr.com\/blog\/bernsteins-250-target-says-doordashs-selloff-went-too-far?ref=yahoofinance&tlnk=yf-261125-vv699fp3&.tsrc=rss",
           "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Apple (AAPL) Pushes Back As 24 7 Tokenized Shares Trading Opens"
+          "source" : "tikr.com",
+          "title" : "Bernstein’s $250 Target Says DoorDash’s Selloff Went Too Far"
         },
         {
           "date" : "2026-11-25",
-          "link" : "https:\/\/finance.yahoo.com\/m\/fed0ba1a-1835-3234-b475-4ad6bcc3e25d\/chips-and-iphones-are-safe.html?.tsrc=rss",
+          "link" : "https:\/\/www.trefis.com\/stock\/ant\/articles\/628732\/anthropic-below-its-ipo-price-do-giants-come-back\/2026-11-25?.tsrc=rss",
           "score" : 8,
-          "source" : "Yahoo Finance",
-          "title" : "Chips and iPhones Are Safe From New Tariffs. Here’s What Isn’t."
+          "source" : "trefis.com",
+          "title" : "Anthropic Below Its IPO Price: Do Giants Come Back?"
         }
       ]
     },
@@ -356,65 +356,65 @@
       },
       "daysOfData" : 207,
       "daysRequired" : 1,
-      "digest" : "S [+146.64%] made the year's biggest move — it's held by Rick [+6.93%]. VVOS [-98.67%] swung hardest the other way, a position of Gene [-25.40%]. GM [+1.31%] is worth watching next for Lee [-4.62%].",
-      "generatedAt" : "2026-12-04T22:10:10.407Z",
-      "narrativeGeneratedAt" : "2026-12-04T22:10:10.407Z",
+      "digest" : "S [+146.64%] made the year's biggest move — it's held by Rick [+6.93%]. VVOS [-98.67%] swung hardest the other way, a position of Gene [-25.40%]. MRVL [+104.70%] is worth watching next for Kevin [+17.68%].",
+      "generatedAt" : "2026-12-04T23:10:07.570Z",
+      "narrativeGeneratedAt" : "2026-12-04T23:10:07.570Z",
       "sources" : [
         {
-          "date" : "2026-05-22",
-          "link" : "https:\/\/247wallst.com\/investing\/2026\/05\/18\/ford-rises-6-easily-outpaces-general-motors-and-tesla\/?.tsrc=rss",
-          "score" : 10,
-          "source" : "247wallst.com",
-          "title" : "Ford Rises 6%, Easily Outpaces General Motors and Tesla"
-        },
-        {
-          "date" : "2026-06-29",
-          "link" : "https:\/\/www.fool.com\/investing\/2026\/06\/28\/stock-doubled-value-reasons-keep-soaring-gm\/?.tsrc=rss",
-          "score" : 10,
-          "source" : "Motley Fool",
-          "title" : "1 Stock That's More Than Doubled in 3 Years, and 3 Reasons It Will Keep Soaring"
-        },
-        {
-          "date" : "2026-05-21",
-          "link" : "https:\/\/beincrypto.com\/trump-2b-quantum-bet-nine-firms\/?.tsrc=rss",
-          "score" : 10,
-          "source" : "beincrypto.com",
-          "title" : "Donald Trump Announces $2 Billion Quantum Initiative for 9 Firms"
-        },
-        {
-          "date" : "2026-06-04",
-          "link" : "https:\/\/finance.yahoo.com\/sectors\/technology\/articles\/keysight-expands-photonics-design-ecosystem-150000275.html?.tsrc=rss",
+          "date" : "2026-06-02",
+          "link" : "https:\/\/finance.yahoo.com\/m\/e9a1df49-5d6a-3354-98ff-6a1e7c41f5e4\/stock-market-today%3A-dow-falls.html?.tsrc=rss",
           "score" : 10,
           "source" : "Yahoo Finance",
-          "title" : "Keysight Expands Photonics Design Ecosystem with GlobalFoundries PDK"
+          "title" : "Stock Market Today: Dow Falls With U.S.-Iran Talks 'Continuing'; AI Name Marvell Tech Soars By 19% (Live Coverage)"
         },
         {
-          "date" : "2026-05-19",
-          "link" : "https:\/\/www.trefis.com\/articles\/599646\/can-nuscale-power-stock-grow-10x\/2026-05-18?.tsrc=rss",
+          "date" : "2026-06-02",
+          "link" : "https:\/\/finance.yahoo.com\/m\/d1f0ef6b-49fd-3041-8155-4734e0d3fd27\/hpe%2C-marvell%2C-oracle%2C-google%2C.html?.tsrc=rss",
           "score" : 10,
-          "source" : "trefis.com",
-          "title" : "Can NuScale Power Stock Grow 10x?"
+          "source" : "Yahoo Finance",
+          "title" : "HPE, Marvell, Oracle, Google, and These Stocks Explain Today’s Market"
+        },
+        {
+          "date" : "2026-06-03",
+          "link" : "https:\/\/finance.yahoo.com\/m\/dff80836-a338-3d49-b526-1bc0a9e4f8e0\/marvell-stock-surges-again..html?.tsrc=rss",
+          "score" : 10,
+          "source" : "Yahoo Finance",
+          "title" : "Marvell Stock Surges Again. This Could Be the Next Big Catalyst."
+        },
+        {
+          "date" : "2026-06-05",
+          "link" : "https:\/\/www.barchart.com\/story\/news\/2306762\/why-coherent-is-a-top-optical-networking-stock-to-buy-now?.tsrc=rss",
+          "score" : 10,
+          "source" : "barchart.com",
+          "title" : "Why Coherent Is a Top Optical Networking Stock to Buy Now"
+        },
+        {
+          "date" : "2026-06-09",
+          "link" : "https:\/\/www.barchart.com\/story\/news\/2364143\/mrvl-stock-alert-marvell-technologies-to-join-s-p-500?.tsrc=rss",
+          "score" : 10,
+          "source" : "barchart.com",
+          "title" : "MRVL Stock Alert: Marvell Technologies to Join S&P 500"
+        },
+        {
+          "date" : "2026-06-15",
+          "link" : "https:\/\/www.fool.com\/investing\/2026\/06\/14\/why-marvell-technology-stock-surged-this-week\/?.tsrc=rss",
+          "score" : 10,
+          "source" : "Motley Fool",
+          "title" : "Why Marvell Technology Stock Surged This Week"
         },
         {
           "date" : "2026-05-13",
-          "link" : "https:\/\/www.fool.com\/investing\/2026\/05\/13\/heres-why-stock-is-a-buy-before-date\/?.tsrc=rss",
+          "link" : "https:\/\/www.fool.com\/investing\/2026\/05\/11\/how-buying-nuscale-power-stock-today-could-10x-you\/?.tsrc=rss",
           "score" : 10,
           "source" : "Motley Fool",
-          "title" : "Here's Why Tesla Stock Is a Buy Before 2031"
+          "title" : "How Buying NuScale Power Stock Today Could 10X Your Net Worth"
         },
         {
-          "date" : "2026-05-13",
-          "link" : "https:\/\/finance.yahoo.com\/news\/us-equity-futures-mixed-nvidia-121130581.html?.tsrc=rss",
+          "date" : "2026-06-02",
+          "link" : "https:\/\/www.fool.com\/investing\/2026\/06\/01\/nuscale-is-on-sale-could-this-be-the-buy-that\/?.tsrc=rss",
           "score" : 10,
-          "source" : "Yahoo Finance",
-          "title" : "US Equity Futures Mixed as Nvidia Stock Rises Ahead of Crucial US-China Meeting"
-        },
-        {
-          "date" : "2026-05-11",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/qualcomm-stock-just-doubled-breakout-193600970.html?.tsrc=rss",
-          "score" : 10,
-          "source" : "Yahoo Finance",
-          "title" : "Qualcomm Stock Just Doubled: Breakout or Blow-Off?"
+          "source" : "Motley Fool",
+          "title" : "NuScale Power Is on Sale. Could This Be the Buy That Sets You Up for Life?"
         }
       ]
     },
@@ -423,7 +423,7 @@
       "anchorDrag" : "VVOS",
       "anchorMover" : "ZS",
       "articleCount" : 15,
-      "avgRelevanceScore" : 8.8,
+      "avgRelevanceScore" : 8.866666666666667,
       "dataMaturity" : "full",
       "dateRange" : {
         "from" : "2026-09-04",
@@ -432,50 +432,29 @@
       "daysOfData" : 207,
       "daysRequired" : 1,
       "digest" : "ZS [+74.88%] made the quarter's biggest move — it's held by Kevin [-17.50%]. VVOS [-89.25%] swung hardest the other way, a position of Gene [-25.59%]. AAPL [+8.09%] is worth watching next for Brian [-13.17%] and Lee [+3.42%].",
-      "generatedAt" : "2026-12-04T22:10:10.407Z",
-      "narrativeGeneratedAt" : "2026-12-04T22:10:10.407Z",
+      "generatedAt" : "2026-12-04T23:10:07.570Z",
+      "narrativeGeneratedAt" : "2026-12-04T23:10:07.570Z",
       "sources" : [
         {
           "date" : "2026-09-07",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/keybanc-warns-apple-iphone-18-173545777.html?.tsrc=rss",
+          "link" : "https:\/\/247wallst.com\/investing\/2026\/09\/06\/forget-starlink-japans-1-billion-bluebird-play-makes-asts-the-national-satellite-os\/?.tsrc=rss",
           "score" : 9,
-          "source" : "Yahoo Finance",
-          "title" : "KeyBanc warns Apple’s iPhone 18 launch may be a negative catalyst for shares"
+          "source" : "247wallst.com",
+          "title" : "Forget Starlink? Japan’s $1 Billion BlueBird Play Makes ASTS the National Satellite OS"
         },
         {
           "date" : "2026-09-07",
-          "link" : "https:\/\/www.barchart.com\/story\/news\/4467453\/apple-stock-september-surprise-could-be-bigger-than-a-new-iphone?.tsrc=rss",
+          "link" : "https:\/\/www.marketbeat.com\/articles\/defying-gravity-space-stocks-reach-escape-velocity\/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
           "score" : 9,
-          "source" : "barchart.com",
-          "title" : "Apple Stock: September Surprise Could Be Bigger Than a New iPhone"
+          "source" : "marketbeat.com",
+          "title" : "Defying Gravity: Space Stocks Reach Escape Velocity"
         },
         {
-          "date" : "2026-09-14",
-          "link" : "https:\/\/www.fool.com\/investing\/2026\/09\/14\/tim-cook-purchase-488-sp-500-companies-with-879-billion-he-bought-something-changed-apple-fortune-forever\/?.tsrc=rss",
-          "score" : 9,
-          "source" : "Motley Fool",
-          "title" : "Tim Cook Could Have Purchased Any of 488 S&P 500 Companies With $879 Billion. Instead, He Bought Something That Changed Apple's Fortune Forever."
-        },
-        {
-          "date" : "2026-09-11",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/strong-sell-stocks-september-11th-064800061.html?.tsrc=rss",
+          "date" : "2026-09-17",
+          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/tesla-gains-over-2-cybercab-203412694.html?.tsrc=rss",
           "score" : 9,
           "source" : "Yahoo Finance",
-          "title" : "New Strong Sell Stocks for September 11th"
-        },
-        {
-          "date" : "2026-09-11",
-          "link" : "https:\/\/www.proactiveinvestors.com\/companies\/news\/1098457\/oklo-shares-slide-after-company-launches-new-1b-stock-offering-1098457.html?.tsrc=rss",
-          "score" : 9,
-          "source" : "proactiveinvestors.com",
-          "title" : "Oklo shares slide after company launches new $1B stock offering"
-        },
-        {
-          "date" : "2026-09-11",
-          "link" : "https:\/\/stocktwits.com\/news-articles\/markets\/equity\/oklo-stock-declines-following-launch-of-1-b-share-sale-program\/cZtX1oIRBGA?.tsrc=rss",
-          "score" : 9,
-          "source" : "stocktwits.com",
-          "title" : "Oklo Stock Declines Following Launch Of $1B Share-Sale Program"
+          "title" : "Tesla Gains Over 2% as Cybercab Faces a September 30 Compliance Test"
         },
         {
           "date" : "2026-09-09",
@@ -490,6 +469,27 @@
           "score" : 9,
           "source" : "Motley Fool",
           "title" : "Anthropic Has Committed More Than $100 Billion to AWS, and Its Prospectus Could Reveal More Details About This Contract"
+        },
+        {
+          "date" : "2026-09-14",
+          "link" : "https:\/\/www.fool.com\/investing\/2026\/09\/13\/jeff-bezos-built-amazon-into-a-18-trillion-company\/?.tsrc=rss",
+          "score" : 9,
+          "source" : "Motley Fool",
+          "title" : "Jeff Bezos Built Amazon Into a $1.8 Trillion Company. Here's How Andy Jassy Is Making It Worth Even More."
+        },
+        {
+          "date" : "2026-09-07",
+          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/keybanc-warns-apple-iphone-18-173545777.html?.tsrc=rss",
+          "score" : 9,
+          "source" : "Yahoo Finance",
+          "title" : "KeyBanc warns Apple’s iPhone 18 launch may be a negative catalyst for shares"
+        },
+        {
+          "date" : "2026-09-07",
+          "link" : "https:\/\/www.barchart.com\/story\/news\/4467453\/apple-stock-september-surprise-could-be-bigger-than-a-new-iphone?.tsrc=rss",
+          "score" : 9,
+          "source" : "barchart.com",
+          "title" : "Apple Stock: September Surprise Could Be Bigger Than a New iPhone"
         }
       ]
     },
@@ -506,70 +506,70 @@
       },
       "daysOfData" : 207,
       "daysRequired" : 1,
-      "digest" : "S [+146.64%] made the game's biggest move — it's held by Rick [+6.93%]. VVOS [-98.67%] swung hardest the other way, a position of Gene [-25.40%]. GM [+1.31%] is worth watching next for Lee [-4.62%].",
-      "generatedAt" : "2026-12-04T22:10:10.407Z",
-      "narrativeGeneratedAt" : "2026-12-04T22:10:10.407Z",
+      "digest" : "S [+146.64%] made the game's biggest move — it's held by Rick [+6.93%]. VVOS [-98.67%] swung hardest the other way, a position of Gene [-25.40%]. UBER [-14.16%] is worth watching next for Brian [-18.93%].",
+      "generatedAt" : "2026-12-04T23:10:07.570Z",
+      "narrativeGeneratedAt" : "2026-12-04T23:10:07.570Z",
       "sources" : [
         {
-          "date" : "2026-05-22",
-          "link" : "https:\/\/247wallst.com\/investing\/2026\/05\/18\/ford-rises-6-easily-outpaces-general-motors-and-tesla\/?.tsrc=rss",
-          "score" : 10,
-          "source" : "247wallst.com",
-          "title" : "Ford Rises 6%, Easily Outpaces General Motors and Tesla"
-        },
-        {
-          "date" : "2026-06-29",
-          "link" : "https:\/\/www.fool.com\/investing\/2026\/06\/28\/stock-doubled-value-reasons-keep-soaring-gm\/?.tsrc=rss",
+          "date" : "2026-05-29",
+          "link" : "https:\/\/www.fool.com\/coverage\/better-buy\/2026\/05\/28\/progressive-vs-lemonade-which-financial-stock-is-a-better-buy-in-2026\/?.tsrc=rss",
           "score" : 10,
           "source" : "Motley Fool",
-          "title" : "1 Stock That's More Than Doubled in 3 Years, and 3 Reasons It Will Keep Soaring"
+          "title" : "Progressive vs. Lemonade: Which Financial Stock Is a Better Buy in 2026?"
         },
         {
-          "date" : "2026-05-21",
-          "link" : "https:\/\/beincrypto.com\/trump-2b-quantum-bet-nine-firms\/?.tsrc=rss",
+          "date" : "2026-06-03",
+          "link" : "https:\/\/stocktwits.com\/news-articles\/markets\/equity\/s-and-p-500-nasdaq-dow-rise-to-record-highs-as-strong-tech-gains-outpower-us-iran-war-uncertainty-msft-uber-mrvl-hpe-mstr-stocks-in-focus\/cZ00XX8ReDS?.tsrc=rss",
           "score" : 10,
-          "source" : "beincrypto.com",
-          "title" : "Donald Trump Announces $2 Billion Quantum Initiative for 9 Firms"
+          "source" : "stocktwits.com",
+          "title" : "S&P 500, Nasdaq, Dow Rise To Record Highs As Strong Tech Gains Outpower US-Iran War Uncertainty — MSFT, UBER, MRVL, HPE, MSTR Stocks In Focus"
+        },
+        {
+          "date" : "2026-06-03",
+          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/waymos-solution-cutting-ride-short-003118507.html?.tsrc=rss",
+          "score" : 10,
+          "source" : "Yahoo Finance",
+          "title" : "Waymo's Solution After Cutting A Ride Short? Take Uber Or Lyft: Report"
         },
         {
           "date" : "2026-06-04",
-          "link" : "https:\/\/finance.yahoo.com\/sectors\/technology\/articles\/keysight-expands-photonics-design-ecosystem-150000275.html?.tsrc=rss",
+          "link" : "https:\/\/www.just-auto.com\/news\/uber-reportedly-commits-500m-nuro\/?.tsrc=rss",
+          "score" : 10,
+          "source" : "just-auto.com",
+          "title" : "Uber reportedly commits $500m to robotaxi startup Nuro"
+        },
+        {
+          "date" : "2026-06-05",
+          "link" : "https:\/\/qz.com\/uber-nuro-self-driving-investment-500-million-060426?.tsrc=rss",
+          "score" : 10,
+          "source" : "qz.com",
+          "title" : "Uber commits nearly $500 million to Nuro robotaxi startup"
+        },
+        {
+          "date" : "2026-06-09",
+          "link" : "https:\/\/247wallst.com\/investing\/2026\/06\/08\/openai-gets-kneecapped-by-a-major-investor-at-the-worst-possible-moment\/?.tsrc=rss",
+          "score" : 10,
+          "source" : "247wallst.com",
+          "title" : "OpenAI Gets Kneecapped by a Major Investor at the Worst Possible Moment"
+        },
+        {
+          "date" : "2026-07-15",
+          "link" : "https:\/\/finance.yahoo.com\/m\/f0c2c6f1-78da-3b8f-a666-2f5c96abeecd\/uber-in-%27advanced%27-talks-to.html?.tsrc=rss",
           "score" : 10,
           "source" : "Yahoo Finance",
-          "title" : "Keysight Expands Photonics Design Ecosystem with GlobalFoundries PDK"
+          "title" : "Uber In 'Advanced' Talks To Acquire Delivery Hero"
         },
         {
-          "date" : "2026-05-19",
-          "link" : "https:\/\/www.trefis.com\/articles\/599646\/can-nuscale-power-stock-grow-10x\/2026-05-18?.tsrc=rss",
+          "date" : "2026-07-15",
+          "link" : "https:\/\/www.proactiveinvestors.com\/companies\/news\/1095430\/uber-reportedly-in-advanced-talks-to-acquire-delivery-hero-1095430.html?.tsrc=rss",
           "score" : 10,
-          "source" : "trefis.com",
-          "title" : "Can NuScale Power Stock Grow 10x?"
-        },
-        {
-          "date" : "2026-05-13",
-          "link" : "https:\/\/www.fool.com\/investing\/2026\/05\/13\/heres-why-stock-is-a-buy-before-date\/?.tsrc=rss",
-          "score" : 10,
-          "source" : "Motley Fool",
-          "title" : "Here's Why Tesla Stock Is a Buy Before 2031"
-        },
-        {
-          "date" : "2026-05-13",
-          "link" : "https:\/\/finance.yahoo.com\/news\/us-equity-futures-mixed-nvidia-121130581.html?.tsrc=rss",
-          "score" : 10,
-          "source" : "Yahoo Finance",
-          "title" : "US Equity Futures Mixed as Nvidia Stock Rises Ahead of Crucial US-China Meeting"
-        },
-        {
-          "date" : "2026-05-11",
-          "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/qualcomm-stock-just-doubled-breakout-193600970.html?.tsrc=rss",
-          "score" : 10,
-          "source" : "Yahoo Finance",
-          "title" : "Qualcomm Stock Just Doubled: Breakout or Blow-Off?"
+          "source" : "proactiveinvestors.com",
+          "title" : "Uber reportedly in advanced talks to acquire Delivery Hero"
         }
       ]
     }
   },
-  "generatedAt" : "2026-12-04T23:00:26.372Z",
+  "generatedAt" : "2026-12-04T23:10:15.006Z",
   "holdings" : {
     "AAPL" : {
       "1D" : {
@@ -655,7 +655,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, AAPL [-1.04%]’s defining theme was its aggressive push into agentic AI through the WWDC unveiling of a rebuilt Siri co-developed with Google Gemini and upgrades across Apple Intelligence to drive future hardware cycles. The biggest risk that emerged was intensifying regulatory pressure, highlighted by the EU blocking Siri’s AI rollout over interoperability rules and new probes in Italy and India. Despite analyst upgrades early in the month and a confirmed CEO transition with John Ternus replacing Tim Cook on September 1, AAPL stock experienced volatility as skepticism lingered about whether AI advances would immediately boost iPhone demand.",
         "digestTemplate" : "Over the past month, AAPL {{AAPL}}’s defining theme was its aggressive push into agentic AI through the WWDC unveiling of a rebuilt Siri co-developed with Google Gemini and upgrades across Apple Intelligence to drive future hardware cycles. The biggest risk that emerged was intensifying regulatory pressure, highlighted by the EU blocking Siri’s AI rollout over interoperability rules and new probes in Italy and India. Despite analyst upgrades early in the month and a confirmed CEO transition with John Ternus replacing Tim Cook on September 1, AAPL stock experienced volatility as skepticism lingered about whether AI advances would immediately boost iPhone demand.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-25",
@@ -1017,7 +1017,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, AMRZ [-0.63%] has solidified its identity as “The AI Foundation,” a new spin-off emphasizing its emergence and focus on artificial intelligence. The biggest catalyst was the report of a Q4 2025 EBITDA of $779 million on July 1, which reinforced the company’s growing financial stability. Currently, AMRZ is recognized as a distinct entity within a broader corporate framework, with its stock gaining visibility as a leader in the AI sector.",
         "digestTemplate" : "Over the past month, AMRZ {{AMRZ}} has solidified its identity as “The AI Foundation,” a new spin-off emphasizing its emergence and focus on artificial intelligence. The biggest catalyst was the report of a Q4 2025 EBITDA of $779 million on July 1, which reinforced the company’s growing financial stability. Currently, AMRZ is recognized as a distinct entity within a broader corporate framework, with its stock gaining visibility as a leader in the AI sector.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-07-01",
@@ -1344,7 +1344,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, AMZN [-4.33%]’s defining theme was simultaneous expansion in artificial intelligence, cloud infrastructure, and logistics amid record profitability and Fortune 500 leadership. The biggest risk that emerged was escalating regulatory pressure, as the FTC drafted a complaint on advertising practices and EU regulators launched a Digital Markets Act probe into AWS interoperability, compounded by Blue Origin’s New Glenn test failure. By the end of June, AMZN regained its position as the world’s fifth most valuable company after surpassing SpaceX, supported by AWS AI partnerships like the one with PennyMac Financial Services and the Graviton5 processor’s general availability.",
         "digestTemplate" : "Over the past month, AMZN {{AMZN}}’s defining theme was simultaneous expansion in artificial intelligence, cloud infrastructure, and logistics amid record profitability and Fortune 500 leadership. The biggest risk that emerged was escalating regulatory pressure, as the FTC drafted a complaint on advertising practices and EU regulators launched a Digital Markets Act probe into AWS interoperability, compounded by Blue Origin’s New Glenn test failure. By the end of June, AMZN regained its position as the world’s fifth most valuable company after surpassing SpaceX, supported by AWS AI partnerships like the one with PennyMac Financial Services and the Graviton5 processor’s general availability.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-25",
@@ -1622,9 +1622,9 @@
           "from" : "2026-05-11",
           "to" : "2026-09-14"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.157Z",
+        "generatedAt" : "2026-12-04T23:10:13.572Z",
         "sources" : [
           {
             "date" : "2026-05-14",
@@ -1769,7 +1769,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, ASML [-11.56%] (ASML) was defined by AI-driven demand boosting confidence in its EUV lithography tools and market leadership amid strong earnings and upgraded analyst ratings. The biggest catalyst or risk to emerge was the $119 billion TeraFab facility in Texas, highlighted by reports of Elon Musk in direct talks during the week of June 8, bringing both growth potential and governance scrutiny. The stock stands elevated after surging to become Europe’s most valuable during the week of June 1, maintaining momentum through share repurchases in mid-to-late June and BofA raising its price target while the company confirmed it has not shipped EUV tools to China.",
         "digestTemplate" : "Over the past month, ASML {{ASML}} (ASML) was defined by AI-driven demand boosting confidence in its EUV lithography tools and market leadership amid strong earnings and upgraded analyst ratings. The biggest catalyst or risk to emerge was the $119 billion TeraFab facility in Texas, highlighted by reports of Elon Musk in direct talks during the week of June 8, bringing both growth potential and governance scrutiny. The stock stands elevated after surging to become Europe’s most valuable during the week of June 1, maintaining momentum through share repurchases in mid-to-late June and BofA raising its price target while the company confirmed it has not shipped EUV tools to China.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -2194,7 +2194,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, AST SpaceMobile (ASTS [-21.56%]) navigated a defining theme of hardware execution versus operational risk amid sector volatility and competitive pressure from Starlink. The biggest catalyst was the successful June 17 Falcon 9 launch of BlueBird satellites 8, 9, and 10, which reversed prior declines and boosted confidence in network performance after Deutsche Bank’s downgrade and Blue Origin’s New Glenn test explosion. By the end of the period, ASTS stood on stronger bullish footing, reinforced by Zacks initiating an upbeat outlook following the confirmed deployment and ongoing telecom partnership progress.",
         "digestTemplate" : "Over the past month, AST SpaceMobile (ASTS {{ASTS}}) navigated a defining theme of hardware execution versus operational risk amid sector volatility and competitive pressure from Starlink. The biggest catalyst was the successful June 17 Falcon 9 launch of BlueBird satellites 8, 9, and 10, which reversed prior declines and boosted confidence in network performance after Deutsche Bank’s downgrade and Blue Origin’s New Glenn test explosion. By the end of the period, ASTS stood on stronger bullish footing, reinforced by Zacks initiating an upbeat outlook following the confirmed deployment and ongoing telecom partnership progress.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-25",
@@ -2619,7 +2619,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, Broadcom (AVGO [-2.55%]) reinforced its defining theme of rapid AI infrastructure expansion through custom chip demand from Meta, Google, Anthropic, and OpenAI, new broadband and networking silicon, and AI-enabled security initiatives. The biggest risk that emerged was conservative long-term AI guidance despite strong earnings, compounded by Q3 AI revenue guidance falling short of forecasts, while the launch of the AI XPV Platform with Apollo and Blackstone served as a key catalyst. By the end of the period, AVGO stabilized amid growing analyst confidence, including recognition from D.A. Davidson on CNBC as an Intel alternative, following strategic moves like a senior note repurchase and Morningstar’s endorsement of its dividend appeal.",
         "digestTemplate" : "Over the past month, Broadcom (AVGO {{AVGO}}) reinforced its defining theme of rapid AI infrastructure expansion through custom chip demand from Meta, Google, Anthropic, and OpenAI, new broadband and networking silicon, and AI-enabled security initiatives. The biggest risk that emerged was conservative long-term AI guidance despite strong earnings, compounded by Q3 AI revenue guidance falling short of forecasts, while the launch of the AI XPV Platform with Apollo and Blackstone served as a key catalyst. By the end of the period, AVGO stabilized amid growing analyst confidence, including recognition from D.A. Davidson on CNBC as an Intel alternative, following strategic moves like a senior note repurchase and Morningstar’s endorsement of its dividend appeal.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-29",
@@ -3044,7 +3044,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, Coherent Corp. (COHR [+25.22%]) exemplified a shift from sector uncertainty to high-growth momentum in AI optics, driven by expanding infrastructure demand and strategic advancements. The biggest catalyst was the multibillion-dollar AI datacenter partnership with Nvidia, highlighted during Jensen Huang’s Computex keynote that labeled COHR a potential “next trillion-dollar” company and spurred dramatic investor enthusiasm in the first week. After strong earnings, upward guidance, facility expansion plans in Texas supported by CHIPS and Science Act funding, and a quiet final week with no material developments, COHR’s stock stands elevated following sustained analyst confidence despite mid-period volatility.",
         "digestTemplate" : "Over the past month, Coherent Corp. (COHR {{COHR}}) exemplified a shift from sector uncertainty to high-growth momentum in AI optics, driven by expanding infrastructure demand and strategic advancements. The biggest catalyst was the multibillion-dollar AI datacenter partnership with Nvidia, highlighted during Jensen Huang’s Computex keynote that labeled COHR a potential “next trillion-dollar” company and spurred dramatic investor enthusiasm in the first week. After strong earnings, upward guidance, facility expansion plans in Texas supported by CHIPS and Science Act funding, and a quiet final week with no material developments, COHR’s stock stands elevated following sustained analyst confidence despite mid-period volatility.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-05",
@@ -3469,7 +3469,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, CRDO [-25.09%]’s defining theme was sustained momentum in AI data center connectivity, fueled by record earnings and expanding optical solutions amid strong demand. The biggest catalyst that emerged was the completion of the DustPhotonics acquisition during the week of June 22, enhancing CRDO’s silicon photonics capabilities, while margin and supply chain pressures remained key risks highlighted after Q4 results in the week of June 1. The stock CRDO extended its multi-month rise throughout the period, supported by analyst upgrades including Evercore ISI’s initiation and Mizuho’s reiteration, alongside valuation reassessment against peers.",
         "digestTemplate" : "Over the past month, CRDO {{CRDO}}’s defining theme was sustained momentum in AI data center connectivity, fueled by record earnings and expanding optical solutions amid strong demand. The biggest catalyst that emerged was the completion of the DustPhotonics acquisition during the week of June 22, enhancing CRDO’s silicon photonics capabilities, while margin and supply chain pressures remained key risks highlighted after Q4 results in the week of June 1. The stock CRDO extended its multi-month rise throughout the period, supported by analyst upgrades including Evercore ISI’s initiation and Mizuho’s reiteration, alongside valuation reassessment against peers.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -3894,7 +3894,7 @@
         "daysRequired" : 1,
         "digest" : "The defining theme for CRISPR Therapeutics (CRSP [-10.71%]) over the past month was business continuity amid shifting investor sentiment, with no operational, regulatory, or leadership changes despite ongoing pipeline speculation and competitive analysis against Editas Medicine and Eli Lilly’s VERVE-102. The biggest catalyst that emerged was the mid-June shelf registration filed on June 15, enhancing financial flexibility while execution challenges remain the key risk to performance despite CASGEVY’s commercial presence. As of late June 2026, CRSP stands with stable cash reserves and an approved sickle cell and beta thalassemia treatment, supported by confirmed management participation in upcoming healthcare conferences and sustained analyst coverage.",
         "digestTemplate" : "The defining theme for CRISPR Therapeutics (CRSP {{CRSP}}) over the past month was business continuity amid shifting investor sentiment, with no operational, regulatory, or leadership changes despite ongoing pipeline speculation and competitive analysis against Editas Medicine and Eli Lilly’s VERVE-102. The biggest catalyst that emerged was the mid-June shelf registration filed on June 15, enhancing financial flexibility while execution challenges remain the key risk to performance despite CASGEVY’s commercial presence. As of late June 2026, CRSP stands with stable cash reserves and an approved sickle cell and beta thalassemia treatment, supported by confirmed management participation in upcoming healthcare conferences and sustained analyst coverage.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-25",
@@ -4032,9 +4032,9 @@
           "from" : "2026-05-11",
           "to" : "2026-05-25"
         },
-        "daysOfData" : 191,
+        "daysOfData" : 206,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.675Z",
+        "generatedAt" : "2026-12-04T23:10:14.532Z",
         "sources" : [
           {
             "date" : "2026-05-11",
@@ -4099,68 +4099,68 @@
         "avgRelevanceScore" : 8,
         "dataMaturity" : "full",
         "dateRange" : {
-          "from" : "2026-08-27",
-          "to" : "2026-10-07"
+          "from" : "2026-09-09",
+          "to" : "2026-10-14"
         },
-        "daysOfData" : 191,
+        "daysOfData" : 206,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.675Z",
+        "generatedAt" : "2026-12-04T23:10:14.532Z",
         "sources" : [
-          {
-            "date" : "2026-08-27",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/vertex-pharmaceuticals-15-month-play-133300498.html?.tsrc=rss",
-            "score" : 8,
-            "source" : "Yahoo Finance",
-            "title" : "Vertex Pharmaceuticals Up 15% in a Month: How to Play the Stock"
-          },
-          {
-            "date" : "2026-08-31",
-            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/crispr-therapeutics-presents-phase-1a-143100531.html?.tsrc=rss",
-            "score" : 8,
-            "source" : "Yahoo Finance",
-            "title" : "CRISPR Therapeutics Presents Phase 1a Data for CTX310® Demonstrating Deep and Durable ANGPTL3 Editing, Triglyceride and LDL Lowering at ESC Congress 2026"
-          },
-          {
-            "date" : "2026-09-03",
-            "link" : "https:\/\/www.fool.com\/investing\/2026\/09\/02\/2-reasons-crispr-therapeutics-stock-could-soar-in\/?.tsrc=rss",
-            "score" : 8,
-            "source" : "Motley Fool",
-            "title" : "2 Reasons CRISPR Therapeutics Stock Could Soar in the Final 4 Months of 2026"
-          },
-          {
-            "date" : "2026-09-03",
-            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/crispr-therapeutics-crsp-stock-looks-210811510.html?.tsrc=rss",
-            "score" : 8,
-            "source" : "Yahoo Finance",
-            "title" : "CRISPR Therapeutics (CRSP) Stock Looks Fully Valued As CTX310 Data Impresses"
-          },
-          {
-            "date" : "2026-09-03",
-            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/why-crispr-therapeutics-crsp-7-153005351.html?.tsrc=rss",
-            "score" : 8,
-            "source" : "Yahoo Finance",
-            "title" : "Why Is CRISPR Therapeutics (CRSP) Up 7.1% Since Last Earnings Report?"
-          },
-          {
-            "date" : "2026-09-03",
-            "link" : "https:\/\/www.biopharmadive.com\/news\/autoimmune-cell-therapy-safety-novartis-bristol-kyverna-cabaletta\/829413\/?.tsrc=rss",
-            "score" : 8,
-            "source" : "biopharmadive.com",
-            "title" : "Autoimmune CAR-T faces tough questions after Novartis, Bristol Myers study halts"
-          },
-          {
-            "date" : "2026-09-04",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/why-ultragenyx-rare-6-4-153023367.html?.tsrc=rss",
-            "score" : 8,
-            "source" : "Yahoo Finance",
-            "title" : "Why Is Ultragenyx (RARE) Up 6.4% Since Last Earnings Report?"
-          },
           {
             "date" : "2026-09-09",
             "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/crispr-therapeutics-present-morgan-stanley-123000247.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
             "title" : "CRISPR Therapeutics to Present at the Morgan Stanley 24th Annual Global Healthcare Conference"
+          },
+          {
+            "date" : "2026-09-10",
+            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/rocket-pharmaceuticals-rckt-6-since-153006687.html?.tsrc=rss",
+            "score" : 8,
+            "source" : "Yahoo Finance",
+            "title" : "Rocket Pharmaceuticals (RCKT) Up 6% Since Last Earnings Report: Can It Continue?"
+          },
+          {
+            "date" : "2026-09-14",
+            "link" : "https:\/\/www.fool.com\/coverage\/better-buy\/2026\/09\/11\/amgen-vs-crispr-therapeutics-ag-which-healthcare-stock-is-a-better-buy-in-2026\/?.tsrc=rss",
+            "score" : 8,
+            "source" : "Motley Fool",
+            "title" : "Amgen vs. CRISPR Therapeutics: Which Healthcare Stock Is a Better Buy in 2026?"
+          },
+          {
+            "date" : "2026-09-14",
+            "link" : "https:\/\/www.fool.com\/coverage\/better-buy\/2026\/09\/11\/axsome-therapeutics-vs-crispr-therapeutics-which-healthcare-stock-is-a-better-buy-in-2026\/?.tsrc=rss",
+            "score" : 8,
+            "source" : "Motley Fool",
+            "title" : "Axsome Therapeutics vs. CRISPR Therapeutics: Which Healthcare Stock Is a Better Buy in 2026?"
+          },
+          {
+            "date" : "2026-09-15",
+            "link" : "https:\/\/www.marketbeat.com\/instant-alerts\/event-crispr-therapeutics-eyes-casgevy-growth-year-end-pipeline-catalysts-2026-09-14\/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
+            "score" : 8,
+            "source" : "marketbeat.com",
+            "title" : "CRISPR Therapeutics Eyes CASGEVY Growth, Year-End Pipeline Catalysts"
+          },
+          {
+            "date" : "2026-09-15",
+            "link" : "https:\/\/www.fool.com\/coverage\/better-buy\/2026\/09\/14\/abbvie-vs-crispr-therapeutics-which-healthcare-stock-is-a-better-buy-in-2026\/?.tsrc=rss",
+            "score" : 8,
+            "source" : "Motley Fool",
+            "title" : "AbbVie vs. CRISPR Therapeutics: Which Healthcare Stock Is a Better Buy in 2026?"
+          },
+          {
+            "date" : "2026-09-17",
+            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/crispr-therapeutics-crsp-gains-attention-151124522.html?.tsrc=rss",
+            "score" : 8,
+            "source" : "Yahoo Finance",
+            "title" : "CRISPR Therapeutics (CRSP) Gains Attention As CASGEVY Momentum Builds But Is The Valuation Too Rich"
+          },
+          {
+            "date" : "2026-09-18",
+            "link" : "https:\/\/www.fool.com\/investing\/2026\/09\/17\/where-will-crispr-therapeutics-be-in-10-years-if-g\/?.tsrc=rss",
+            "score" : 8,
+            "source" : "Motley Fool",
+            "title" : "Where Will CRISPR Therapeutics Be in 10 Years if Gene Editing Fulfills Its Promise?"
           }
         ]
       },
@@ -4172,9 +4172,9 @@
           "from" : "2026-05-11",
           "to" : "2026-05-25"
         },
-        "daysOfData" : 191,
+        "daysOfData" : 206,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.675Z",
+        "generatedAt" : "2026-12-04T23:10:14.532Z",
         "sources" : [
           {
             "date" : "2026-05-11",
@@ -4319,7 +4319,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, CoreWeave (CRWV [-0.99%]) reinforced its leadership in AI infrastructure through expanded multi-cloud capabilities, major partnerships, and record performance using NVIDIA technology. The biggest catalyst was the company’s inclusion in the Nasdaq-100 on June 22, 2026, following breakthroughs like training DeepSeek-V3 and deploying the Vera Rubin NVL72 system, while a key risk emerged from significant insider share sales by co-founders and the CFO. The stock surged amid strong analyst sentiment and earnings performance but experienced volatility before stabilizing well above its IPO level after joining the index.",
         "digestTemplate" : "Over the past month, CoreWeave (CRWV {{CRWV}}) reinforced its leadership in AI infrastructure through expanded multi-cloud capabilities, major partnerships, and record performance using NVIDIA technology. The biggest catalyst was the company’s inclusion in the Nasdaq-100 on June 22, 2026, following breakthroughs like training DeepSeek-V3 and deploying the Vera Rubin NVL72 system, while a key risk emerged from significant insider share sales by co-founders and the CFO. The stock surged amid strong analyst sentiment and earnings performance but experienced volatility before stabilizing well above its IPO level after joining the index.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -4744,7 +4744,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, DKS [-3.46%] demonstrated a defining theme of earnings recovery amid market volatility, shifting from cautious first-quarter results to renewed optimism driven by a strong second-quarter performance. The biggest catalyst to emerge was the launch of new initiatives enhancing digital engagement and customer experience, reinforcing the risk tied to sustaining these innovations during uncertain conditions. With the company reaffirming its quarterly dividend and reporting improved second-quarter earnings after an initial earnings call raised concerns, DKS now stands positioned for continued strategic momentum in a competitive retail landscape.",
         "digestTemplate" : "Over the past month, DKS {{DKS}} demonstrated a defining theme of earnings recovery amid market volatility, shifting from cautious first-quarter results to renewed optimism driven by a strong second-quarter performance. The biggest catalyst to emerge was the launch of new initiatives enhancing digital engagement and customer experience, reinforcing the risk tied to sustaining these innovations during uncertain conditions. With the company reaffirming its quarterly dividend and reporting improved second-quarter earnings after an initial earnings call raised concerns, DKS now stands positioned for continued strategic momentum in a competitive retail landscape.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -5106,7 +5106,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, EXOD [-28.63%] shifted toward integrating traditional finance with blockchain, highlighted by the June 15 launch of Ondo-powered on-chain markets enabling tokenized stock and ETF trading, the period’s biggest catalyst amid ongoing efforts to scale adoption. The company also reinforced its UFC partnership as of June 22 while maintaining stable analyst sentiment during June 8–13 despite no new announcements that week. As of late June, EXOD stands at a crossroads where the success of its conventional asset integrations contrasts with sustained financial underperformance risks tied to aggressive innovation spending.",
         "digestTemplate" : "Over the past month, EXOD {{EXOD}} shifted toward integrating traditional finance with blockchain, highlighted by the June 15 launch of Ondo-powered on-chain markets enabling tokenized stock and ETF trading, the period’s biggest catalyst amid ongoing efforts to scale adoption. The company also reinforced its UFC partnership as of June 22 while maintaining stable analyst sentiment during June 8–13 despite no new announcements that week. As of late June, EXOD stands at a crossroads where the success of its conventional asset integrations contrasts with sustained financial underperformance risks tied to aggressive innovation spending.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-08",
@@ -5148,7 +5148,7 @@
         },
         "daysOfData" : 191,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.608Z",
+        "generatedAt" : "2026-12-04T23:10:13.988Z",
         "sources" : [
           {
             "date" : "2026-05-11",
@@ -5218,7 +5218,7 @@
         },
         "daysOfData" : 191,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.608Z",
+        "generatedAt" : "2026-12-04T23:10:13.988Z",
         "sources" : [
           {
             "date" : "2026-09-17",
@@ -5288,7 +5288,7 @@
         },
         "daysOfData" : 191,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.608Z",
+        "generatedAt" : "2026-12-04T23:10:13.988Z",
         "sources" : [
           {
             "date" : "2026-05-11",
@@ -5433,7 +5433,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, GlobalFoundries (GFS [-4.34%]) advanced its defining theme of expanding into AI and silicon photonics through acquisitions like Synopsys’ Processor IP businesses and partnerships with Sivers Semiconductors, Keysight Technologies, Qualinx, and the U.S. Department of Energy’s Genesis Mission. The biggest catalyst emerged from strong earnings across multiple quarters and strategic launches, including a new photonics process and Europe’s first sovereign manufacturing flow, while analyst caution about valuation amid rapid expansion posed a key risk. Despite analyst upgrades and sustained momentum from hyperscaler and aerospace demand, GFS stock stabilized after a surge following the Week of 2026-06-08 developments.",
         "digestTemplate" : "Over the past month, GlobalFoundries (GFS {{GFS}}) advanced its defining theme of expanding into AI and silicon photonics through acquisitions like Synopsys’ Processor IP businesses and partnerships with Sivers Semiconductors, Keysight Technologies, Qualinx, and the U.S. Department of Energy’s Genesis Mission. The biggest catalyst emerged from strong earnings across multiple quarters and strategic launches, including a new photonics process and Europe’s first sovereign manufacturing flow, while analyst caution about valuation amid rapid expansion posed a key risk. Despite analyst upgrades and sustained momentum from hyperscaler and aerospace demand, GFS stock stabilized after a surge following the Week of 2026-06-08 developments.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-04",
@@ -5816,7 +5816,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, GLUE [-1.94%] (Monte Rosa Therapeutics) has been defined by strong clinical progress and consistent earnings growth driving investor confidence in its cardiovascular and oncology pipeline. The biggest catalyst was the June 3 earnings beat, which sparked institutional interest and sent the stock surging during the week of June 1–6. As of late June 2026, GLUE maintains an upward market trajectory amid ongoing advancements, with regulatory milestones and MRT-2359’s combination therapy success remaining key risks.",
         "digestTemplate" : "Over the past month, GLUE {{GLUE}} (Monte Rosa Therapeutics) has been defined by strong clinical progress and consistent earnings growth driving investor confidence in its cardiovascular and oncology pipeline. The biggest catalyst was the June 3 earnings beat, which sparked institutional interest and sent the stock surging during the week of June 1–6. As of late June 2026, GLUE maintains an upward market trajectory amid ongoing advancements, with regulatory milestones and MRT-2359’s combination therapy success remaining key risks.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-03",
@@ -6150,7 +6150,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, GM [-8.70%] advanced its defining theme of technological transformation through electric vehicle innovation, battery advancements, energy storage partnerships with Peak Energy, and AI-driven autonomy progress at Factory Zero. The biggest risk emerged from a California privacy settlement that triggered IT job cuts and regulatory scrutiny. Despite these challenges, GM stock gained momentum amid strong earnings, a major buyback, an analyst upgrade on June 5, and sustained investor confidence reflected in rising targets through the end of June.",
         "digestTemplate" : "Over the past month, GM {{GM}} advanced its defining theme of technological transformation through electric vehicle innovation, battery advancements, energy storage partnerships with Peak Energy, and AI-driven autonomy progress at Factory Zero. The biggest risk emerged from a California privacy settlement that triggered IT job cuts and regulatory scrutiny. Despite these challenges, GM stock gained momentum amid strong earnings, a major buyback, an analyst upgrade on June 5, and sustained investor confidence reflected in rising targets through the end of June.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -6575,7 +6575,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, GOOGL [-1.23%]’s defining theme was Alphabet’s aggressive pivot toward AI-driven performance marketing and infrastructure, marked by an equity raise with Berkshire Hathaway, a chip deal with Anthropic, cloud agreements with SpaceX and Nokia, and clean-energy financing. The biggest catalyst or risk that emerged was cooling AI sentiment affecting market reactions, compounded by regulatory pressures like the UK mandate on AI search results and the departure of Gemini co-lead Noam Shazeer for OpenAI. Despite TD Cowen raising its price target amid AI momentum and partnerships with Lovable and Interluxe Group, GOOGL faced mixed stock reactions tied to these evolving developments.",
         "digestTemplate" : "Over the past month, GOOGL {{GOOGL}}’s defining theme was Alphabet’s aggressive pivot toward AI-driven performance marketing and infrastructure, marked by an equity raise with Berkshire Hathaway, a chip deal with Anthropic, cloud agreements with SpaceX and Nokia, and clean-energy financing. The biggest catalyst or risk that emerged was cooling AI sentiment affecting market reactions, compounded by regulatory pressures like the UK mandate on AI search results and the departure of Gemini co-lead Noam Shazeer for OpenAI. Despite TD Cowen raising its price target amid AI momentum and partnerships with Lovable and Interluxe Group, GOOGL faced mixed stock reactions tied to these evolving developments.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-01",
@@ -7000,7 +7000,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, HD [+0.38%] (Home Depot) advanced its strategic shift toward professional construction through the acquisitions of SRS Distribution and Mingledorff’s, alongside a Walmart partnership to expand DIY offerings like the Greenworks Pro line, while maintaining multi-channel growth amid softer remodeling demand. The biggest emerging risk is data privacy concerns tied to license plate cameras from the Mingledorff’s acquisition, compounded by ongoing regulatory compliance and liability pressures highlighted by a favorable Texas Supreme Court ruling on shipper liability. Despite solid fiscal first-quarter sales and resilient earnings, the stock faces tempered analyst sentiment, exemplified by a UBS price target reduction while retaining a Buy rating.",
         "digestTemplate" : "Over the past month, HD {{HD}} (Home Depot) advanced its strategic shift toward professional construction through the acquisitions of SRS Distribution and Mingledorff’s, alongside a Walmart partnership to expand DIY offerings like the Greenworks Pro line, while maintaining multi-channel growth amid softer remodeling demand. The biggest emerging risk is data privacy concerns tied to license plate cameras from the Mingledorff’s acquisition, compounded by ongoing regulatory compliance and liability pressures highlighted by a favorable Texas Supreme Court ruling on shipper liability. Despite solid fiscal first-quarter sales and resilient earnings, the stock faces tempered analyst sentiment, exemplified by a UBS price target reduction while retaining a Buy rating.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-02",
@@ -7425,7 +7425,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, HON [+1.87%] advanced its defining theme of portfolio realignment to unlock value through restructuring into Honeywell Technologies and an independent Aerospace business by June 29, highlighted by Quantinuum’s Nasdaq debut and an inaugural Investor Day. The biggest catalyst that emerged was the unveiling of an acquisition plan targeting industrial automation growth during the Q2 earnings report, while a key risk remains post-split performance amid slowing growth concerns. As of the week of June 22, HON executed a reverse stock split to support its long-term direction ahead of the separation.",
         "digestTemplate" : "Over the past month, HON {{HON}} advanced its defining theme of portfolio realignment to unlock value through restructuring into Honeywell Technologies and an independent Aerospace business by June 29, highlighted by Quantinuum’s Nasdaq debut and an inaugural Investor Day. The biggest catalyst that emerged was the unveiling of an acquisition plan targeting industrial automation growth during the Q2 earnings report, while a key risk remains post-split performance amid slowing growth concerns. As of the week of June 22, HON executed a reverse stock split to support its long-term direction ahead of the separation.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-02",
@@ -7563,9 +7563,9 @@
           "from" : "2026-05-11",
           "to" : "2026-07-06"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.371Z",
+        "generatedAt" : "2026-12-04T23:10:12.745Z",
         "sources" : [
           {
             "date" : "2026-06-02",
@@ -7630,68 +7630,68 @@
         "avgRelevanceScore" : 8,
         "dataMaturity" : "full",
         "dateRange" : {
-          "from" : "2026-08-24",
-          "to" : "2026-09-04"
+          "from" : "2026-09-07",
+          "to" : "2026-09-18"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.371Z",
+        "generatedAt" : "2026-12-04T23:10:12.745Z",
         "sources" : [
           {
-            "date" : "2026-08-24",
-            "link" : "https:\/\/finance.yahoo.com\/technology\/ai\/articles\/veteran-fortune-500-ceo-turned-080000432.html?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/www.fool.com\/investing\/2026\/09\/04\/honeywell-is-now-three-companies-heres-which-piece\/?.tsrc=rss",
             "score" : 8,
-            "source" : "Yahoo Finance",
-            "title" : "The veteran Fortune 500 CEO who turned an 80-year-old AC company into an AI darling"
+            "source" : "Motley Fool",
+            "title" : "Honeywell Is Now Three Companies. Here's Which Piece I'd Actually Own."
           },
           {
-            "date" : "2026-08-27",
-            "link" : "https:\/\/www.barchart.com\/story\/news\/4130523\/d-wave-has-many-positive-attributes-but-theres-a-better-name-in-the-quantum-sector?.tsrc=rss",
-            "score" : 8,
-            "source" : "barchart.com",
-            "title" : "D-Wave Has Many Positive Attributes, But There’s a Better Name in the Quantum Sector"
-          },
-          {
-            "date" : "2026-08-27",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/honeywell-technologies-boost-margin-performance-162900691.html?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/finance.yahoo.com\/technology\/ai\/articles\/airport-security-solutions-global-2025-100400380.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Can Honeywell Technologies Boost Margin Performance Amid Cost Pressures?"
+            "title" : "Airport Security Solutions, Global, 2025-2030 Now Available — Tracks 9.4 Billion 2024 Passengers Across 7 Regions as 100+ Vendors Compete for Smart Airport Contracts"
           },
           {
-            "date" : "2026-08-27",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/honeywell-aerospace-announces-participation-upcoming-123000177.html?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/solstice-sols-element-solutions-esi-230510085.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Honeywell Aerospace announces participation at upcoming investor conferences"
+            "title" : "Solstice (SOLS) and Element Solutions (ESI) Call Off Their $14.5 Billion Combination"
           },
           {
-            "date" : "2026-08-28",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/honeywell-international-hon-cheap-leadership-130934106.html?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/jim-cramer-might-revealed-major-225607734.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Is Honeywell International (HON) Cheap After Leadership Changes And A Sharp Pullback?"
+            "title" : "Jim Cramer Might Have Revealed A Major Hidden Nuclear Stock As Part Of His Discussion Of Materials & Chemical Companies"
           },
           {
-            "date" : "2026-08-28",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/honeywell-hon-stock-may-cheap-121524004.html?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/finance.yahoo.com\/technology\/articles\/wireless-industrial-sensors-market-global-143900824.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Honeywell (HON) Stock May Be Cheap Following Its 44% Slide"
+            "title" : "Wireless Industrial Sensors Market - Global Forecast to 2036"
           },
           {
-            "date" : "2026-08-28",
-            "link" : "https:\/\/finance.yahoo.com\/energy\/articles\/solstice-scraps-element-deal-launches-020153888.html?.tsrc=rss",
+            "date" : "2026-09-08",
+            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/strength-transportation-electronics-unit-drives-154300110.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Solstice Scraps Element Deal and Launches $500 Million Buyback"
+            "title" : "Strength in Transportation & Electronics Unit Drives 3M: A Sign of More Upside?"
           },
           {
-            "date" : "2026-08-28",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/3m-able-sustain-margin-momentum-153900965.html?.tsrc=rss",
+            "date" : "2026-09-09",
+            "link" : "https:\/\/www.trefis.com\/articles\/614561\/should-you-buy-ge-aerospace-stock-on-cash-that-came-early\/2026-09-08?.tsrc=rss",
+            "score" : 8,
+            "source" : "trefis.com",
+            "title" : "Should You Buy GE Aerospace Stock On Cash That Came Early?"
+          },
+          {
+            "date" : "2026-09-10",
+            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/ennov-appoints-oxana-pickeral-chief-140000273.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Will 3M Be Able to Sustain Margin Momentum Amid Cost Pressures?"
+            "title" : "Ennov Appoints Oxana Pickeral as Chief Executive Officer"
           }
         ]
       },
@@ -7850,7 +7850,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, HUT [+20.82%] advanced its strategic pivot from Bitcoin mining to AI infrastructure, anchored by the Beacon Point hyperscale data center project in Texas and a refreshed corporate identity that includes leadership changes like E. Stanley O’Neal’s appointment as board chair and Mark Eidelman’s role in investor relations. The biggest catalyst or risk centers on executing the Texas facility amid valuation scrutiny, intensified after completing major financing and earning Keefe Bruyette’s reaffirmation alongside new analyst coverage on June 22, 2026. Despite revenue pressure from declining Bitcoin prices and a board member’s stock sale, HUT’s stock gained momentum through bond sales, an employee stock ownership plan filing, and continued investor confidence in its AI and energy-driven direction.",
         "digestTemplate" : "Over the past month, HUT {{HUT}} advanced its strategic pivot from Bitcoin mining to AI infrastructure, anchored by the Beacon Point hyperscale data center project in Texas and a refreshed corporate identity that includes leadership changes like E. Stanley O’Neal’s appointment as board chair and Mark Eidelman’s role in investor relations. The biggest catalyst or risk centers on executing the Texas facility amid valuation scrutiny, intensified after completing major financing and earning Keefe Bruyette’s reaffirmation alongside new analyst coverage on June 22, 2026. Despite revenue pressure from declining Bitcoin prices and a board member’s stock sale, HUT’s stock gained momentum through bond sales, an employee stock ownership plan filing, and continued investor confidence in its AI and energy-driven direction.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-29",
@@ -8275,7 +8275,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, ISRG [-12.54%] emphasized commercial execution and leadership continuity through Taylor Patton’s appointment as Chief Commercial and Marketing Officer, effective July 1, reinforcing strategic priorities around scaling da Vinci system adoption and AI capabilities. The biggest risk that emerged was the FDA-prompted voluntary recall of stapler products such as the S and Si instruments and SureForm reloads during the week of June 15, highlighting ongoing regulatory and safety concerns. Despite conflicting analyst views and no new product launches or earnings, ISRG’s stock hovered near recent levels as the company reaffirmed margin improvements amid inflationary pressures while reporting strong first-quarter system placements.",
         "digestTemplate" : "Over the past month, ISRG {{ISRG}} emphasized commercial execution and leadership continuity through Taylor Patton’s appointment as Chief Commercial and Marketing Officer, effective July 1, reinforcing strategic priorities around scaling da Vinci system adoption and AI capabilities. The biggest risk that emerged was the FDA-prompted voluntary recall of stapler products such as the S and Si instruments and SureForm reloads during the week of June 15, highlighting ongoing regulatory and safety concerns. Despite conflicting analyst views and no new product launches or earnings, ISRG’s stock hovered near recent levels as the company reaffirmed margin improvements amid inflationary pressures while reporting strong first-quarter system placements.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-25",
@@ -8413,9 +8413,9 @@
           "from" : "2026-05-11",
           "to" : "2026-07-16"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:11.856Z",
+        "generatedAt" : "2026-12-04T23:10:13.112Z",
         "sources" : [
           {
             "date" : "2026-05-25",
@@ -8480,68 +8480,68 @@
         "avgRelevanceScore" : 8,
         "dataMaturity" : "full",
         "dateRange" : {
-          "from" : "2026-08-24",
-          "to" : "2026-09-02"
+          "from" : "2026-09-07",
+          "to" : "2026-09-24"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:11.856Z",
+        "generatedAt" : "2026-12-04T23:10:13.112Z",
         "sources" : [
           {
-            "date" : "2026-08-24",
-            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/slowing-us-bariatric-procedures-capital-032157388.html?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/247wallst.com\/investing\/2026\/09\/04\/intuitive-surgical-vs-stryker-wall-street-loves-both-but-one-has-a-quiet-advantage-that-will-make-investors-money\/?.tsrc=rss",
             "score" : 8,
-            "source" : "Yahoo Finance",
-            "title" : "How Slowing US Bariatric Procedures and Capital Constraints Will Impact Intuitive Surgical (ISRG) Investors"
+            "source" : "247wallst.com",
+            "title" : "Intuitive Surgical Vs. Stryker: Wall Street Loves Both But One Has a Quiet Advantage That Will Make Investors Money"
           },
           {
-            "date" : "2026-08-24",
-            "link" : "https:\/\/www.barchart.com\/story\/news\/3968508\/is-wall-street-bullish-or-bearish-on-intuitive-surgical-stock?.tsrc=rss",
-            "score" : 8,
-            "source" : "barchart.com",
-            "title" : "Is Wall Street Bullish or Bearish on Intuitive Surgical Stock?"
-          },
-          {
-            "date" : "2026-08-24",
-            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/thermo-fisher-vs-intuitive-surgical-221530352.html?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/global-surgical-robots-market-reach-082100697.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Thermo Fisher vs. Intuitive Surgical: Which Premium Healthcare Stock Deserves its Valuation?"
+            "title" : "Global Surgical Robots Market to Reach $10.6 Billion in 2026, Driven by AI Integration and Minimally Invasive Surgery"
           },
           {
-            "date" : "2026-08-24",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/options\/articles\/form-8-3-142500539.html?.tsrc=rss",
+            "date" : "2026-09-08",
+            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/isrgs-ion-platform-quietly-becoming-145100172.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Form 8.3"
+            "title" : "ISRG's Ion Platform Is Quietly Becoming a Second Growth Engine"
           },
           {
-            "date" : "2026-08-24",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/3-unpopular-stocks-fall-short-132347470.html?.tsrc=rss",
+            "date" : "2026-09-08",
+            "link" : "https:\/\/finance.yahoo.com\/technology\/ai\/articles\/intuitive-surgical-isrg-embracing-ai-123044580.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "3 Unpopular Stocks That Fall Short"
+            "title" : "Intuitive Surgical (ISRG): Embracing AI Innovations in Robotic Surgery for Future Growth"
           },
           {
-            "date" : "2026-08-25",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/wall-street-bulls-look-optimistic-133003399.html?.tsrc=rss",
+            "date" : "2026-09-09",
+            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/zacks-analyst-blog-highlights-fanuy-141100603.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Wall Street Bulls Look Optimistic About Intuitive Surgical (ISRG): Should You Buy?"
+            "title" : "The Zacks Analyst Blog Highlights FANUY, ABBNY, KYCCF, NVDA, ISRG, ILMN, NOVT, BOTZ, ROBO, ROBT and IBOT"
           },
           {
-            "date" : "2026-08-25",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/1-wall-street-favorite-stocks-123336054.html?.tsrc=rss",
+            "date" : "2026-09-09",
+            "link" : "https:\/\/finance.yahoo.com\/healthcare\/articles\/meta-analysis-shows-statistically-significant-200500979.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "1 of Wall Street’s Favorite Stocks for Long-Term Investors and 2 We Ignore"
+            "title" : "New meta-analysis shows statistically significant improvements in patient outcomes associated with da Vinci surgery versus laparoscopic and open surgery across 13 common benign conditions"
           },
           {
-            "date" : "2026-08-26",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/beaten-down-stocks-bounce-back-230800092.html?.tsrc=rss",
+            "date" : "2026-09-10",
+            "link" : "https:\/\/www.trefis.com\/articles\/614702\/how-much-can-isrg-stock-still-move-against-you\/2026-09-09?.tsrc=rss",
+            "score" : 8,
+            "source" : "trefis.com",
+            "title" : "How Much Can ISRG Stock Still Move Against You?"
+          },
+          {
+            "date" : "2026-09-10",
+            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/brokers-suggest-investing-intuitive-surgical-133004563.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Can These Beaten Down Stocks Bounce Back?"
+            "title" : "Brokers Suggest Investing in Intuitive Surgical (ISRG): Read This Before Placing a Bet"
           }
         ]
       },
@@ -8553,9 +8553,9 @@
           "from" : "2026-05-11",
           "to" : "2026-07-16"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:11.856Z",
+        "generatedAt" : "2026-12-04T23:10:13.112Z",
         "sources" : [
           {
             "date" : "2026-05-25",
@@ -8700,7 +8700,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, MRVL [-4.94%]’s defining theme was accelerating momentum in AI infrastructure, fueled by strong fiscal 2027 Q1 and Q2 earnings, the Teralynx T100 switch launch, and growing demand for data center networking and optical interconnect solutions. The biggest catalyst to emerge was the $2 billion NVIDIA investment to advance AI-focused optical technology, announced during the week of June 15, while ongoing executive stock activity—including CFO Dan Durn’s filing shortly after his appointment the week of June 22—highlighted evolving risks amid elevated valuation attention. MRVL now trades at all-time highs following S&P 500 inclusion effective June 22 and sustained analyst confidence after surpassing 5 million coherent photonic IC shipments with Tower Semiconductor.",
         "digestTemplate" : "Over the past month, MRVL {{MRVL}}’s defining theme was accelerating momentum in AI infrastructure, fueled by strong fiscal 2027 Q1 and Q2 earnings, the Teralynx T100 switch launch, and growing demand for data center networking and optical interconnect solutions. The biggest catalyst to emerge was the $2 billion NVIDIA investment to advance AI-focused optical technology, announced during the week of June 15, while ongoing executive stock activity—including CFO Dan Durn’s filing shortly after his appointment the week of June 22—highlighted evolving risks amid elevated valuation attention. MRVL now trades at all-time highs following S&P 500 inclusion effective June 22 and sustained analyst confidence after surpassing 5 million coherent photonic IC shipments with Tower Semiconductor.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-02",
@@ -9125,7 +9125,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, Nebius Group (NBIS [-28.17%]) advanced its defining theme of rapid AI infrastructure expansion through major acquisitions like Eigen AI, strategic partnerships including with Oracle and Nvidia, and large-scale investments in UK and global data center capacity. The biggest catalyst to emerge was the planned multiyear capital expenditure to boost AI infrastructure through 2027, while the primary risk is leadership uncertainty following CEO John Smith’s announced retirement at year-end. The stock now trades with heightened visibility after NBIS joined the Nasdaq-100 Index, supported by strong earnings, the Nvidia investment, and growth in AI and robotics ventures such as Avride’s partnership with Uber.",
         "digestTemplate" : "Over the past month, Nebius Group (NBIS {{NBIS}}) advanced its defining theme of rapid AI infrastructure expansion through major acquisitions like Eigen AI, strategic partnerships including with Oracle and Nvidia, and large-scale investments in UK and global data center capacity. The biggest catalyst to emerge was the planned multiyear capital expenditure to boost AI infrastructure through 2027, while the primary risk is leadership uncertainty following CEO John Smith’s announced retirement at year-end. The stock now trades with heightened visibility after NBIS joined the Nasdaq-100 Index, supported by strong earnings, the Nvidia investment, and growth in AI and robotics ventures such as Avride’s partnership with Uber.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-29",
@@ -9550,7 +9550,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, NVDA [-30.64%] exemplified accelerating global expansion in AI infrastructure through record revenue, new product launches like the RTX Spark processor, and deepening partnerships with companies including Apple, SK hynix, and KKR. The biggest catalyst to emerge was the $25 billion bond issuance in the week of June 15 to fund gigawatt-scale growth tied to HBM4 supply and the Vera Rubin platform, while ongoing regulatory attention around China-linked H200 demand remained a key risk amid CEO Jensen Huang’s international engagements. As of late June, NVDA stands with strengthened financial footing and broadened ecosystem reach across AI, quantum, and sustainable energy domains following developments unveiled at ISC High Performance and through ecosystem funding initiatives.",
         "digestTemplate" : "Over the past month, NVDA {{NVDA}} exemplified accelerating global expansion in AI infrastructure through record revenue, new product launches like the RTX Spark processor, and deepening partnerships with companies including Apple, SK hynix, and KKR. The biggest catalyst to emerge was the $25 billion bond issuance in the week of June 15 to fund gigawatt-scale growth tied to HBM4 supply and the Vera Rubin platform, while ongoing regulatory attention around China-linked H200 demand remained a key risk amid CEO Jensen Huang’s international engagements. As of late June, NVDA stands with strengthened financial footing and broadened ecosystem reach across AI, quantum, and sustainable energy domains following developments unveiled at ISC High Performance and through ecosystem funding initiatives.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-01",
@@ -9975,7 +9975,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, Oklo’s defining theme was accelerating commercialization and regulatory progress for its Aurora powerhouse and vertically integrated nuclear supply chain. The biggest catalyst emerged June 3 with the announcement of a multibillion-dollar uranium expansion project, while market volatility remained a key risk, notably affecting OKLO [-10.67%]’s stock during the week of June 8 despite the June 4 Department of Energy “advanced negotiations” milestone and the June 8 ARMEC acquisition. OKLO’s stock stands elevated after early gains, tempered by fluctuations amid ongoing developments like the June 18 Letter of Intent with Centrus Energy and the June 12 approval of the Preliminary Documented Safety Analysis by the Department of Energy’s Idaho Operations Office.",
         "digestTemplate" : "Over the past month, Oklo’s defining theme was accelerating commercialization and regulatory progress for its Aurora powerhouse and vertically integrated nuclear supply chain. The biggest catalyst emerged June 3 with the announcement of a multibillion-dollar uranium expansion project, while market volatility remained a key risk, notably affecting OKLO {{OKLO}}’s stock during the week of June 8 despite the June 4 Department of Energy “advanced negotiations” milestone and the June 8 ARMEC acquisition. OKLO’s stock stands elevated after early gains, tempered by fluctuations amid ongoing developments like the June 18 Letter of Intent with Centrus Energy and the June 12 approval of the Preliminary Documented Safety Analysis by the Department of Energy’s Idaho Operations Office.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -10400,7 +10400,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, ORCL [-21.18%]’s defining theme was aggressive AI and cloud infrastructure expansion amid rising capital commitments and strong demand signals. The biggest catalyst that emerged was the Q4 2026 earnings beat paired with a major financing plan to accelerate AI buildout, while investor caution grew over rising expenditures highlighted by a planned rise in capital spending and equity fundraising. The stock ended the period under pressure despite confirmed growth drivers like construction starting on the Stargate data center with OpenAI, new partnerships with Bloom Energy and Arm, and record remaining performance obligations.",
         "digestTemplate" : "Over the past month, ORCL {{ORCL}}’s defining theme was aggressive AI and cloud infrastructure expansion amid rising capital commitments and strong demand signals. The biggest catalyst that emerged was the Q4 2026 earnings beat paired with a major financing plan to accelerate AI buildout, while investor caution grew over rising expenditures highlighted by a planned rise in capital spending and equity fundraising. The stock ended the period under pressure despite confirmed growth drivers like construction starting on the Stargate data center with OpenAI, new partnerships with Bloom Energy and Arm, and record remaining performance obligations.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -10825,7 +10825,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, PEP [-2.98%]’s defining theme was balancing portfolio transformation and margin expansion amid sustained dividend strength and operational innovation across beverages and snacks. The biggest catalyst was the IPO of PepsiCo’s Indian bottling unit on June 5, paired with the Adrenaline Rush launch in India and the Gatik driverless freight partnership, while the key risk remained integrating Alani and Rockstar amid analyst caution and regulatory hurdles in the energy drink space. By late June, PEP stood amid renewed product strategy—evidenced by reviving a discontinued soda brand—while maintaining investor focus despite softer consumption signals and lowered price targets from firms like Wells Fargo and Deutsche Bank.",
         "digestTemplate" : "Over the past month, PEP {{PEP}}’s defining theme was balancing portfolio transformation and margin expansion amid sustained dividend strength and operational innovation across beverages and snacks. The biggest catalyst was the IPO of PepsiCo’s Indian bottling unit on June 5, paired with the Adrenaline Rush launch in India and the Gatik driverless freight partnership, while the key risk remained integrating Alani and Rockstar amid analyst caution and regulatory hurdles in the energy drink space. By late June, PEP stood amid renewed product strategy—evidenced by reviving a discontinued soda brand—while maintaining investor focus despite softer consumption signals and lowered price targets from firms like Wells Fargo and Deutsche Bank.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -11250,7 +11250,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, PFE [-6.27%]’s defining theme was its strategic pivot toward oncology and rare diseases, driven by the Innovent Biologics partnership, Metsera and Seagen asset acquisitions, breakthrough Phase 3 results for BRAFTOVI and TALZENNA, and expanded FDA approvals for HYMPAVZI. The biggest catalyst or risk to emerge was the GLP-1 manufacturing and biosimilars deal with Amneal Pharmaceuticals, introduced during the week of June 8 amid ongoing regulatory and geopolitical pressures. With interim CFO Cecile Guegan appointed in the final week and leadership emphasizing internal stability and AI innovation over new deals, PFE now stands anchored in execution amid intensified competition from rivals like Merck and AstraZeneca.",
         "digestTemplate" : "Over the past month, PFE {{PFE}}’s defining theme was its strategic pivot toward oncology and rare diseases, driven by the Innovent Biologics partnership, Metsera and Seagen asset acquisitions, breakthrough Phase 3 results for BRAFTOVI and TALZENNA, and expanded FDA approvals for HYMPAVZI. The biggest catalyst or risk to emerge was the GLP-1 manufacturing and biosimilars deal with Amneal Pharmaceuticals, introduced during the week of June 8 amid ongoing regulatory and geopolitical pressures. With interim CFO Cecile Guegan appointed in the final week and leadership emphasizing internal stability and AI innovation over new deals, PFE now stands anchored in execution amid intensified competition from rivals like Merck and AstraZeneca.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-01",
@@ -11675,7 +11675,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, PLTR [+3.62%]’s defining theme was accelerating AI-driven growth across government and commercial sectors, fueled by expanded integrations with Dell, NVIDIA, and Google Cloud and record quarterly revenue. The biggest risk that emerged was regulatory scrutiny from a UK parliamentary committee over NHS England’s concerns about patient data access, highlighted during the first week and revisited in later reviews. The stock now trades near recent highs after Wolfe Research resumed coverage with an upgraded outlook and UBS reiterated confidence, following PLTR’s announcement of record results and continued multiyear expansions including its first Mexican customer.",
         "digestTemplate" : "Over the past month, PLTR {{PLTR}}’s defining theme was accelerating AI-driven growth across government and commercial sectors, fueled by expanded integrations with Dell, NVIDIA, and Google Cloud and record quarterly revenue. The biggest risk that emerged was regulatory scrutiny from a UK parliamentary committee over NHS England’s concerns about patient data access, highlighted during the first week and revisited in later reviews. The stock now trades near recent highs after Wolfe Research resumed coverage with an upgraded outlook and UBS reiterated confidence, following PLTR’s announcement of record results and continued multiyear expansions including its first Mexican customer.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -12100,7 +12100,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, QBTS [-8.38%] advanced a defining theme of strategic momentum toward fault-tolerant quantum computing, anchored by a pivot to gate-model systems and a first-of-its-kind simulator unveiled on June 18. The biggest catalyst or risk emerged from federal funding dynamics, including a proposed CHIPS Act award on June 1 and a letter of intent signed on June 15, alongside Rigetti’s competing grant approval, while leadership shifted with Sharon Holt’s appointment as Chair on June 8. After a highly oversubscribed IPO on June 4 and sustained analyst upgrades from B. Riley and Mizuho through June 22, QBTS now trades with elevated visibility and institutional confidence.",
         "digestTemplate" : "Over the past month, QBTS {{QBTS}} advanced a defining theme of strategic momentum toward fault-tolerant quantum computing, anchored by a pivot to gate-model systems and a first-of-its-kind simulator unveiled on June 18. The biggest catalyst or risk emerged from federal funding dynamics, including a proposed CHIPS Act award on June 1 and a letter of intent signed on June 15, alongside Rigetti’s competing grant approval, while leadership shifted with Sharon Holt’s appointment as Chair on June 8. After a highly oversubscribed IPO on June 4 and sustained analyst upgrades from B. Riley and Mizuho through June 22, QBTS now trades with elevated visibility and institutional confidence.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-01",
@@ -12525,7 +12525,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, QCOM [-6.48%] advanced its defining theme of AI-led diversification across mobile, data centers, automotive, and emerging edge markets through launches like the Snapdragon C Platform with Acer, HP, and Lenovo, expanded Edge AI work with Primax Electronics, SDG&E, UC San Diego, and SLB, and silicon acquisitions to strengthen data center leadership. The biggest risk that emerged was intensified competition from Nvidia’s Computex 2026 AI PC chip unveiling, while the key catalyst ahead remained Qualcomm’s Investor Day following JPMorgan and Wells Fargo price target upgrades after strong Q2 earnings. After early-month declines tied to sector pressures and ex-dividend trading, QCOM built sustained momentum through earnings reinforcement and hedge fund recognition of its Navigate-on-Autopilot technology in SA8650P-powered production vehicles by the week of June 22.",
         "digestTemplate" : "Over the past month, QCOM {{QCOM}} advanced its defining theme of AI-led diversification across mobile, data centers, automotive, and emerging edge markets through launches like the Snapdragon C Platform with Acer, HP, and Lenovo, expanded Edge AI work with Primax Electronics, SDG&E, UC San Diego, and SLB, and silicon acquisitions to strengthen data center leadership. The biggest risk that emerged was intensified competition from Nvidia’s Computex 2026 AI PC chip unveiling, while the key catalyst ahead remained Qualcomm’s Investor Day following JPMorgan and Wells Fargo price target upgrades after strong Q2 earnings. After early-month declines tied to sector pressures and ex-dividend trading, QCOM built sustained momentum through earnings reinforcement and hedge fund recognition of its Navigate-on-Autopilot technology in SA8650P-powered production vehicles by the week of June 22.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-08",
@@ -12663,9 +12663,9 @@
           "from" : "2026-05-11",
           "to" : "2026-09-14"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.883Z",
+        "generatedAt" : "2026-12-04T23:10:14.077Z",
         "sources" : [
           {
             "date" : "2026-05-11",
@@ -12727,30 +12727,16 @@
       },
       "3M" : {
         "articleCount" : 25,
-        "avgRelevanceScore" : 8.16,
+        "avgRelevanceScore" : 8.08,
         "dataMaturity" : "full",
         "dateRange" : {
-          "from" : "2026-08-24",
+          "from" : "2026-09-07",
           "to" : "2026-09-14"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.883Z",
+        "generatedAt" : "2026-12-04T23:10:14.077Z",
         "sources" : [
-          {
-            "date" : "2026-08-24",
-            "link" : "https:\/\/finance.yahoo.com\/technology\/ai\/articles\/qualcomm-qcom-hands-sergio-buniac-011219390.html?.tsrc=rss",
-            "score" : 9,
-            "source" : "Yahoo Finance",
-            "title" : "Qualcomm (QCOM) Hands Sergio Buniac A Bigger Role In Mobile And AI"
-          },
-          {
-            "date" : "2026-09-01",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/investors-may-respond-qcom-naming-190706763.html?.tsrc=rss",
-            "score" : 9,
-            "source" : "Yahoo Finance",
-            "title" : "How Investors May Respond To QCOM Naming Sergio Buniac To Lead Mobile, Compute And Personal AI"
-          },
           {
             "date" : "2026-09-14",
             "link" : "https:\/\/247wallst.com\/investing\/2026\/09\/12\/qualcomm-lost-apples-modem-business-amazon-just-offered-a-60-billion-escape-route\/?.tsrc=rss",
@@ -12766,32 +12752,46 @@
             "title" : "Qualcomm’s AI Ambitions Get a Boost From Amazon Partnership"
           },
           {
-            "date" : "2026-08-24",
-            "link" : "https:\/\/www.fool.com\/investing\/2026\/08\/21\/the-best-semiconductor-stock-to-buy-isnt-amd-or-qu\/?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/finance.yahoo.com\/technology\/ai\/articles\/why-qualcomm-qcom-backing-70-181345401.html?.tsrc=rss",
             "score" : 8,
-            "source" : "Motley Fool",
-            "title" : "The Best Semiconductor Stock to Buy Isn't AMD or Qualcomm: It's Nvidia, and Our Data Proves It"
+            "source" : "Yahoo Finance",
+            "title" : "Why Is Qualcomm (QCOM) Backing A $70 Million Bet On Smart Rings?"
           },
           {
-            "date" : "2026-08-25",
-            "link" : "https:\/\/247wallst.com\/investing\/2026\/08\/24\/the-ai-opportunity-qualcomm-investors-may-be-underestimating\/?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/247wallst.com\/investing\/2026\/09\/04\/marvell-rises-6-as-beaten-down-ai-silicon-bounces-qualcomm-barely-budges\/?.tsrc=rss",
             "score" : 8,
             "source" : "247wallst.com",
-            "title" : "The AI Opportunity Qualcomm Investors May Be Underestimating"
+            "title" : "Marvell Rises 6% as Beaten-Down AI Silicon Bounces, Qualcomm Barely Budges"
           },
           {
-            "date" : "2026-08-25",
-            "link" : "https:\/\/247wallst.com\/investing\/2026\/08\/25\/intels-skid-continues-one-of-the-biggest-global-banks-says-it-will-provide-130-returns-from-here\/?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/247wallst.com\/investing\/2026\/09\/04\/qualcomm-lost-a-third-of-its-value-in-3-months-one-wall-street-pro-sees-140-upside-from-here\/?.tsrc=rss",
             "score" : 8,
             "source" : "247wallst.com",
-            "title" : "Intel’s Skid Continues: One of The Biggest Global Banks Says It Will Provide 130% Returns From Here"
+            "title" : "Qualcomm Lost a Third of Its Value in 3 Months. One Wall Street Pro Sees 140% Upside From Here"
           },
           {
-            "date" : "2026-08-25",
-            "link" : "https:\/\/www.fool.com\/investing\/2026\/08\/25\/prediction-tsmc-stock-will-soar-after-aug-26-thanks-to-nvidia-s-historic-quarter\/?.tsrc=rss",
+            "date" : "2026-09-07",
+            "link" : "https:\/\/www.marketbeat.com\/articles\/marketbeat-week-in-review-08-31-09-04\/?utm_source=yahoofinance&utm_medium=yahoofinance&.tsrc=rss",
             "score" : 8,
-            "source" : "Motley Fool",
-            "title" : "Prediction: TSMC Stock Will Soar After Aug. 26 Thanks to Nvidia’s Historic Quarter"
+            "source" : "marketbeat.com",
+            "title" : "MarketBeat Week in Review – 08\/31 - 09\/04"
+          },
+          {
+            "date" : "2026-09-07",
+            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/articles\/cirrus-logic-crus-down-8-153007101.html?.tsrc=rss",
+            "score" : 8,
+            "source" : "Yahoo Finance",
+            "title" : "Cirrus Logic (CRUS) Down 8.4% Since Last Earnings Report: Can It Rebound?"
+          },
+          {
+            "date" : "2026-09-07",
+            "link" : "https:\/\/www.trefis.com\/articles\/614414\/how-far-amd-stock-can-swing-in-its-calm-case\/2026-09-04?.tsrc=rss",
+            "score" : 8,
+            "source" : "trefis.com",
+            "title" : "How Far AMD Stock Can Swing In Its Calm Case"
           }
         ]
       },
@@ -12803,9 +12803,9 @@
           "from" : "2026-05-11",
           "to" : "2026-09-14"
         },
-        "daysOfData" : 193,
+        "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-11-20T23:10:12.883Z",
+        "generatedAt" : "2026-12-04T23:10:14.077Z",
         "sources" : [
           {
             "date" : "2026-05-11",
@@ -12950,7 +12950,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, RKLB [+6.80%]’s defining theme was advancing space infrastructure and launch execution amid market volatility tied to SpaceX’s IPO anticipation. The biggest catalyst was the continued progress on the Neutron rocket, highlighted by the System Requirements Review passage for the Space Development Agency’s Tracking Layer Tranche 3 project, while supply-chain risks remained a persistent concern. The stock now stands stronger following analyst upgrades and RKLB’s addition to the Nasdaq-100 Index, supported by Electron launch activity and the completion of the Motiv Space Systems acquisition.",
         "digestTemplate" : "Over the past month, RKLB {{RKLB}}’s defining theme was advancing space infrastructure and launch execution amid market volatility tied to SpaceX’s IPO anticipation. The biggest catalyst was the continued progress on the Neutron rocket, highlighted by the System Requirements Review passage for the Space Development Agency’s Tracking Layer Tranche 3 project, while supply-chain risks remained a persistent concern. The stock now stands stronger following analyst upgrades and RKLB’s addition to the Nasdaq-100 Index, supported by Electron launch activity and the completion of the Motiv Space Systems acquisition.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-01",
@@ -13375,7 +13375,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, SentinelOne (S [+35.76%]) advanced its defining theme of AI-driven innovation in cybersecurity through product launches like Purple AI Agentic Investigation and Prompt Security’s integration with Amazon Bedrock AgentCore, alongside continued earnings momentum. The biggest catalyst or risk to emerge was CEO Tom Anderson’s promotion to the board during the week of June 8, occurring amid ongoing revenue pressure from a restructuring plan announced the prior week. Despite beating earnings expectations in late June and earning recognition such as Latio’s SOC Platform Leader award in Latin America and Pax8’s Most Valuable Vendor Award in EMEA, the stock initially dropped sharply on June 1 following weak guidance and market reactions to earnings calls.",
         "digestTemplate" : "Over the past month, SentinelOne (S {{S}}) advanced its defining theme of AI-driven innovation in cybersecurity through product launches like Purple AI Agentic Investigation and Prompt Security’s integration with Amazon Bedrock AgentCore, alongside continued earnings momentum. The biggest catalyst or risk to emerge was CEO Tom Anderson’s promotion to the board during the week of June 8, occurring amid ongoing revenue pressure from a restructuring plan announced the prior week. Despite beating earnings expectations in late June and earning recognition such as Latio’s SOC Platform Leader award in Latin America and Pax8’s Most Valuable Vendor Award in EMEA, the stock initially dropped sharply on June 1 following weak guidance and market reactions to earnings calls.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -13800,7 +13800,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, Serve Robotics (SERV [-7.55%]) advanced its defining theme of scaling operations and diversifying beyond food delivery through a launch in forty-four U.S. cities and an autonomous laundry pilot with NoScrubs in Los Angeles. The biggest catalyst that emerged was strong financial performance tied to expanded fleet services revenue and an earnings beat, while ongoing speculation about the stock reflected persistent risk around balancing growth with utilization and margins. As of late June, SERV maintains focus on sustaining momentum from expanded DoorDash partnerships and rising software revenue amid continued market attention.",
         "digestTemplate" : "Over the past month, Serve Robotics (SERV {{SERV}}) advanced its defining theme of scaling operations and diversifying beyond food delivery through a launch in forty-four U.S. cities and an autonomous laundry pilot with NoScrubs in Los Angeles. The biggest catalyst that emerged was strong financial performance tied to expanded fleet services revenue and an earnings beat, while ongoing speculation about the stock reflected persistent risk around balancing growth with utilization and margins. As of late June, SERV maintains focus on sustaining momentum from expanded DoorDash partnerships and rising software revenue amid continued market attention.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-10",
@@ -14225,7 +14225,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, NuScale Power (SMR [-30.60%]) exemplified a theme of resilience and innovation through financial strength, regulatory progress, and strategic expansion in behind-the-meter solutions for data centers and industrial users. The biggest risk that emerged was investor uncertainty over securing firm sales and managing financial pressures, highlighted by stock declines despite Nuclear Regulatory Commission approvals supporting TVA and Romanian projects and the opening of the 12th Energy Exploration Center™ at the University of Virginia. After a leadership addition including Dale E. Klein, a design contract with Paragon for the Highly Integrated Protection System, and a late-month rally, SMR closed the period with renewed investor confidence amid ongoing project momentum.",
         "digestTemplate" : "Over the past month, NuScale Power (SMR {{SMR}}) exemplified a theme of resilience and innovation through financial strength, regulatory progress, and strategic expansion in behind-the-meter solutions for data centers and industrial users. The biggest risk that emerged was investor uncertainty over securing firm sales and managing financial pressures, highlighted by stock declines despite Nuclear Regulatory Commission approvals supporting TVA and Romanian projects and the opening of the 12th Energy Exploration Center™ at the University of Virginia. After a leadership addition including Dale E. Klein, a design contract with Paragon for the Highly Integrated Protection System, and a late-month rally, SMR closed the period with renewed investor confidence amid ongoing project momentum.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-02",
@@ -14622,7 +14622,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, TAP [-8.60%] (Molson Coors Beverage) demonstrated a defining theme of robust earnings growth supported by financial stability and strategic diversification, including the launch of low-calorie beers in Europe and the Coors Banquet x Wrangler apparel line. The biggest risk to emerge is anticipated glass pinch issues that could disrupt distribution, while key catalysts included a strategic distributor partnership in North America and a debt raise following strong Q1 and Q2 earnings beats. As of late June 2026, TAP stands positioned with strengthened market confidence amid its premium product focus and dividend-paying reputation.",
         "digestTemplate" : "Over the past month, TAP {{TAP}} (Molson Coors Beverage) demonstrated a defining theme of robust earnings growth supported by financial stability and strategic diversification, including the launch of low-calorie beers in Europe and the Coors Banquet x Wrangler apparel line. The biggest risk to emerge is anticipated glass pinch issues that could disrupt distribution, while key catalysts included a strategic distributor partnership in North America and a debt raise following strong Q1 and Q2 earnings beats. As of late June 2026, TAP stands positioned with strengthened market confidence amid its premium product focus and dividend-paying reputation.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -15033,7 +15033,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, TSLA [+6.61%]’s defining theme was investor enthusiasm tied to autonomy progress and SpaceX IPO-linked merger speculation amid evolving corporate identity. The biggest catalyst that emerged was the metro-wide expansion of Tesla’s unsupervised robotaxi service in Austin following AI5 chip tape-out completion, while regulatory scrutiny over self-generated safety data in Sweden and the Netherlands stood out as a key risk. By the end of the period, TSLA’s stock valuation shifted amid analyst adjustments and Elon Musk increasing his voting stake, with ongoing uncertainty about strategic direction despite Q2 revenue beating expectations and Megapack filings advancing in Texas.",
         "digestTemplate" : "Over the past month, TSLA {{TSLA}}’s defining theme was investor enthusiasm tied to autonomy progress and SpaceX IPO-linked merger speculation amid evolving corporate identity. The biggest catalyst that emerged was the metro-wide expansion of Tesla’s unsupervised robotaxi service in Austin following AI5 chip tape-out completion, while regulatory scrutiny over self-generated safety data in Sweden and the Netherlands stood out as a key risk. By the end of the period, TSLA’s stock valuation shifted amid analyst adjustments and Elon Musk increasing his voting stake, with ongoing uncertainty about strategic direction despite Q2 revenue beating expectations and Megapack filings advancing in Texas.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -15458,7 +15458,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, UBER [-7.60%] advanced its transformation into a diversified “everything app” through AI-driven productivity, robotaxi partnerships with companies like Nvidia, Lucid, and WeRide, and expansion of delivery and mobility initiatives including commercial pilots in Madrid and Munich and a Delivery Hero acquisition bid. The biggest catalyst to emerge was confirmation of a 2027 Houston robotaxi rollout with Nuro and Lucid, while regulatory risks intensified as UBER sued New York City over driver rules and faced opposition in Illinois and Saudi Arabia. Despite market fluctuations early on, UBER stock gained investor confidence by month’s end, supported by strong Q2 revenue, analyst upgrades like Tigress Financial’s raised target, and hedge fund positioning amid sector trends.",
         "digestTemplate" : "Over the past month, UBER {{UBER}} advanced its transformation into a diversified “everything app” through AI-driven productivity, robotaxi partnerships with companies like Nvidia, Lucid, and WeRide, and expansion of delivery and mobility initiatives including commercial pilots in Madrid and Munich and a Delivery Hero acquisition bid. The biggest catalyst to emerge was confirmation of a 2027 Houston robotaxi rollout with Nuro and Lucid, while regulatory risks intensified as UBER sued New York City over driver rules and faced opposition in Illinois and Saudi Arabia. Despite market fluctuations early on, UBER stock gained investor confidence by month’s end, supported by strong Q2 revenue, analyst upgrades like Tigress Financial’s raised target, and hedge fund positioning amid sector trends.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-29",
@@ -15883,7 +15883,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, UL [-0.30%] (Unilever) advanced a defining theme of innovation and expansion through its Global Innovation Center in New Haven focused on AI and quantum computing, a media platform investment, sustainable packaging growth, and evolving food sector strategy via a definitive merger agreement with McCormick that replaced earlier stake plans. The biggest catalyst or risk to emerge is the regulatory landscape shaping sustainable packaging and digital transformation, highlighted during the week of June 8–13 amid earnings and strategic shifts led by CEO Marie-Claire Gasco-Buisson. With no material developments reported in the final week beginning June 22, UL’s stock trajectory remains anchored to the earlier momentum from innovation and consolidation efforts.",
         "digestTemplate" : "Over the past month, UL {{UL}} (Unilever) advanced a defining theme of innovation and expansion through its Global Innovation Center in New Haven focused on AI and quantum computing, a media platform investment, sustainable packaging growth, and evolving food sector strategy via a definitive merger agreement with McCormick that replaced earlier stake plans. The biggest catalyst or risk to emerge is the regulatory landscape shaping sustainable packaging and digital transformation, highlighted during the week of June 8–13 amid earnings and strategic shifts led by CEO Marie-Claire Gasco-Buisson. With no material developments reported in the final week beginning June 22, UL’s stock trajectory remains anchored to the earlier momentum from innovation and consolidation efforts.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -16308,7 +16308,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, Vertiv (VRT [-6.82%]) was defined by rising demand for AI-powered data center infrastructure driving strategic growth and financial confidence. The biggest catalyst was the deepening NVIDIA partnership, including co-development of an 800-volt DC power architecture and a production-grade digital twin for SmartRun in NVIDIA Omniverse DSX, while GLJ Research’s upgrade to Hold from Sell highlighted evolving risk perceptions amid valuation questions. The stock reached a high early in June amid strong Q1 and Q2 earnings, completed ThermoKey S.p.A. acquisition, raised guidance, and maintained investor interest through dividend approvals and S&P 500 inclusion.",
         "digestTemplate" : "Over the past month, Vertiv (VRT {{VRT}}) was defined by rising demand for AI-powered data center infrastructure driving strategic growth and financial confidence. The biggest catalyst was the deepening NVIDIA partnership, including co-development of an 800-volt DC power architecture and a production-grade digital twin for SmartRun in NVIDIA Omniverse DSX, while GLJ Research’s upgrade to Hold from Sell highlighted evolving risk perceptions amid valuation questions. The stock reached a high early in June amid strong Q1 and Q2 earnings, completed ThermoKey S.p.A. acquisition, raised guidance, and maintained investor interest through dividend approvals and S&P 500 inclusion.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-29",
@@ -16733,7 +16733,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, Vistra Corp. (VST [+7.28%]) anchored its strategy in powering AI-driven energy demand through nuclear, renewable, and natural gas expansion while integrating major acquisitions like Cogentrix and Calpine. The biggest catalyst was Vistra’s selection as the primary energy provider for two $10 billion AI infrastructure projects backed by KKR—one with Nvidia and the Kuwait Investment Authority, the other with Helix Digital Infrastructure—while insider sales and project delays emerged as key risks. Despite strong earnings, ongoing buybacks, and analyst endorsements such as Bernstein’s Outperform rating, VST’s stock repeatedly dipped below key moving averages amid shifting market sentiment.",
         "digestTemplate" : "Over the past month, Vistra Corp. (VST {{VST}}) anchored its strategy in powering AI-driven energy demand through nuclear, renewable, and natural gas expansion while integrating major acquisitions like Cogentrix and Calpine. The biggest catalyst was Vistra’s selection as the primary energy provider for two $10 billion AI infrastructure projects backed by KKR—one with Nvidia and the Kuwait Investment Authority, the other with Helix Digital Infrastructure—while insider sales and project delays emerged as key risks. Despite strong earnings, ongoing buybacks, and analyst endorsements such as Bernstein’s Outperform rating, VST’s stock repeatedly dipped below key moving averages amid shifting market sentiment.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -17095,7 +17095,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, VVOS [-81.98%] (Vivos Therapeutics) advanced its defining theme of financial stabilization and growth through strategic financing and expanded partnerships, including a senior debt-to-equity swap with Streeterville Capital and collaborations with a leading pharmaceutical firm and the Florida Cardiology Group. The biggest catalyst or risk to emerge is the upcoming US SEC rights offering, alongside FDA approval for a new clinical trial phase announced during the week of June 8, which will shape future regulatory and funding momentum. With continued efforts to maintain Nasdaq listing status and extend financing agreements through the end of June, VVOS now sits at a pivotal juncture tied to clinical progress and capital execution.",
         "digestTemplate" : "Over the past month, VVOS {{VVOS}} (Vivos Therapeutics) advanced its defining theme of financial stabilization and growth through strategic financing and expanded partnerships, including a senior debt-to-equity swap with Streeterville Capital and collaborations with a leading pharmaceutical firm and the Florida Cardiology Group. The biggest catalyst or risk to emerge is the upcoming US SEC rights offering, alongside FDA approval for a new clinical trial phase announced during the week of June 8, which will shape future regulatory and funding momentum. With continued efforts to maintain Nasdaq listing status and extend financing agreements through the end of June, VVOS now sits at a pivotal juncture tied to clinical progress and capital execution.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-29",
@@ -17457,7 +17457,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, Verizon (VZ [+4.94%]) advanced its defining theme of integrating AI into customer service and expanding fiber connectivity through the Frontier acquisition while streamlining pricing and financial operations. The biggest risk emerged from the U.S. Supreme Court’s ruling on FCC authority during the first week, compounded by ongoing competitive pressure from SpaceX’s Starlink. After launching AI tools, announcing a capital strategy and new area code, completing a cash tender offer, and reporting strong earnings with plan refreshes and partnerships, VZ stock saw heightened investor interest amid execution of its long-term growth ambitions.",
         "digestTemplate" : "Over the past month, Verizon (VZ {{VZ}}) advanced its defining theme of integrating AI into customer service and expanding fiber connectivity through the Frontier acquisition while streamlining pricing and financial operations. The biggest risk emerged from the U.S. Supreme Court’s ruling on FCC authority during the first week, compounded by ongoing competitive pressure from SpaceX’s Starlink. After launching AI tools, announcing a capital strategy and new area code, completing a cash tender offer, and reporting strong earnings with plan refreshes and partnerships, VZ stock saw heightened investor interest amid execution of its long-term growth ambitions.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -17882,7 +17882,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, WMT [-1.87%]’s defining theme was its aggressive expansion into automation and ultra-fast grocery delivery, highlighted by the launch of the Nella Comfort Kit, broader 30-minute and drone delivery rollouts, and the Symbotic acquisition to boost operational efficiency. The biggest catalyst or risk to emerge was the CEO transition from Andy Sam Walton to John Furner alongside ongoing antitrust scrutiny over pricing strategies, which could affect operational stability. By month’s end, WMT stock stood strong after exceeding earnings expectations and earning Bernstein’s reaffirmed positive outlook during the Walmart Deals launch.",
         "digestTemplate" : "Over the past month, WMT {{WMT}}’s defining theme was its aggressive expansion into automation and ultra-fast grocery delivery, highlighted by the launch of the Nella Comfort Kit, broader 30-minute and drone delivery rollouts, and the Symbotic acquisition to boost operational efficiency. The biggest catalyst or risk to emerge was the CEO transition from Andy Sam Walton to John Furner alongside ongoing antitrust scrutiny over pricing strategies, which could affect operational stability. By month’s end, WMT stock stood strong after exceeding earnings expectations and earning Bernstein’s reaffirmed positive outlook during the Walmart Deals launch.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-01",
@@ -18272,7 +18272,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, ZBRA [-0.09%]’s defining theme was innovation in automation and operational efficiency, highlighted by launches including the Zebra Nucleus platform and Workcloud AI Suite at ZONE 2026, new DNA Software Platforms and AI-Powered Solutions, integrated Elo Pay offerings, and a machine vision ecosystem at Automate 2026. The biggest catalyst or risk to monitor remains sustained demand for AI-driven tools like the Zebra AI Suite, underscored by evolving market dynamics despite stable earnings reports and BNP Paribas maintaining an Outperform rating with a rising price target. ZBRA’s stock now reflects cautious optimism amid mixed market reactions and recognition in the Wall Street Journal’s Best Companies for the Future report, following a period of strong operational momentum.",
         "digestTemplate" : "Over the past month, ZBRA {{ZBRA}}’s defining theme was innovation in automation and operational efficiency, highlighted by launches including the Zebra Nucleus platform and Workcloud AI Suite at ZONE 2026, new DNA Software Platforms and AI-Powered Solutions, integrated Elo Pay offerings, and a machine vision ecosystem at Automate 2026. The biggest catalyst or risk to monitor remains sustained demand for AI-driven tools like the Zebra AI Suite, underscored by evolving market dynamics despite stable earnings reports and BNP Paribas maintaining an Outperform rating with a rising price target. ZBRA’s stock now reflects cautious optimism amid mixed market reactions and recognition in the Wall Street Journal’s Best Companies for the Future report, following a period of strong operational momentum.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -18697,7 +18697,7 @@
         "daysRequired" : 1,
         "digest" : "Over the past month, ZS [+32.30%] focused on advancing its AI-driven cybersecurity and Zero Trust platform amid evolving market perceptions of its role in securing autonomous agents. The biggest catalyst emerged in the first week when CEO Jay Chaudhry warned of an “AI Apocalypse” threatening the core business, sparking volatility despite strong fiscal performance and a new strategic partnership with a leading cybersecurity firm. After a temporary Nasdaq-100 removal and ongoing analyst reassessment—including reaffirmed Buy ratings—ZS regained its Nasdaq-100 spot by the final week as the company expanded the ZAgent Framework and Project AI-Guardian with major tech partners.",
         "digestTemplate" : "Over the past month, ZS {{ZS}} focused on advancing its AI-driven cybersecurity and Zero Trust platform amid evolving market perceptions of its role in securing autonomous agents. The biggest catalyst emerged in the first week when CEO Jay Chaudhry warned of an “AI Apocalypse” threatening the core business, sparking volatility despite strong fiscal performance and a new strategic partnership with a leading cybersecurity firm. After a temporary Nasdaq-100 removal and ongoing analyst reassessment—including reaffirmed Buy ratings—ZS regained its Nasdaq-100 spot by the final week as the company expanded the ZAgent Framework and Project AI-Guardian with major tech partners.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -19051,7 +19051,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:09.648Z",
+        "generatedAt" : "2026-12-04T23:10:06.774Z",
         "sources" : [
           {
             "date" : "2026-11-30",
@@ -19124,7 +19124,7 @@
         "daysRequired" : 1,
         "digest" : "CRSP [-10.71%] advanced after reporting narrower quarterly losses alongside gene editing pipeline progress, lifting momentum for Brian [-7.79%]’s holdings. ASTS [-21.56%] declined as sector attention shifted away from space connectivity toward unrelated financial innovation. Brian should monitor SERV [-7.55%] for near-term developments as market rotation into AI infrastructure unfolds.",
         "digestTemplate" : "CRSP {{CRSP}} advanced after reporting narrower quarterly losses alongside gene editing pipeline progress, lifting momentum for Brian {{user:brian}}’s holdings. ASTS {{ASTS}} declined as sector attention shifted away from space connectivity toward unrelated financial innovation. Brian should monitor SERV {{SERV}} for near-term developments as market rotation into AI infrastructure unfolds.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-25",
@@ -19194,7 +19194,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:09.648Z",
+        "generatedAt" : "2026-12-04T23:10:06.774Z",
         "sources" : [
           {
             "date" : "2026-11-27",
@@ -19476,7 +19476,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:10.232Z",
+        "generatedAt" : "2026-12-04T23:10:07.368Z",
         "sources" : [
           {
             "date" : "2026-12-01",
@@ -19549,7 +19549,7 @@
         "daysRequired" : 1,
         "digest" : "UBS raised its price target on ASML [-11.56%] amid expanding momentum in AI-linked tech leadership, lifting Gene [-2.46%]’s holdings at the forefront. VVOS [-81.98%] declined sharply after financial restructuring efforts unfolded amid ongoing operational pressures weighing on the stock. Gene should monitor HUT [+20.82%]’s next steps in positioning Bitcoin mining capacity within AI infrastructure development.",
         "digestTemplate" : "UBS raised its price target on ASML {{ASML}} amid expanding momentum in AI-linked tech leadership, lifting Gene {{user:gene}}’s holdings at the forefront. VVOS {{VVOS}} declined sharply after financial restructuring efforts unfolded amid ongoing operational pressures weighing on the stock. Gene should monitor HUT {{HUT}}’s next steps in positioning Bitcoin mining capacity within AI infrastructure development.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-28",
@@ -19619,7 +19619,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:10.232Z",
+        "generatedAt" : "2026-12-04T23:10:07.368Z",
         "sources" : [
           {
             "date" : "2026-11-25",
@@ -19901,35 +19901,21 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:09.648Z",
+        "generatedAt" : "2026-12-04T23:10:06.774Z",
         "sources" : [
           {
             "date" : "2026-11-30",
-            "link" : "https:\/\/www.fool.com\/investing\/2026\/11\/30\/palantir-technologies-stock-is-it-a-buy-at-less-than-175\/?.tsrc=rss",
+            "link" : "https:\/\/www.tikr.com\/blog\/vercels-ceo-says-my-main-customer-is-an-agent-thats-the-bet-behind-crowdstrikes-43-9-billion-zscaler-deal?ref=yahoofinance&tlnk=yf-261130-6m5mgvx7&.tsrc=rss",
             "score" : 8,
-            "source" : "Motley Fool",
-            "title" : "Palantir Technologies Stock: Is It a Buy at Less Than $175?"
+            "source" : "tikr.com",
+            "title" : "Vercel’s CEO Says “My Main Customer Is an Agent.” That’s the Bet Behind CrowdStrike’s $43.9 Billion Zscaler Deal"
           },
           {
             "date" : "2026-11-30",
-            "link" : "https:\/\/247wallst.com\/investing\/2026\/11\/30\/palantir-stock-has-become-expensive-for-a-reason-heres-my-price-target\/?.tsrc=rss",
-            "score" : 8,
-            "source" : "247wallst.com",
-            "title" : "Palantir Stock Has Become Expensive for a Reason. Here’s My Price Target"
-          },
-          {
-            "date" : "2026-11-30",
-            "link" : "https:\/\/finance.yahoo.com\/video\/teslaspacex-merger-could-happen-before-the-end-of-the-year-wsj-150331518.html?.tsrc=rss",
+            "link" : "https:\/\/finance.yahoo.com\/technology\/articles\/crowdstrike-ceo-dismisses-dilution-integration-003000085.html?.tsrc=rss",
             "score" : 8,
             "source" : "Yahoo Finance",
-            "title" : "Tesla–SpaceX merger could happen before the end of the year: WSJ"
-          },
-          {
-            "date" : "2026-11-30",
-            "link" : "https:\/\/finance.yahoo.com\/markets\/stocks\/article\/tesla-stock-rises-spacex-shares-slip-as-merger-talks-advance-135950990.html?.tsrc=rss",
-            "score" : 8,
-            "source" : "Yahoo Finance",
-            "title" : "Tesla stock rises, SpaceX shares slip as merger talks advance"
+            "title" : "CrowdStrike CEO Dismisses Dilution, Integration Concerns Over $44 Billion Zscaler Deal, Says It Will Boost Cash Flow: 'Immediately Accretive'"
           },
           {
             "date" : "2026-11-30",
@@ -19944,6 +19930,20 @@
             "score" : 8,
             "source" : "tikr.com",
             "title" : "Texas Is Racing to Approve SpaceX’s $24 Billion Starbase Data Center Before Its New Governor Can Halt It"
+          },
+          {
+            "date" : "2026-11-30",
+            "link" : "https:\/\/www.fool.com\/investing\/2026\/11\/30\/palantir-technologies-stock-is-it-a-buy-at-less-than-175\/?.tsrc=rss",
+            "score" : 8,
+            "source" : "Motley Fool",
+            "title" : "Palantir Technologies Stock: Is It a Buy at Less Than $175?"
+          },
+          {
+            "date" : "2026-11-30",
+            "link" : "https:\/\/247wallst.com\/investing\/2026\/11\/30\/palantir-stock-has-become-expensive-for-a-reason-heres-my-price-target\/?.tsrc=rss",
+            "score" : 8,
+            "source" : "247wallst.com",
+            "title" : "Palantir Stock Has Become Expensive for a Reason. Here’s My Price Target"
           },
           {
             "date" : "2026-11-30",
@@ -19974,7 +19974,7 @@
         "daysRequired" : 1,
         "digest" : "Marvell’s revenue uplift fueled MRVL [-4.94%]’s surge, giving Kevin [-4.14%] a strong lift as chip demand momentum returned. ZS [+32.30%] stumbled after issuing underwhelming guidance despite solid results, dragging on sentiment. Kevin can monitor VRT [-6.82%]’s new product rollout for clues about ongoing AI infrastructure expansion.",
         "digestTemplate" : "Marvell’s revenue uplift fueled MRVL {{MRVL}}’s surge, giving Kevin {{user:kevin}} a strong lift as chip demand momentum returned. ZS {{ZS}} stumbled after issuing underwhelming guidance despite solid results, dragging on sentiment. Kevin can monitor VRT {{VRT}}’s new product rollout for clues about ongoing AI infrastructure expansion.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-02",
@@ -20044,7 +20044,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:09.648Z",
+        "generatedAt" : "2026-12-04T23:10:06.774Z",
         "sources" : [
           {
             "date" : "2026-11-25",
@@ -20326,7 +20326,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:09.648Z",
+        "generatedAt" : "2026-12-04T23:10:06.775Z",
         "sources" : [
           {
             "date" : "2026-11-30",
@@ -20399,7 +20399,7 @@
         "daysRequired" : 1,
         "digest" : "Better-than-expected quarterly results lifted HD [+0.38%] after a distribution strategy expanded retail reach, while VZ [+4.94%] dipped amid shifting telecom partnership dynamics affecting investor sentiment. Lee [-2.80%] can monitor DKS [-3.46%] as core sales momentum and post-acquisition integration shape upcoming guidance. Upcoming earnings insights for AAPL [-1.04%] may clarify how sector shifts influence portfolio direction.",
         "digestTemplate" : "Better-than-expected quarterly results lifted HD {{HD}} after a distribution strategy expanded retail reach, while VZ {{VZ}} dipped amid shifting telecom partnership dynamics affecting investor sentiment. Lee {{user:lee}} can monitor DKS {{DKS}} as core sales momentum and post-acquisition integration shape upcoming guidance. Upcoming earnings insights for AAPL {{AAPL}} may clarify how sector shifts influence portfolio direction.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-06-02",
@@ -20469,7 +20469,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:09.648Z",
+        "generatedAt" : "2026-12-04T23:10:06.775Z",
         "sources" : [
           {
             "date" : "2026-11-25",
@@ -20751,7 +20751,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 1,
-        "generatedAt" : "2026-12-04T22:10:09.648Z",
+        "generatedAt" : "2026-12-04T23:10:06.774Z",
         "sources" : [
           {
             "date" : "2026-11-30",
@@ -20824,7 +20824,7 @@
         "daysRequired" : 1,
         "digest" : "A major investment disclosure lifted NBIS [-28.17%] as interest surged in optical networking for AI infrastructure, giving Rick [-0.04%] a standout performer. Rocket Lab’s stock stumbled after a competitor’s launch failure rippled through the space sector, weighing on RKLB [+6.80%]. Rick should monitor COHR [+25.22%]’s progress as photonics advances reshape connectivity in AI systems.",
         "digestTemplate" : "A major investment disclosure lifted NBIS {{NBIS}} as interest surged in optical networking for AI infrastructure, giving Rick {{user:rick}} a standout performer. Rocket Lab’s stock stumbled after a competitor’s launch failure rippled through the space sector, weighing on RKLB {{RKLB}}. Rick should monitor COHR {{COHR}}’s progress as photonics advances reshape connectivity in AI systems.",
-        "generatedAt" : "2026-12-04T23:00:26.372Z",
+        "generatedAt" : "2026-12-04T23:10:15.006Z",
         "sources" : [
           {
             "date" : "2026-05-29",
@@ -20894,7 +20894,7 @@
         },
         "daysOfData" : 207,
         "daysRequired" : 7,
-        "generatedAt" : "2026-12-04T22:10:09.648Z",
+        "generatedAt" : "2026-12-04T23:10:06.774Z",
         "sources" : [
           {
             "date" : "2026-11-25",
