@@ -547,7 +547,7 @@ components/
   RankChart.tsx       Bump chart of overall places over time (`computeRankSamples`).
   Records.tsx         <SeasonRecords> (Compare) + <PlayerBadges> (portfolio), from `computeRecords`.
   SeasonStrip.tsx     "Year 1 ends in 44 days." + a golf-bet line (`lib/season.ts`, `lib/golf-quip.ts`:
-                      plain on odd days, a joke on even days, by how close the bet is). Client-only text.
+                      a new line daily, list chosen by how close the bet is). Client-only text.
   Icons.tsx, TickerBadge.tsx, Segmented.tsx   Shared line icons, ticker tile, pill switch.
   DigestPanel.tsx     News-digest card composed on /stock/[ticker], /portfolio/[user], and the
                       Compare home view. Position varies per page (between RangeTabs and Position
