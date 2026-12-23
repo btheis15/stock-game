@@ -154,7 +154,7 @@ that re-scope the data. The Compare and per-player views open on **1D** by
 default.
 
 The **1D view** is special: the x-axis spans the full trading day
-(7 AM to 6 PM ET, with pre-market and after-hours shaded), the line shows what's happened so far, and the
+(9:30 AM to 4 PM ET, with pre-market and after-hours as thin shaded slivers), the line shows what's happened so far, and the
 most-recent point pulses gently while the market is live. A "● Market open"
 or "● Market closed" badge sits just above the chart in 1D so you know
 which state you're in, with a "Last updated" timestamp next to it. When the market is closed, the badge also says when it next opens, like "Opens in 14h 20m" or "Opens Mon 9:30 AM ET".

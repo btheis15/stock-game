@@ -68,7 +68,10 @@ export function TabBar() {
   const pathname = usePathname();
   return (
     <nav
-      className="fixed bottom-0 left-0 right-0 z-50 bg-chrome backdrop-blur-md border-t border-hairline-deep"
+      // Solid on purpose, same as the status-bar strip in app/layout.tsx: iOS
+      // paints its own fade over the bottom edge when the bar is translucent,
+      // and re-renders a backdrop blur visibly while the splash fades out.
+      className="fixed bottom-0 left-0 right-0 z-50 bg-page border-t border-hairline-deep"
       style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
     >
       <div className="max-w-md mx-auto flex items-center justify-around h-16">

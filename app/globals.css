@@ -412,6 +412,19 @@ h2, h3 { text-wrap: balance; }
   background: #000;
 }
 
+/* Nothing but the splash paints until it starts to leave. While iOS grows the
+   launch viewport, the page below its edge (outside the fixed splash's reach)
+   and the tab bar jumping to its new position were what flickered along the
+   bottom. The hide lives in an animation's delay so it lets go by itself at 9s
+   (with splashFailsafe) if JS never runs. */
+:root:not([data-splash="skip"]):has(.splash:not(.is-leaving)) body > :not(.splash) {
+  animation: splashHold 1ms 9s backwards;
+}
+
+@keyframes splashHold {
+  from { visibility: hidden; }
+}
+
 .splash.is-leaving {
   animation: splashOut 640ms var(--ease-out-ios) forwards;
 }
@@ -503,7 +516,9 @@ h2, h3 { text-wrap: balance; }
 
 @keyframes splashOut {
   0% { opacity: 1; }
-  12% { opacity: 1; }
+  /* Solid for the first ~130ms: the page, tab bar and canvas all switch on
+     behind it before any of them can show through. */
+  20% { opacity: 1; }
   100% { opacity: 0; visibility: hidden; }
 }
 
@@ -631,7 +646,7 @@ button {
   --surface-page: #fafafa;
   --surface-solid: #fafafa;
   --surface-chrome: rgb(255 255 255 / 0.92);
-  --surface-chrome-soft: rgb(255 255 255 / 0.92);
+  --surface-chrome-soft: rgb(250 250 250 / 0.92); /* page color: no seam under the status bar */
   --surface-card: #ffffff;
   --surface-card-solid: #ffffff;
   --surface-card-95: #ffffff;
@@ -712,23 +727,9 @@ button {
   --border-ghost: #283260;
 }
 
-/* Dawn/dusk wash — a fixed indigo gradient behind the twilight page.
-   The dark theme deliberately keeps pure #000 (OLED rule, DESIGN.md §2.1);
-   twilight gets the atmosphere. P3 variant blooms slightly richer. */
-:root[data-theme="twilight"] body {
-  background-image: linear-gradient(180deg, #131a3a 0%, #0b1024 45%);
-  background-attachment: fixed;
-}
-
-@supports (color: color(display-p3 1 1 1)) {
-  :root[data-theme="twilight"] body {
-    background-image: linear-gradient(
-      180deg,
-      color(display-p3 0.07 0.1 0.25) 0%,
-      #0b1024 45%
-    );
-  }
-}
+/* Twilight is one flat color, like the other themes. It used to have a
+   gradient wash, but the status-bar strip and tab bar have to be solid (see
+   app/layout.tsx), so the lighter top of the wash showed as a seam. */
 
 /* Smooth surface/text transitions when the theme flips at session boundaries.
    Every semantic-token utility class is listed; when you mint a new token,
