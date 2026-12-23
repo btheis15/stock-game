@@ -449,7 +449,7 @@ components/
                       gives the 0% reference. Headline: "{leader} leads" or "It's a tie".
                       Gap to 2nd in percentage POINTS (`fmtPts`), never dollars: rank is by
                       range return, so a dollar gap can come out negative. <SeasonStrip />
-                      (day number, days to the golf bet) sits under it. Add/Manage fund live
+                      (year-end countdown + golf-bet line) sits under it. Add/Manage fund live
                       in the "•••" menu. Below the leaderboard: <ClosingBell />, then the
                       InsightsCard rail, <RankChart />, <LeadTape />, <SeasonRecords />. Leaderboard renders as
                       a sports-standings style stack of <UserRow>s (rank + color dot + name
@@ -546,7 +546,8 @@ components/
                       derives it from intraday + the 1D analysis; "Today so far" until the close.
   RankChart.tsx       Bump chart of overall places over time (`computeRankSamples`).
   Records.tsx         <SeasonRecords> (Compare) + <PlayerBadges> (portfolio), from `computeRecords`.
-  SeasonStrip.tsx     Season / day number / days to the golf bet (`lib/season.ts`). Client-only text.
+  SeasonStrip.tsx     "Year 1 ends in 44 days." + a golf-bet line (`lib/season.ts`, `lib/golf-quip.ts`:
+                      plain on odd days, a joke on even days, by how close the bet is). Client-only text.
   Icons.tsx, TickerBadge.tsx, Segmented.tsx   Shared line icons, ticker tile, pill switch.
   DigestPanel.tsx     News-digest card composed on /stock/[ticker], /portfolio/[user], and the
                       Compare home view. Position varies per page (between RangeTabs and Position
