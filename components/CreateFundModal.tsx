@@ -28,6 +28,7 @@
 // dialog a11y, slide-up motion) all comes from <Sheet full> — this file
 // only owns the wizard content + the pinned footer actions.
 
+import { haptic } from "@/lib/haptics";
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Fund } from "@/lib/types";
 import { fmtWeightPct } from "@/lib/portfolio";
@@ -238,6 +239,7 @@ export function CreateFundModal({ open, onClose, onSaved, editing = null }: Prop
         const body = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(body.error ?? `Save failed (${res.status})`);
       }
+      haptic("success");
       onSaved();
       onClose();
     } catch (e) {
@@ -267,7 +269,7 @@ export function CreateFundModal({ open, onClose, onSaved, editing = null }: Prop
         <footer className="flex items-center gap-3 px-5 py-4 border-t border-hairline">
           {step > 1 && (
             <button
-              className="text-[14px] text-ink-muted px-3 py-2"
+              className="text-[15px] text-ink-muted px-3 py-2"
               onClick={() => {
                 setError(null);
                 setStep((s) => Math.max(1, s - 1) as 1 | 2 | 3);
@@ -280,7 +282,7 @@ export function CreateFundModal({ open, onClose, onSaved, editing = null }: Prop
           <div className="flex-1" />
           {step < 3 && (
             <button
-              className="bg-white text-black font-semibold rounded-full px-5 py-2.5 text-[14px] disabled:opacity-40"
+              className="bg-white text-black font-semibold rounded-full px-5 py-2.5 text-[15px] disabled:opacity-40"
               disabled={
                 (step === 1 && !canAdvanceFromStep1) ||
                 (step === 2 && !canAdvanceFromStep2)
@@ -295,7 +297,7 @@ export function CreateFundModal({ open, onClose, onSaved, editing = null }: Prop
           )}
           {step === 3 && (
             <button
-              className="bg-white text-black font-semibold rounded-full px-5 py-2.5 text-[14px] disabled:opacity-40"
+              className="bg-white text-black font-semibold rounded-full px-5 py-2.5 text-[15px] disabled:opacity-40"
               disabled={!canSave}
               onClick={save}
             >
@@ -353,7 +355,7 @@ function FundIntro() {
   ];
   return (
     <div className="mb-5 rounded-xl bg-card-50 border border-hairline p-4">
-      <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-ink-faint mb-1.5">
+      <div className="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-faint mb-1.5">
         What&rsquo;s a fund?
       </div>
       <p className="text-[13px] text-ink-3 leading-relaxed">
@@ -363,7 +365,7 @@ function FundIntro() {
         Feb&nbsp;5, 2026 baseline — the same starting line as everyone else —
         then tracks live against real prices.
       </p>
-      <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-ink-faint mt-4 mb-2">
+      <div className="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-faint mt-4 mb-2">
         How to build one
       </div>
       <ol className="space-y-2">
@@ -378,7 +380,7 @@ function FundIntro() {
           </li>
         ))}
       </ol>
-      <p className="text-[12px] text-ink-faint leading-relaxed mt-4">
+      <p className="text-[13px] text-ink-faint leading-relaxed mt-4">
         After you save, your fund shows up on the Compare chart and leaderboard.
         New funds start hidden so the chart doesn&rsquo;t get crowded — tap{" "}
         <span className="text-ink-3">Filter</span> to switch yours on. You can
@@ -403,7 +405,7 @@ function StepName({
   return (
     <div className="space-y-4">
       <label className="block">
-        <div className="text-[12px] font-medium text-ink-muted mb-1.5">
+        <div className="text-[13px] font-medium text-ink-muted mb-1.5">
           Fund name
         </div>
         <input
@@ -413,14 +415,14 @@ function StepName({
           placeholder="e.g. Theis Trust"
           value={name}
           onChange={(e) => setName(e.target.value)}
-          className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[16px] text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost"
+          className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[17px] text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost"
         />
         <div className="text-[11px] text-ink-faint mt-1.5">
           Shown on the leaderboard and chart legend.
         </div>
       </label>
       <label className="block">
-        <div className="text-[12px] font-medium text-ink-muted mb-1.5">
+        <div className="text-[13px] font-medium text-ink-muted mb-1.5">
           Your name <span className="text-ink-ghost">(optional)</span>
         </div>
         <input
@@ -429,7 +431,7 @@ function StepName({
           placeholder="e.g. Brian"
           value={creator}
           onChange={(e) => setCreator(e.target.value)}
-          className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[16px] text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost"
+          className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[17px] text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost"
         />
         <div className="text-[11px] text-ink-faint mt-1.5">
           Shown in the leaderboard card + the git commit on save. Remembered
@@ -500,7 +502,7 @@ function StepSearch({
 
   return (
     <div className="space-y-3">
-      <p className="text-[12px] text-ink-muted leading-snug">
+      <p className="text-[13px] text-ink-muted leading-snug">
         Search by company name or ticker symbol, then tap a result to add it.
         Stocks, ETFs, and mutual funds all work — add as many as you like.
         You&rsquo;ll set how the money splits between them next.
@@ -511,11 +513,11 @@ function StepSearch({
         placeholder="Search tickers, ETFs, mutual funds…"
         value={q}
         onChange={(e) => setQ(e.target.value)}
-        className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[16px] text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost"
+        className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[17px] text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost"
       />
       {holdings.length > 0 && (
         <div className="rounded-xl bg-card-50 border border-hairline p-3">
-          <div className="text-[10px] font-bold tracking-[0.12em] uppercase text-ink-faint mb-2">
+          <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink-faint mb-2">
             Selected ({holdings.length})
           </div>
           <div className="flex flex-wrap gap-1.5">
@@ -533,13 +535,13 @@ function StepSearch({
       )}
       <div>
         {loading && (
-          <div className="text-[12px] text-ink-faint py-2">Searching…</div>
+          <div className="text-[13px] text-ink-faint py-2">Searching…</div>
         )}
         {searchErr && (
-          <div className="text-[12px] text-red-400 py-2">{searchErr}</div>
+          <div className="text-[13px] text-red-400 py-2">{searchErr}</div>
         )}
         {!loading && !searchErr && q.trim().length > 0 && results.length === 0 && (
-          <div className="text-[12px] text-ink-faint py-2">
+          <div className="text-[13px] text-ink-faint py-2">
             No matches. Try a different name or symbol.
           </div>
         )}
@@ -629,7 +631,7 @@ function StepWeights({
   return (
     <div className="space-y-3">
       <div className="flex items-center justify-between">
-        <div className="text-[12px] text-ink-muted">
+        <div className="text-[13px] text-ink-muted">
           Set how each holding is weighted. $100,000 is split by these
           percentages at the Feb 5, 2026 close.
         </div>
@@ -645,10 +647,10 @@ function StepWeights({
           <li key={h.ticker} className="px-3 py-3">
             <div className="flex items-center gap-2">
               <div className="flex-1 min-w-0">
-                <div className="text-[14px] font-semibold text-ink">
+                <div className="text-[15px] font-semibold text-ink">
                   {h.ticker}
                 </div>
-                <div className="text-[12px] text-ink-faint truncate">
+                <div className="text-[13px] text-ink-faint truncate">
                   {h.name}
                 </div>
               </div>
@@ -667,12 +669,12 @@ function StepWeights({
                     (e.currentTarget as HTMLInputElement).blur();
                   }
                 }}
-                className="w-20 bg-card-solid border border-hairline rounded-lg px-2 py-1.5 text-[14px] text-right text-ink focus:outline-none focus:border-edge-ghost tabular-nums"
+                className="w-20 bg-card-solid border border-hairline rounded-lg px-2 py-1.5 text-[15px] text-right text-ink focus:outline-none focus:border-edge-ghost tabular-nums"
               />
-              <span className="text-[14px] text-ink-faint">%</span>
+              <span className="text-[15px] text-ink-faint">%</span>
               <button
                 onClick={() => removeHolding(h.ticker)}
-                className="text-ink-ghost hover:text-ink-muted text-[18px] px-1"
+                className="text-ink-ghost hover:text-ink-muted text-[17px] px-1"
                 aria-label={`Remove ${h.ticker}`}
               >
                 ×

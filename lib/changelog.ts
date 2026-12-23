@@ -36,6 +36,70 @@ export interface ChangelogEntry {
 // reverse-chronological order makes the file easy to scan.
 export const CHANGELOG: ChangelogEntry[] = [
   {
+    id: "closing-bell",
+    date: "2026-12-23",
+    category: "New",
+    icon: "🔔",
+    title: "Closing bell recap",
+    summary:
+      "The day in four quick cards: who won it, the best and worst pick, and where everyone stands.",
+    details: [
+      "Tap Closing bell under the leaderboard and swipe through. While the market's open it's called Today so far and keeps up with prices.",
+      "The last card has a Share recap button that makes a picture you can drop in the group chat.",
+    ],
+  },
+  {
+    id: "race-and-records",
+    date: "2026-12-23",
+    category: "New",
+    icon: "🏁",
+    title: "The race so far, and season records",
+    summary:
+      "See every time someone got passed since day one, plus who holds the longest reign, best day and biggest comeback.",
+    details: [
+      "Scroll down the Compare screen to The race so far. First place is on top, and lines cross when someone gets passed. Tap a name to follow one person, or drag across to see the order on any date.",
+      "Season records sits just below it. Anyone holding a record also gets a badge on their own page.",
+      "The top of Compare now counts down the days to the golf bet and says who's buying right now.",
+    ],
+  },
+  {
+    id: "rival-line",
+    date: "2026-12-23",
+    category: "New",
+    icon: "🎯",
+    title: "What it would take to catch up",
+    summary:
+      "Each portfolio now shows how far behind the next person you are, and what would close the gap.",
+    details: [
+      "Open anyone's portfolio and look under the chart. It names the closest rival, the dollar gap, and how far your biggest stock (one they don't also own) or your whole portfolio would have to move to catch them.",
+    ],
+  },
+  {
+    id: "better-charts",
+    date: "2026-12-23",
+    category: "Improved",
+    icon: "✌️",
+    title: "Charts you can really dig into",
+    summary:
+      "Put two fingers on any chart to measure the change between two moments.",
+    details: [
+      "One finger still scrubs, and now the time follows your finger and the rest of the line fades back. Add a second finger to see how much everything moved between the two.",
+      "Names sit at the end of each line, and on 1D the shaded parts are before the opening bell and after the close.",
+    ],
+  },
+  {
+    id: "stocks-search",
+    date: "2026-12-23",
+    category: "Improved",
+    icon: "🔍",
+    title: "Search and sort stocks",
+    summary:
+      "The Stocks tab now has search, a Today or All time switch, and sorting by top gainers, top losers or A to Z.",
+    details: [
+      "The little chart on each row matches the switch: today's prices, or everything since the game began. The color strip under each symbol shows who owns it.",
+    ],
+  },
+  {
     id: "rank-change-arrows",
     date: "2026-10-27",
     category: "New",

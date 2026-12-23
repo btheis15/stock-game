@@ -169,19 +169,19 @@ export function DigestPanel({ digest, loading, range }: Props) {
         >
           <SignalDot avg={digest.avgRelevanceScore} />
           <div className="flex-1 min-w-0">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink-faint">
+            <div className="flex flex-wrap items-center justify-between gap-x-2">
+              <span className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink-faint whitespace-nowrap">
                 {SHORT_RANGE_LABELS[range]}
                 {(digest.narrativeGeneratedAt ?? digest.generatedAt) && (
                   <RelativeTime
                     iso={digest.narrativeGeneratedAt ?? digest.generatedAt}
-                    className="ml-1.5 font-normal normal-case tracking-normal text-[10px] text-ink-ghost"
+                    className="ml-1.5 font-normal normal-case tracking-normal text-[11px] text-ink-ghost"
                   />
                 )}
               </span>
               <span className="flex items-center gap-2">
                 {digest.dataMaturity === "partial" && (
-                  <span className="text-[10px] font-semibold uppercase tracking-[0.1em] text-ink-faint">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.1em] text-ink-faint">
                     Partial
                   </span>
                 )}
@@ -232,7 +232,7 @@ export function DigestPanel({ digest, loading, range }: Props) {
                         href={s.link}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[12px] leading-[1.4] text-ink-3 hover:text-ink block"
+                        className="text-[13px] leading-[1.4] text-ink-3 hover:text-ink block"
                       >
                         {s.title}
                         <span className="ml-1.5 text-ink-faint">· {s.source}</span>
@@ -348,8 +348,8 @@ function InlineAIAttribution({ digest }: { digest: WindowDigest }) {
       : digest.aiEngine ?? null;
   if (!engineLabel) return null;
   return (
-    <span className="text-[10px] tracking-[0.04em] text-ink-ghost whitespace-nowrap">
-      ⬡ Summarized by {engineLabel}
+    <span className="text-[11px] tracking-[0.04em] text-ink-ghost whitespace-nowrap">
+      <span className="sr-only">Summarized by </span>⬡ {engineLabel}
     </span>
   );
 }
@@ -384,7 +384,7 @@ function InsufficientPanel({ range, digest }: { range: Range; digest: WindowDige
         <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink-faint">
           {SHORT_RANGE_LABELS[range]}
         </div>
-        <div className="mt-1 text-[12px] text-ink-muted">{label}</div>
+        <div className="mt-1 text-[13px] text-ink-muted">{label}</div>
       </div>
     </div>
   );

@@ -9,6 +9,8 @@
 // Reduced motion: the global CSS guard freezes the particles; the toast
 // still renders (it's information, not decoration).
 import { useEffect, useMemo, useState } from "react";
+import { haptic } from "@/lib/haptics";
+import { CrownIcon } from "./Icons";
 
 const PARTICLES = 40;
 
@@ -31,6 +33,7 @@ export function Celebration({
       // storage unavailable → still celebrate, just maybe twice
     }
     setShow(true);
+    haptic("success");
     const id = window.setTimeout(() => setShow(false), 3200);
     return () => window.clearTimeout(id);
   }, [storageKey]);
@@ -81,7 +84,10 @@ export function Celebration({
             backgroundImage: `linear-gradient(90deg, color-mix(in srgb, ${color} 14%, transparent), transparent 70%)`,
           }}
         >
-          👑 {leaderName} takes the ALL-time lead
+          <span className="flex items-center gap-2">
+            <CrownIcon />
+            {leaderName} takes the all-time lead
+          </span>
         </div>
       </div>
     </>

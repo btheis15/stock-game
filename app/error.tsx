@@ -31,7 +31,7 @@ export default function Error({
       <button
         type="button"
         onClick={() => reset()}
-        className="press inline-flex items-center mt-6 px-5 py-2.5 rounded-full bg-white text-black text-[14px] font-semibold"
+        className="press inline-flex items-center mt-6 px-5 py-2.5 rounded-full bg-white text-black text-[15px] font-semibold"
       >
         Try again
       </button>

@@ -18,8 +18,8 @@ const STATE_STYLES: Record<MarketSessionState, StateStyle> = {
   // Indigo-300 for both extended-hours states so the badge reads cool/dim,
   // distinct from the bright green of regular hours. Pulse stays on because
   // bars are still streaming in.
-  premarket: { label: "Pre-market", color: "#A5B4FC", pulse: true },
-  afterhours: { label: "After hours", color: "#A5B4FC", pulse: true },
+  premarket: { label: "Pre-market", color: "var(--session-extended)", pulse: true },
+  afterhours: { label: "After hours", color: "var(--session-extended)", pulse: true },
   closed: { label: "Market closed", color: "#71717A", pulse: false },
 };
 
@@ -106,7 +106,7 @@ export function MarketStateBadge({
     <div className="px-4 -mt-1 mb-1">
       <div className="flex items-center gap-2">
         <span
-          className="inline-flex items-center gap-1.5 text-[10px] font-bold tracking-[0.12em] uppercase"
+          className="inline-flex items-center gap-1.5 text-[11px] font-bold tracking-[0.12em] uppercase"
           style={{ color: style.color }}
         >
           <span
@@ -125,7 +125,7 @@ export function MarketStateBadge({
           <RelativeTime
             iso={generatedAt}
             prefix="Updated"
-            className="text-[10px] font-medium tracking-wide text-ink-ghost"
+            className="text-[11px] font-medium tracking-wide text-ink-ghost"
           />
         )}
       </div>

@@ -63,19 +63,12 @@ export function LeadTape({
             : "Each stripe is a trading day, colored by who led the game."}
         </div>
 
-        <div className="mt-3 pt-3 border-t border-hairline space-y-1.5 text-[12px]">
-          {history.longestReign && (
-            <RecordLine
-              label="Longest reign"
-              color={colorOf(history.longestReign.id)}
-              text={`${nameOf(history.longestReign.id)} · ${history.longestReign.days} trading day${history.longestReign.days === 1 ? "" : "s"}`}
-            />
-          )}
+        <div className="mt-3 pt-3 border-t border-hairline space-y-1.5 text-[13px]">
           {history.currentStreak && (
             <RecordLine
               label="Current run"
               color={colorOf(history.currentStreak.id)}
-              text={`👑 ${nameOf(history.currentStreak.id)} · ${history.currentStreak.days} trading day${history.currentStreak.days === 1 ? "" : "s"} and counting`}
+              text={`${nameOf(history.currentStreak.id)} · ${history.currentStreak.days} trading day${history.currentStreak.days === 1 ? "" : "s"} and counting`}
             />
           )}
           {history.totals.length > 0 && (

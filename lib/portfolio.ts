@@ -41,6 +41,18 @@ export function lastKnownClose(series: TickerSeries, date: string): number {
   return val;
 }
 
+/**
+ * Freshest price we hold for a ticker: the last intraday bar when today has
+ * one, else the last daily close. Everything that shows a "current" number
+ * (hero, holdings, donut, movers) reads this so they can't disagree after
+ * hours, when the intraday feed keeps moving past the 4 PM close.
+ */
+export function latestPrice(series: TickerSeries): number {
+  const bars = series.intraday;
+  if (bars && bars.length > 0) return bars[bars.length - 1].close;
+  return series.closes[series.closes.length - 1]?.close ?? series.startClose;
+}
+
 export function sharesFor(userId: UserId, series: TickerSeries): number {
   return perHoldingDollars(userId) / series.startClose;
 }
@@ -161,11 +173,14 @@ export function intradayBaselineSeries(
   const prevDate =
     prevDates[prevDates.length - 1] ??
     data.tradingDates[data.tradingDates.length - 1];
-  const previousClose = shares * lastKnownClose(s, prevDate);
+  const previousClose =
+    shares * lastKnownClose(s, prevDate) + dividendsReceived(s, shares, prevDate);
 
+  // Dividend cash included, matching baselinePortfolioSeries — otherwise the
+  // live value drops every dividend SPY has paid since game start.
   const points = (s.intraday ?? []).map((b) => ({
     date: b.t,
-    value: shares * b.close,
+    value: shares * b.close + dividendsReceived(s, shares, b.t.slice(0, 10)),
   }));
   return { points, previousClose };
 }
@@ -176,7 +191,10 @@ export function weeklyBaselineSeries(data: PriceData): PortfolioPoint[] | null {
   const series = weeklyTickerSeries(s);
   if (!series) return null;
   const shares = STARTING_PORTFOLIO_DOLLARS / s.startClose;
-  return series.map((p) => ({ date: p.date, value: shares * p.value }));
+  return series.map((p) => ({
+    date: p.date,
+    value: shares * p.value + dividendsReceived(s, shares, p.date.slice(0, 10)),
+  }));
 }
 
 // --- User-created funds -----------------------------------------------------
@@ -243,7 +261,10 @@ export function intradayFundSeries(
 
   const unfetched = unfetchedHoldingDollars(data, fund);
   const previousClose = seriesByTicker.reduce((sum, s) => {
-    return sum + fundHoldingShares(fund, s.ticker, s) * lastKnownClose(s, prevDate);
+    const shares = fundHoldingShares(fund, s.ticker, s);
+    return (
+      sum + shares * lastKnownClose(s, prevDate) + dividendsReceived(s, shares, prevDate)
+    );
   }, unfetched);
 
   const tsSet = new Set<string>();
@@ -271,7 +292,8 @@ export function intradayFundSeries(
       const fresh = m.get(t);
       if (fresh != null) lastSeen.set(series.ticker, fresh);
       const price = lastSeen.get(series.ticker)!;
-      total += fundHoldingShares(fund, series.ticker, series) * price;
+      const shares = fundHoldingShares(fund, series.ticker, series);
+      total += shares * price + dividendsReceived(series, shares, t.slice(0, 10));
     }
     points.push({ date: t, value: total });
   }
@@ -316,7 +338,8 @@ export function weeklyFundSeries(data: PriceData, fund: Fund): PortfolioPoint[] 
       const fresh = m.get(t);
       if (fresh != null) lastSeen.set(series.ticker, fresh);
       const price = lastSeen.get(series.ticker)!;
-      total += fundHoldingShares(fund, series.ticker, series) * price;
+      const shares = fundHoldingShares(fund, series.ticker, series);
+      total += shares * price + dividendsReceived(series, shares, t.slice(0, 10));
     }
     points.push({ date: t, value: total });
   }
@@ -732,6 +755,12 @@ export function fmtWeightPct(fraction: number, digits = 1): string {
   return `${(fraction * 100).toFixed(digits)}%`;
 }
 
+/** Percentage-point distance between two returns — "0.17 pts". Standings rank
+ *  by return, so the gap between them is points, never dollars. */
+export function fmtPts(n: number): string {
+  return `${(Math.abs(n) * 100).toFixed(2)} pts`;
+}
+
 /**
  * Share counts: up to 4 decimals, trailing zeros trimmed — "12.5",
  * "0.0431", "100". Fractional shares need the precision; whole-share
@@ -748,20 +777,33 @@ export function fmtShares(n: number): string {
  * 1D chart axis spans every period bars may arrive in.
  */
 export function sessionBoundsForDate(intradayDateUTC: string): [Date, Date] {
-  // ET is UTC-5 (winter) or UTC-4 (summer). Use UTC-4 Mar-Nov, UTC-5
-  // Dec-Feb as a rough heuristic. Wrong on the 4 DST transition days per
-  // year; harmless for axis rendering.
-  const dt = new Date(intradayDateUTC + "T00:00:00Z");
-  const month = dt.getUTCMonth(); // 0-indexed
-  const isEDT = month >= 2 && month <= 10;
-  const offset = isEDT ? 4 : 5; // hours behind UTC
-  const start = new Date(
-    `${intradayDateUTC}T${String(7 + offset).padStart(2, "0")}:00:00Z`
+  return [
+    etHourToDate(intradayDateUTC, EXTENDED_SESSION_START_HOUR_ET),
+    etHourToDate(intradayDateUTC, EXTENDED_SESSION_END_HOUR_ET),
+  ];
+}
+
+/** An ET wall-clock hour (9.5 = 9:30 AM) on a YYYY-MM-DD date, DST-aware. */
+function etHourToDate(date: string, hour: number): Date {
+  const midday = new Date(`${date}T17:00:00Z`);
+  const etHour = Number(
+    midday.toLocaleString("en-US", {
+      timeZone: "America/New_York",
+      hour: "numeric",
+      hour12: false,
+    })
   );
-  const end = new Date(
-    `${intradayDateUTC}T${String(18 + offset).padStart(2, "0")}:00:00Z`
-  );
-  return [start, end];
+  const midnight = Date.parse(`${date}T00:00:00Z`);
+  return new Date(midnight + (hour + 17 - etHour) * 3_600_000);
+}
+
+/** Regular-hours open and close for the date, honoring 1 PM early closes. */
+export function regularSessionForDate(date: string): [Date, Date] {
+  const early = marketEarlyCloseName(etHourToDate(date, 12)) != null;
+  return [
+    etHourToDate(date, REGULAR_SESSION_START_HOUR_ET),
+    etHourToDate(date, early ? EARLY_CLOSE_HOUR_ET : REGULAR_SESSION_END_HOUR_ET),
+  ];
 }
 
 export function rangeBounds(
@@ -880,11 +922,30 @@ export function rangeCloses(
       startClose;
     return { startClose, endClose };
   }
-  const { startDate, endDate } = rangeBounds(data.tradingDates, range);
+  const { startDate } = rangeBounds(data.tradingDates, range);
   return {
     startClose: lastKnownClose(series, startDate),
-    endClose: lastKnownClose(series, endDate),
+    // Live price, same as the page hero — not the last daily close, which
+    // lags it after hours.
+    endClose: latestPrice(series),
   };
+}
+
+/**
+ * A player's return over a range, from the same series the leaderboard and
+ * chart plot — so "What's driving it", Head to head and the standings always
+ * print the same number (dividends + spin-off child included).
+ */
+function portfolioRangePct(data: PriceData, userId: UserId, range: Range): number {
+  const intraday = intradayPortfolioSeries(data, userId);
+  const daily = portfolioSeries(data, userId);
+  const start =
+    range === "1D"
+      ? intraday.previousClose
+      : ((range === "1W" ? weeklyPortfolioSeries(data, userId) : null) ??
+          filterRange(daily, range))[0]?.value ?? 0;
+  const end = currentValueOf(intraday, daily) ?? start;
+  return start === 0 ? 0 : (end - start) / start;
 }
 
 export function analyzeRange(data: PriceData, range: Range): RangeAnalysis {
@@ -895,15 +956,12 @@ export function analyzeRange(data: PriceData, range: Range): RangeAnalysis {
 
   for (const u of USER_LIST) {
     const userMovers: RangeMover[] = [];
-    let startTotal = 0;
-    let endTotal = 0;
-    for (const t of u.tickers) {
-      const s = data.tickers[t];
-      if (!s) continue;
+    // Same position set as the portfolio total: picks + spin-off children.
+    for (const { series: s, shares } of portfolioValueEntries(data, u.id, endDate)) {
+      const t = s.ticker;
       // Spin-off-adjusted history for parents so a distribution (HON→HONA)
       // isn't scored as a ~-50% loser; shares stay on the real series.
       const disp = spinoffDisplaySeries(s, data);
-      const shares = sharesFor(u.id, s);
       const { startClose, endClose } = rangeCloses(disp, data, range);
       const pct = startClose === 0 ? 0 : (endClose - startClose) / startClose;
       const dollars = shares * (endClose - startClose);
@@ -918,11 +976,9 @@ export function analyzeRange(data: PriceData, range: Range): RangeAnalysis {
       };
       userMovers.push(mover);
       allMovers.push(mover);
-      startTotal += shares * startClose;
-      endTotal += shares * endClose;
     }
     perUser[u.id] = {
-      pct: startTotal === 0 ? 0 : (endTotal - startTotal) / startTotal,
+      pct: portfolioRangePct(data, u.id, range),
       movers: userMovers,
     };
   }
@@ -964,7 +1020,7 @@ function spinoffHoldingRows(userId: UserId, data: PriceData): HoldingRow[] {
     if (!parent || !child || child.closes.length === 0) return [];
 
     const last = child.closes[child.closes.length - 1];
-    const currentClose = last.close;
+    const currentClose = latestPrice(child);
     const shares = spinoffChildShares(userId, parent, so.sharesPerParentShare);
     const divCash = dividendsReceived(child, shares, last.date);
     const currentValue = shares * currentClose + divCash;
@@ -1013,7 +1069,7 @@ export function buildHoldingRows(
     // only the return baseline (startClose) is rebased.
     const disp = spinoffDisplaySeries(s, data);
     const last = s.closes[s.closes.length - 1];
-    const currentClose = last.close;
+    const currentClose = latestPrice(s);
     const shares = sharesFor(userId, s);
     const divCash = dividendsReceived(s, shares, last.date);
     const currentValue = shares * currentClose + divCash;
@@ -1063,7 +1119,7 @@ export function buildFundHoldingRows(fund: Fund, data: PriceData): HoldingRow[] 
     const s = data.tickers[h.ticker];
     if (!s || s.closes.length === 0) return [];
     const last = s.closes[s.closes.length - 1];
-    const currentClose = last.close;
+    const currentClose = latestPrice(s);
     const shares = fundHoldingShares(fund, h.ticker, s);
     const divCash = dividendsReceived(s, shares, last.date);
     const currentValue = shares * currentClose + divCash;

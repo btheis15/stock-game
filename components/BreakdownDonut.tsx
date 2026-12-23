@@ -9,8 +9,9 @@
 import { useId, useMemo } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
+import { TickerBadge } from "./TickerBadge";
 import type { CompositionSlice } from "@/lib/portfolio-composition";
-import { fmtPct, fmtUSD } from "@/lib/portfolio";
+import { fmtUSD, fmtWeightPct } from "@/lib/portfolio";
 
 const TAU = Math.PI * 2;
 
@@ -36,14 +37,17 @@ function arcPath(
     ].join(" ");
   }
   const largeArc = end - start > Math.PI ? 1 : 0;
-  const x1 = cx + rOuter * Math.cos(start);
-  const y1 = cy + rOuter * Math.sin(start);
-  const x2 = cx + rOuter * Math.cos(end);
-  const y2 = cy + rOuter * Math.sin(end);
-  const x3 = cx + rInner * Math.cos(end);
-  const y3 = cy + rInner * Math.sin(end);
-  const x4 = cx + rInner * Math.cos(start);
-  const y4 = cy + rInner * Math.sin(start);
+  // Rounded: Node and the browser disagree on the last digit of cos/sin, which
+  // is enough to trip a hydration mismatch.
+  const at = (c: number, r: number, trig: number) => Number((c + r * trig).toFixed(3));
+  const x1 = at(cx, rOuter, Math.cos(start));
+  const y1 = at(cy, rOuter, Math.sin(start));
+  const x2 = at(cx, rOuter, Math.cos(end));
+  const y2 = at(cy, rOuter, Math.sin(end));
+  const x3 = at(cx, rInner, Math.cos(end));
+  const y3 = at(cy, rInner, Math.sin(end));
+  const x4 = at(cx, rInner, Math.cos(start));
+  const y4 = at(cy, rInner, Math.sin(start));
   return [
     `M ${x1} ${y1}`,
     `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${x2} ${y2}`,
@@ -109,7 +113,7 @@ export function BreakdownDonut({
   const centerBot = selectedSlice
     ? selectedSubtitle
       ? selectedSubtitle(selectedSlice.slice)
-      : `${fmtPct(selectedSlice.slice.pct)} of portfolio`
+      : `${fmtWeightPct(selectedSlice.slice.pct)} of portfolio`
     : centerSubtitle ?? defaultPositions;
 
   return (
@@ -249,8 +253,8 @@ export function SliceList({
                 style={{ width: `${s.pct * 100}%`, backgroundColor: s.color }}
               />
             </div>
-            <div className="text-[12px] font-semibold tabular-nums text-ink-2 w-12 text-right">
-              {fmtPct(s.pct)}
+            <div className="text-[13px] font-semibold tabular-nums text-ink-2 w-12 text-right">
+              {fmtWeightPct(s.pct)}
             </div>
           </button>
         ))}
@@ -279,11 +283,11 @@ export function SliceDetail({
           className="w-2.5 h-2.5 rounded-sm flex-shrink-0"
           style={{ backgroundColor: slice.color }}
         />
-        <div className="text-[12px] font-semibold uppercase tracking-wide text-ink-muted">
+        <div className="text-[13px] font-semibold uppercase tracking-wide text-ink-muted">
           {slice.key}
         </div>
         <div className="ml-auto text-[11px] text-ink-faint tabular-nums">
-          {fmtUSD(slice.value)} · {fmtPct(slice.pct)}
+          {fmtUSD(slice.value)} · {fmtWeightPct(slice.pct)}
         </div>
       </div>
       <div className="space-y-1">
@@ -293,15 +297,13 @@ export function SliceDetail({
             href={`/stock/${t.ticker}`}
             className="flex items-center gap-3 px-2 py-2 rounded-lg active:bg-pressed transition-colors"
           >
-            <div className="w-8 h-8 rounded-full bg-raised flex items-center justify-center text-[10px] font-bold text-ink-3">
-              {t.ticker}
-            </div>
+            <TickerBadge ticker={t.ticker} />
             <div className="flex-1 min-w-0">
               <div className="text-[13px] font-semibold text-ink-2 truncate">
                 {t.name}
               </div>
               <div className="text-[11px] text-ink-faint tabular-nums">
-                {fmtPct(t.portfolioPct)} of {totalNoun}
+                {fmtWeightPct(t.portfolioPct)} of {totalNoun}
               </div>
             </div>
             <div className="text-right">
@@ -309,7 +311,7 @@ export function SliceDetail({
                 {fmtUSD(t.value)}
               </div>
               <div className="text-[11px] text-ink-faint tabular-nums">
-                {fmtPct(t.pct)} of {sliceNoun}
+                {fmtWeightPct(t.pct)} of {sliceNoun}
               </div>
             </div>
           </Link>

@@ -1,6 +1,7 @@
 "use client";
 
 import clsx from "clsx";
+import { haptic } from "@/lib/haptics";
 import { LayoutGroup, motion } from "framer-motion";
 import type { Range } from "@/lib/types";
 
@@ -29,7 +30,10 @@ export function RangeTabs({
               key={r}
               role="tab"
               aria-selected={active}
-              onClick={() => onChange(r)}
+              onClick={() => {
+                if (!active) haptic("tick");
+                onChange(r);
+              }}
               className={clsx(
                 "press relative px-3 py-1.5 rounded-full text-[13px] font-semibold tracking-wide transition-colors",
                 active ? "text-black" : "text-ink-muted hover:text-ink-2"

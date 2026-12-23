@@ -12,6 +12,7 @@
 // left off.
 
 import { useMemo, useState } from "react";
+import { Sheet } from "./Sheet";
 import type { Fund } from "@/lib/types";
 import { fmtWeightPct } from "@/lib/portfolio";
 
@@ -91,42 +92,14 @@ export function ManageFundsSheet({ open, funds, onClose, onChanged, onEdit }: Pr
     }
   }
 
-  if (!open) return null;
-
   const list = tab === "active" ? active : archived;
   return (
-    // z-[100] sits above the global TabBar (z-50); h-[100dvh] tracks the
-    // iOS keyboard viewport; safe-area paddings keep the status bar off the
-    // title row. Last hand-rolled shell — CreateFundModal / EditThesisModal
-    // moved to <Sheet full>, which owns the same three details for them.
-    <div className="fixed inset-0 z-[100] flex items-stretch sm:items-center justify-center bg-black/60 backdrop-blur-sm">
-      <div
-        className="w-full sm:max-w-md sm:rounded-3xl bg-solid border border-hairline h-[100dvh] sm:h-auto sm:max-h-[90dvh] flex flex-col"
-        style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-      >
-        <header
-          className="flex items-center justify-between px-5 py-4 border-b border-hairline"
-          style={{ paddingTop: "max(var(--safe-top), 1rem)" }}
-        >
-          <div>
-            <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-ink-faint">
-              Manage
-            </div>
-            <h2 className="text-[17px] font-semibold text-ink mt-0.5">Funds</h2>
-          </div>
-          <button
-            className="text-ink-faint hover:text-ink-3 text-[15px] px-2 py-1"
-            onClick={onClose}
-            aria-label="Close"
-          >
-            Close
-          </button>
-        </header>
-        <div className="px-5 pt-3 pb-2 border-b border-hairline flex gap-1">
+    <Sheet open={open} onClose={onClose} eyebrow="Manage" title="Funds" full>
+        <div className="pb-3 flex gap-1">
           <TabBtn label={`Active (${active.length})`} active={tab === "active"} onClick={() => setTab("active")} />
           <TabBtn label={`Archive (${archived.length})`} active={tab === "archive"} onClick={() => setTab("archive")} />
         </div>
-        <div className="flex-1 overflow-y-auto px-5 py-3">
+        <div>
           {error && (
             <div className="mb-3 rounded-lg bg-red-950/40 border border-red-900 text-red-300 text-[13px] px-3 py-2">
               {error}
@@ -151,7 +124,7 @@ export function ManageFundsSheet({ open, funds, onClose, onChanged, onEdit }: Pr
                       style={{ backgroundColor: f.color }}
                     />
                     <div className="flex-1 min-w-0">
-                      <div className="text-[14px] font-semibold text-ink truncate">
+                      <div className="text-[15px] font-semibold text-ink truncate">
                         {f.name}
                       </div>
                       <div className="text-[11px] text-ink-faint truncate">
@@ -169,14 +142,14 @@ export function ManageFundsSheet({ open, funds, onClose, onChanged, onEdit }: Pr
                     {tab === "active" ? (
                       <>
                         <button
-                          className="text-[12px] text-ink-muted px-2 py-1"
+                          className="text-[13px] text-ink-muted px-2 py-1"
                           onClick={() => onEdit(f)}
                           disabled={pending === f.id}
                         >
                           Edit
                         </button>
                         <button
-                          className="text-[12px] text-red-400 px-2 py-1"
+                          className="text-[13px] text-red-400 px-2 py-1"
                           onClick={() => archive(f.id)}
                           disabled={pending === f.id}
                         >
@@ -185,7 +158,7 @@ export function ManageFundsSheet({ open, funds, onClose, onChanged, onEdit }: Pr
                       </>
                     ) : (
                       <button
-                        className="text-[12px] text-emerald-400 px-2 py-1"
+                        className="text-[13px] text-emerald-400 px-2 py-1"
                         onClick={() => restore(f.id)}
                         disabled={pending === f.id}
                       >
@@ -215,8 +188,7 @@ export function ManageFundsSheet({ open, funds, onClose, onChanged, onEdit }: Pr
             </div>
           )}
         </div>
-      </div>
-    </div>
+    </Sheet>
   );
 }
 
@@ -225,7 +197,7 @@ function TabBtn({ label, active, onClick }: { label: string; active: boolean; on
     <button
       onClick={onClick}
       className={
-        "px-3 py-1.5 rounded-full text-[12px] font-medium " +
+        "px-3 py-1.5 rounded-full text-[13px] font-medium " +
         (active
           ? "bg-raised text-ink"
           : "text-ink-faint")

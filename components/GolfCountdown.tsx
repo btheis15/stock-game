@@ -11,15 +11,7 @@
 import { useEffect, useState } from "react";
 import { fmtPct } from "@/lib/portfolio";
 import { USERS } from "@/lib/picks";
-
-const GAME_START_MS = Date.parse("2026-02-05T00:00:00-05:00");
-const DAY_MS = 24 * 60 * 60 * 1000;
-
-// Feb 5 recurs at the same local wall-clock instant every year; -05:00 (EST)
-// is right for Feb regardless of the current year's DST state.
-function feb5(year: number): number {
-  return Date.parse(`${year}-02-05T00:00:00-05:00`);
-}
+import { currentSeason } from "@/lib/season";
 
 export function GolfCountdown({
   brianPct,
@@ -32,19 +24,7 @@ export function GolfCountdown({
   useEffect(() => setNow(Date.now()), []);
   if (now == null) return null;
 
-  const startYear = new Date(GAME_START_MS).getUTCFullYear();
-  let cycleStart = GAME_START_MS;
-  let nextCheckpoint = feb5(startYear + 1);
-  while (nextCheckpoint <= now) {
-    cycleStart = nextCheckpoint;
-    nextCheckpoint = feb5(new Date(nextCheckpoint).getUTCFullYear() + 1);
-  }
-
-  const elapsed = Math.min(
-    1,
-    Math.max(0, (now - cycleStart) / (nextCheckpoint - cycleStart))
-  );
-  const daysLeft = Math.max(0, Math.ceil((nextCheckpoint - now) / DAY_MS));
+  const { start: cycleStart, end: nextCheckpoint, elapsed, daysLeft } = currentSeason(now);
   const checkpointLabel = new Date(nextCheckpoint).toLocaleDateString(undefined, {
     month: "short",
     day: "numeric",
@@ -61,7 +41,7 @@ export function GolfCountdown({
       <div className="flex items-baseline justify-between text-[11px] text-ink-faint">
         <span className="font-bold tracking-[0.12em] uppercase">The golf bet</span>
         <span className="tabular-nums">
-          {daysLeft.toLocaleString()} days to the next reckoning ⛳
+          {daysLeft.toLocaleString()} days to the next reckoning
         </span>
       </div>
       <div className="mt-1.5 h-[3px] rounded-full bg-raised overflow-hidden">
@@ -70,18 +50,18 @@ export function GolfCountdown({
           style={{ width: `${(elapsed * 100).toFixed(2)}%` }}
         />
       </div>
-      <div className="mt-1 flex justify-between text-[10px] text-ink-ghost tabular-nums">
+      <div className="mt-1 flex justify-between text-[11px] text-ink-ghost tabular-nums">
         <span>{new Date(cycleStart).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>
         <span>{checkpointLabel}</span>
       </div>
-      <p className="mt-2 text-[12px] text-ink-faint leading-relaxed">
+      <p className="mt-2 text-[13px] text-ink-faint leading-relaxed">
         Brian vs Kevin, just the two of them: every Feb 5, whoever's behind on
         total return since game start buys the round. It's the running score
         since Feb 5, 2026, not just that year — and it happens again the
         following Feb 5, and the one after that.
       </p>
       {brianPct != null && kevinPct != null && (
-        <div className="mt-1.5 flex items-center gap-3 text-[12px] tabular-nums">
+        <div className="mt-1.5 flex items-center gap-3 text-[13px] tabular-nums">
           <span style={{ color: USERS.brian.color }}>
             Brian {fmtPct(brianPct)}
           </span>

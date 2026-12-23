@@ -7,7 +7,7 @@
 // This is the standard "card that fills part of the screen" presentation: it
 // slides up from the bottom edge with a grab handle and dims the content
 // behind it. On desktop (sm+) it centers as a normal modal card. Dismiss by
-// tapping the backdrop, the Done button, or Escape — the panel slides back
+// swiping it down, tapping the backdrop, the Done button, or Escape — the panel slides back
 // down before unmounting (the "closing-state exit" pattern).
 //
 // Why a primitive: the app had four hand-copied modal shells that popped in
@@ -101,6 +101,65 @@ export function Sheet({
     };
   }, [render, onClose]);
 
+  // Swipe down to close. Native listeners because React's touchmove is passive
+  // and this has to preventDefault, or iOS starts a rubber-band scroll and
+  // takes the gesture. The drag writes --drag-y straight to the element.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!render || !panel) return;
+    let start: { x: number; y: number; t: number } | null = null;
+    let dragging = false;
+    let dy = 0;
+
+    const onStart = (e: TouchEvent) => {
+      start = null;
+      const target = e.target as Element;
+      if (e.touches.length !== 1 || target.closest("svg[role=img], input, textarea, [data-no-drag]"))
+        return;
+      // Anything scrolled down between the finger and the panel keeps the
+      // gesture as a normal scroll.
+      for (let el: Element | null = target; el && el !== panel; el = el.parentElement)
+        if (el.scrollTop > 0) return;
+      start = { x: e.touches[0].clientX, y: e.touches[0].clientY, t: e.timeStamp };
+      dragging = false;
+      dy = 0;
+    };
+    const onMove = (e: TouchEvent) => {
+      if (!start) return;
+      dy = e.touches[0].clientY - start.y;
+      if (!dragging) {
+        // Decide on the first move: iOS won't give the gesture back later.
+        if (dy <= 0 || dy < Math.abs(e.touches[0].clientX - start.x)) {
+          start = null;
+          return;
+        }
+        dragging = true;
+        panel.style.transition = "none";
+      }
+      e.preventDefault();
+      panel.style.setProperty("--drag-y", `${Math.max(0, dy)}px`);
+    };
+    const onEnd = (e: TouchEvent) => {
+      if (!start || !dragging) return;
+      const speed = dy / Math.max(1, e.timeStamp - start.t);
+      start = null;
+      dragging = false;
+      panel.style.transition = "";
+      if (e.type === "touchend" && (dy > 120 || (dy > 24 && speed > 0.5))) onClose();
+      else panel.style.setProperty("--drag-y", "0px");
+    };
+    panel.addEventListener("touchstart", onStart, { passive: true });
+    panel.addEventListener("touchmove", onMove, { passive: false });
+    panel.addEventListener("touchend", onEnd);
+    panel.addEventListener("touchcancel", onEnd);
+    return () => {
+      panel.removeEventListener("touchstart", onStart);
+      panel.removeEventListener("touchmove", onMove);
+      panel.removeEventListener("touchend", onEnd);
+      panel.removeEventListener("touchcancel", onEnd);
+    };
+  }, [render, mounted, onClose]);
+
   // Fires for both the enter and exit animations; only the exit unmounts.
   // Guard on currentTarget so a child's animationend can't trigger it.
   function handleAnimationEnd(e: AnimationEvent<HTMLDivElement>) {
@@ -154,7 +213,7 @@ export function Sheet({
             <header className="flex items-start justify-between px-5 pt-3 pb-4 sm:pt-5 border-b border-hairline">
               <div>
                 {eyebrow && (
-                  <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-ink-faint">
+                  <div className="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-faint">
                     {eyebrow}
                   </div>
                 )}

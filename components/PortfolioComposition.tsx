@@ -8,9 +8,16 @@ import type {
   PortfolioAnalysis,
   PortfolioComposition,
 } from "@/lib/portfolio-composition";
+import { Segmented } from "./Segmented";
 import { BreakdownDonut, SliceList, SliceDetail } from "./BreakdownDonut";
 
 type ViewKey = "sector" | "industry" | "marketcap";
+
+const VIEW_OPTIONS = [
+  { value: "sector", label: "Sector" },
+  { value: "industry", label: "Industry" },
+  { value: "marketcap", label: "Size" },
+] as const;
 
 const VIEW_LABEL: Record<ViewKey, string> = {
   sector: "Sector",
@@ -49,9 +56,17 @@ export function PortfolioComposition({
 
   return (
     <div className="px-4 mt-8">
-      <div className="flex items-center justify-between mb-3">
+      <div className="flex items-center justify-between gap-3 mb-3">
         <h2 className="text-[15px] font-semibold text-ink-3">{title}</h2>
-        <ViewTabs value={view} onChange={(v) => { setView(v); setSelected(null); }} />
+        <Segmented
+          label="Group holdings by"
+          options={VIEW_OPTIONS}
+          value={view}
+          onChange={(v) => {
+            setView(v);
+            setSelected(null);
+          }}
+        />
       </div>
 
       <div className="rounded-2xl bg-card border border-hairline p-4">
@@ -101,36 +116,6 @@ export function PortfolioComposition({
   );
 }
 
-// --- View tabs (pill toggle) ----------------------------------------------
-
-function ViewTabs({
-  value,
-  onChange,
-}: {
-  value: ViewKey;
-  onChange: (v: ViewKey) => void;
-}) {
-  const tabs: ViewKey[] = ["sector", "industry", "marketcap"];
-  return (
-    <div className="inline-flex rounded-full bg-card border border-hairline p-0.5">
-      {tabs.map((t) => (
-        <button
-          key={t}
-          type="button"
-          onClick={() => onChange(t)}
-          className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-colors ${
-            value === t
-              ? "bg-zinc-100 text-zinc-900"
-              : "text-ink-muted hover:text-ink-2"
-          }`}
-        >
-          {VIEW_LABEL[t]}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 // --- About this portfolio (Claude analysis) ------------------------------
 
 function AboutThisPortfolio({
@@ -149,7 +134,7 @@ function AboutThisPortfolio({
     <div className="mt-5">
       <div className="flex items-center justify-between mb-2">
         <h2 className="text-[15px] font-semibold text-ink-3">{title}</h2>
-        <div className="flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-ink-faint">
+        <div className="flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-ink-faint">
           <span style={{ color: accentColor }}>✦</span>
           <span>Claude analysis</span>
         </div>
@@ -167,7 +152,7 @@ function AboutThisPortfolio({
 
         <div className="relative">
           <div
-            className="inline-flex items-center gap-2 px-2 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wide"
+            className="inline-flex items-center gap-2 px-2 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide"
             style={{
               backgroundColor: `${accentColor}1f`,
               color: accentColor,
@@ -176,7 +161,7 @@ function AboutThisPortfolio({
             <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accentColor }} />
             {analysis.styleLabel}
           </div>
-          <p className="mt-3 text-[14px] leading-snug font-semibold text-ink">
+          <p className="mt-3 text-[15px] leading-snug font-semibold text-ink">
             {analysis.headline}
           </p>
         </div>
@@ -191,7 +176,7 @@ function AboutThisPortfolio({
             <button
               type="button"
               onClick={() => setExpanded((v) => !v)}
-              className="text-[12px] text-ink-faint hover:text-ink-3"
+              className="text-[13px] text-ink-faint hover:text-ink-3"
             >
               {expanded ? "Show less" : "Read full analysis"}
             </button>

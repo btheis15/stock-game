@@ -47,7 +47,7 @@ export function WhatsNew() {
         type="button"
         onClick={handleOpen}
         aria-label={hasUnseen ? "What's new — new updates" : "What's new"}
-        className={`press relative -mt-1 -mr-1 inline-flex items-center gap-1.5 rounded-full border pl-2 pr-2.5 py-1 text-[12px] font-semibold transition-colors ${
+        className={`press relative -mt-1 -mr-1 inline-flex items-center gap-1.5 rounded-full border pl-2 pr-2.5 py-1 text-[13px] font-semibold transition-colors ${
           hasUnseen
             ? "text-ink"
             : "border-edge-strong bg-card-60 text-ink-muted hover:text-ink hover:border-edge-ghost active:bg-raised"
@@ -55,7 +55,7 @@ export function WhatsNew() {
         style={
           hasUnseen
             ? {
-                color: "#ffffff",
+                color: "var(--ink)",
                 borderColor: "rgba(0, 200, 5, 0.45)",
                 backgroundColor: "rgba(0, 200, 5, 0.10)",
               }
@@ -88,7 +88,7 @@ export function WhatsNew() {
                 className="w-2 h-2 rounded-full"
                 style={{ backgroundColor: "var(--gain)" }}
               />
-              <h2 className="text-[19px] font-semibold text-ink tracking-tight">
+              <h2 className="text-[22px] font-semibold text-ink tracking-tight">
                 What&apos;s new
               </h2>
             </div>
@@ -160,7 +160,7 @@ function UpdateRow({
         className="w-full text-left px-3.5 py-3.5 flex items-start gap-3"
       >
         <span
-          className="w-10 h-10 rounded-xl flex items-center justify-center text-[20px] leading-none shrink-0 bg-raised-70"
+          className="w-10 h-10 rounded-xl flex items-center justify-center text-[22px] leading-none shrink-0 bg-raised-70"
           aria-hidden
         >
           {entry.icon}
@@ -172,7 +172,7 @@ function UpdateRow({
               {fmtDate(entry.date)}
             </span>
           </div>
-          <div className="mt-1 text-[14px] font-semibold text-ink leading-snug">
+          <div className="mt-1 text-[15px] font-semibold text-ink leading-snug">
             {entry.title}
           </div>
           <p
@@ -212,7 +212,7 @@ function CategoryPill({ category }: { category: ChangelogEntry["category"] }) {
   if (category === "New") {
     return (
       <span
-        className="text-[9px] font-bold uppercase tracking-[0.1em] px-1.5 py-0.5 rounded"
+        className="text-[11px] font-bold uppercase tracking-[0.1em] px-1.5 py-0.5 rounded"
         style={{ color: "var(--gain)", backgroundColor: "rgba(0, 200, 5, 0.12)" }}
       >
         New
@@ -220,7 +220,7 @@ function CategoryPill({ category }: { category: ChangelogEntry["category"] }) {
     );
   }
   return (
-    <span className="text-[9px] font-bold uppercase tracking-[0.1em] px-1.5 py-0.5 rounded bg-raised text-ink-muted">
+    <span className="text-[11px] font-bold uppercase tracking-[0.1em] px-1.5 py-0.5 rounded bg-raised text-ink-muted">
       Improved
     </span>
   );

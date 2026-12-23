@@ -30,10 +30,10 @@ export function OverlayLegend({
                 className="w-2.5 h-2.5 rounded-full shrink-0"
                 style={{ backgroundColor: row.color }}
               />
-              <span className="flex-1 min-w-0 text-[14px] font-medium text-ink-2 truncate">
+              <span className="flex-1 min-w-0 text-[15px] font-medium text-ink-2 truncate">
                 {row.name}
                 {row.isSubject && (
-                  <span className="ml-1.5 text-[10px] font-bold uppercase tracking-wider text-ink-faint">
+                  <span className="ml-1.5 text-[11px] font-bold uppercase tracking-wider text-ink-faint">
                     {subjectLabel}
                   </span>
                 )}

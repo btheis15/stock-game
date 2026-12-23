@@ -7,6 +7,8 @@
 // server. Canvas is sRGB, so colors come from the entities' sRGB hexes
 // (never the P3 strings).
 import { useState } from "react";
+import { ShareIcon } from "./Icons";
+import { CANVAS_FONT, shareCanvas } from "@/lib/share-image";
 import { USERS, type UserId } from "@/lib/picks";
 import { fmtPct, fmtUSD } from "@/lib/portfolio";
 import type { Range } from "@/lib/types";
@@ -39,8 +41,7 @@ function drawCard(entries: ShareEntry[], range: Range): HTMLCanvasElement {
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext("2d")!;
-  const font = (px: number, weight = 600) =>
-    `${weight} ${px}px -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif`;
+  const font = CANVAS_FONT;
 
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, W, H);
@@ -94,7 +95,7 @@ function drawCard(entries: ShareEntry[], range: Range): HTMLCanvasElement {
   // Footer
   ctx.fillStyle = "#52525b";
   ctx.font = font(24, 500);
-  ctx.fillText("Loser pays for golf ⛳ — tracked since Feb 5, 2026", 64, H - 48);
+  ctx.fillText("Loser pays for golf. Tracked since Feb 5, 2026", 64, H - 48);
 
   return canvas;
 }
@@ -115,27 +116,7 @@ export function ShareStandings({
     setBusy(true);
     try {
       const canvas = drawCard(entries, range);
-      const blob = await new Promise<Blob | null>((resolve) =>
-        canvas.toBlob(resolve, "image/png")
-      );
-      if (!blob) return;
-      const file = new File([blob], "stock-game-standings.png", { type: "image/png" });
-      if (typeof navigator.canShare === "function" && navigator.canShare({ files: [file] })) {
-        try {
-          await navigator.share({ files: [file], title: "Stock Game standings" });
-          return;
-        } catch (err) {
-          // AbortError = user dismissed the share sheet; anything else falls
-          // through to the download path.
-          if ((err as DOMException)?.name === "AbortError") return;
-        }
-      }
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "stock-game-standings.png";
-      a.click();
-      URL.revokeObjectURL(url);
+      await shareCanvas(canvas, "stock-game-standings.png", "Stock Game standings");
     } finally {
       setBusy(false);
     }
@@ -143,8 +124,9 @@ export function ShareStandings({
 
   return (
     <button onClick={share} disabled={busy} className={className}>
-      <span className="text-[13px] font-semibold text-ink-2">
-        {busy ? "Rendering…" : "📤 Share standings"}
+      <span className="flex items-center gap-2 text-[13px] font-semibold text-ink-2">
+        <ShareIcon />
+        {busy ? "Rendering…" : "Share standings"}
       </span>
     </button>
   );

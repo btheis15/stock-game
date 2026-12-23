@@ -48,6 +48,12 @@ export interface LegendRow {
   href: string | null;
 }
 
+/** Line-end names have ~40px. "S&P 500" fits as "S&P"; long fund names clip. */
+export function shortLabel(name: string): string {
+  const first = name.split(" ")[0];
+  return first.length > 7 ? `${first.slice(0, 6)}…` : first;
+}
+
 export function useComparisonOverlays(params: {
   subjectId: string;
   subjectName: string;
@@ -128,6 +134,8 @@ export function useComparisonOverlays(params: {
       });
       meta[e.id] = { name: e.name, color: e.color, href: e.href };
     }
+    // Name the lines at their ends once there's more than one to tell apart.
+    if (out.length > 1) for (const s of out) s.label = shortLabel(meta[s.id].name);
     return { chartSeries: out, lineMeta: meta };
   }, [
     subjectId,

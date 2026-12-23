@@ -36,11 +36,13 @@ export function InstallHint() {
 
   return (
     <div
-      className="fixed top-0 left-0 right-0 z-40 bg-card-95 backdrop-blur-md border-b border-hairline"
-      style={{ paddingTop: "var(--safe-top)" }}
+      // Floats just above the tab bar. It used to be pinned to the top, where
+      // it covered every page's title.
+      className="fixed inset-x-3 z-40 max-w-md mx-auto rounded-2xl bg-card-95 backdrop-blur-md border border-hairline shadow-2xl"
+      style={{ bottom: "calc(4rem + env(safe-area-inset-bottom) + 0.5rem)" }}
     >
       <div className="max-w-md mx-auto flex items-center gap-3 px-4 py-2.5">
-        <div className="text-[12px] leading-snug flex-1 text-ink-2">
+        <div className="text-[13px] leading-snug flex-1 text-ink-2">
           <span className="font-semibold text-ink">Add to Home Screen</span>{" "}
           for full-screen mode. Tap{" "}
           <ShareIcon />
