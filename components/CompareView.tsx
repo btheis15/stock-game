@@ -464,13 +464,6 @@ export function CompareView({
     [intradayDate, intraday, analyses]
   );
   const records = useMemo(() => computeRecords(series), [series]);
-  const golfLoser =
-    golfBet.brianPct === golfBet.kevinPct
-      ? null
-      : golfBet.brianPct < golfBet.kevinPct
-        ? USERS.brian.name
-        : USERS.kevin.name;
-
   // Downsampled range curve for a row's sparkline (~30 points). Reads the
   // same per-entity ranged points the chart plots.
   function sparkFor(id: string): number[] {
@@ -535,7 +528,7 @@ export function CompareView({
         )}
       </div>
 
-      <SeasonStrip onTheHook={golfLoser} />
+      <SeasonStrip brianPct={golfBet.brianPct} kevinPct={golfBet.kevinPct} />
 
       {isIntraday && <MarketStateBadge generatedAt={generatedAt} />}
 

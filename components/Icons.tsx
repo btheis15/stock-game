@@ -27,7 +27,6 @@ export const ShareIcon = icon(
   <path d="M12 3v12M8 7l4-4 4 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" />
 );
 export const CrownIcon = icon(<path d="M4 18h16M4 14L3 6l5 4 4-6 4 6 5-4-1 8z" />);
-export const FlagIcon = icon(<path d="M6 21V4M6 4l12 4-12 5" />);
 export const MoreIcon = icon(<path d="M5 12h.01M12 12h.01M19 12h.01" strokeWidth="3" />);
 export const PlusIcon = icon(<path d="M12 5v14M5 12h14" />);
 export const SlidersIcon = icon(<path d="M4 7h16M7 12h10M10 17h4" />);

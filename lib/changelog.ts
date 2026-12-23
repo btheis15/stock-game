@@ -59,7 +59,7 @@ export const CHANGELOG: ChangelogEntry[] = [
     details: [
       "Scroll down the Compare screen to The race so far. First place is on top, and lines cross when someone gets passed. Tap a name to follow one person, or drag across to see the order on any date.",
       "Season records sits just below it. Anyone holding a record also gets a badge on their own page.",
-      "The top of Compare now counts down the days to the golf bet and says who's buying right now.",
+      "The top of Compare now counts down to the end of the year and says who's on track to buy the golf, sometimes less politely than others.",
     ],
   },
   {
