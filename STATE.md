@@ -320,7 +320,7 @@ components/
                       Scrub: floating date tag, everything past the finger dimmed. A second finger
                       measures the change between the two points (`measureFrom`, change pill).
                       Haptic ticks when a scrub crosses the baseline or a lead change.
-                      1D shades pre-market / after-hours (`--chart-session`, from
+                      1D squeezes pre-market / after-hours to ≤7% of the width each and shades them (`--chart-session`, from
                       `regularSessionForDate`) and ticks at round hours.
                       X-axis tick labels render along the bottom strip (PAD_BOTTOM=28 reserves
                       the space). `computeXTicksTime` picks 3–5 evenly distributed positions

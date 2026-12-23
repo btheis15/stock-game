@@ -466,7 +466,9 @@ Detail pages (portfolio/stock/fund) publish the owning entity's accent as
 `--accent` on the page root; the deep-link `holdingFlash` and other
 accent-aware chrome read it (fallback: gain green). The leader row and hero
 gap number on Compare get a subtle same-hue glow via `color-mix`; twilight
-gets a fixed dawn-gradient page wash (dark stays pure #000 — OLED rule).
+is one flat color too: the status-bar strip and tab bar must be solid page
+color (iOS draws its own edge fade over translucent ones), so a page gradient
+shows a seam there.
 FundamentalsPanel's SVG fill constants stay hex on purpose (fill attrs).
 
 **Theme QA override.** `ThemeController` honors `?theme=light|twilight|dark`
@@ -739,7 +741,8 @@ polylines in Splash.tsx to match. Splash CSS is raw colors on purpose
 (always dark, continues the dark launch image) and lives in globals.css
 class rules, outside the check-theme utility guard. On a cold Home Screen
 launch iOS briefly gives the page a viewport ~60pt short of the screen, so
-`.splash::after` bleeds black past the bottom edge and the canvas is forced
+everything except the splash stays `visibility: hidden` until it starts to leave
+(`splashHold`, self-releasing at 9s), `.splash::after` bleeds black past the bottom edge and the canvas is forced
 to #000 while the splash is up. Without that, a light-theme white strip
 (with the tab bar peeking through) flickered at the bottom.
 
@@ -871,8 +874,9 @@ report involves the 1D view, work through all 5:
    than dropping dividends + the child.
 3. **X-axis**: forced to full session bounds via `xDomain` prop —
    `sessionBoundsForDate(intradayDate)` returns `[07:00 ET, 18:00 ET]` as
-   UTC dates (extended session, truly DST-aware). The chart shades everything
-   outside `regularSessionForDate`. The line covers only the elapsed portion.
+   UTC dates (extended session, truly DST-aware). `ScrubChart`'s `sessionAxis` squeezes
+   pre-market and after-hours into at most 7% of the width each (shaded), and
+   gives after-hours nothing until it has bars. The line covers only the elapsed portion.
 4. **Compare-view normalization**: `chartSeries.data` plots
    `(value - baseline) / baseline` so every player's line starts at 0%.
    This is now done for every range, not just 1D. Stats rehydrate the

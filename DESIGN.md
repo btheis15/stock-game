@@ -260,7 +260,7 @@ show this. The pulsing dot is a 1.6s ease-out infinite opacity oscillation.
 └──────────────────────────────┘
 ```
 
-- Fixed bottom, full width, `bg-black/95 backdrop-blur-md border-t`
+- Fixed bottom, full width, solid page color + `border-t` (no blur: iOS draws its own fade over a translucent bar)
 - 2-4 tabs ideal; >4 starts feeling cramped on iPhone widths
 - Active: bright white text + filled icon
 - Inactive: zinc-500 text + outline icon

@@ -98,6 +98,43 @@ const LABEL_BASELINE_OFFSET = 8;
 // don't hug the screen border. Applied only to label positioning — the data
 // line / area / scrub still extend edge-to-edge.
 const LABEL_EDGE_PAD = 12;
+// Most of the 1D width either extended session may take.
+const EXTENDED_SHARE = 0.07;
+
+function regularHours(xDomain: [Date, Date]): [Date, Date] {
+  return regularSessionForDate(xDomain[0].toISOString().slice(0, 10));
+}
+
+/**
+ * The 1D time axis. Regular hours get nearly all the width; pre-market and
+ * after-hours are squeezed into slivers, since little happens in them and at
+ * true scale they filled 40% of the chart. After-hours takes no room until
+ * there are bars for it. Before the bell, pre-market is all there is, so it
+ * gets the whole chart.
+ */
+function sessionAxis(xDomain: [Date, Date], dates: Date[], plotW: number) {
+  const [open, close] = regularHours(xDomain);
+  const first = dates[0] ?? open;
+  const last = dates[dates.length - 1] ?? open;
+  if (dates.length > 0 && last <= open) {
+    return { domain: [xDomain[0], open], range: [0, plotW] };
+  }
+  const trueShare = (ms: number) =>
+    Math.min(EXTENDED_SHARE, ms / (close.getTime() - open.getTime()));
+  const pre = first < open ? plotW * EXTENDED_SHARE : 0;
+  const post = plotW * trueShare(Math.max(0, last.getTime() - close.getTime()));
+  const domain = [open, close];
+  const range = [pre, plotW - post];
+  if (pre > 0) {
+    domain.unshift(xDomain[0]);
+    range.unshift(0);
+  }
+  if (post > 0) {
+    domain.push(last);
+    range.push(plotW);
+  }
+  return { domain, range };
+}
 
 function ScrubChartInner({
   width,
@@ -156,7 +193,8 @@ function ScrubChartInner({
   const timeScale = useMemo(() => {
     if (compactX) return null;
     if (xDomain) {
-      return scaleTime({ domain: xDomain, range: [0, plotW] });
+      const { domain, range } = sessionAxis(xDomain, dates, plotW);
+      return scaleTime({ domain, range });
     }
     if (dates.length === 0) return null;
     return scaleTime({
@@ -404,14 +442,17 @@ function ScrubChartInner({
   //     trading-day boundary. Format = weekday short ("Mon", "Tue").
   //   • time-based: 3–5 evenly distributed time positions. Format adapts
   //     to span (hour/weekday/month/year).
+  const regular = xDomain ? regularHours(xDomain) : null;
   const xTicks = compactX
     ? computeXTicksCompact(dates, xAt)
     : xDomain
-      ? computeXTicksSession(xDomain, timeScale!)
+      ? computeXTicksSession(timeScale!, regular!)
       : computeXTicksTime(timeScale!, plotW, dates);
-  const session = xDomain
-    ? regularSessionForDate(xDomain[0].toISOString().slice(0, 10)).map((d) => timeScale!(d))
-    : null;
+  // Nothing to contrast with before the bell, when pre-market fills the chart.
+  const session =
+    regular && dates[dates.length - 1] > regular[0]
+      ? regular.map((d) => Math.min(plotW, Math.max(0, timeScale!(d))))
+      : null;
 
   return (
     <>
@@ -478,7 +519,7 @@ function ScrubChartInner({
           <rect
             x={session[1]}
             y={PAD_TOP - 8}
-            width={Math.max(0, width - session[1])}
+            width={Math.max(0, plotW - session[1])}
             height={height - PAD_BOTTOM - PAD_TOP + 8}
           />
         </g>
@@ -870,17 +911,19 @@ function computeXTicksTime(
 }
 
 /**
- * 1D ticks: whole hours at 9, 12 and 3 ET (8 / 11 / 2 Central — labels are in
- * the viewer's clock). The session starts at 7 ET, so they're +2, +5 and +8h.
+ * 1D ticks: whole hours at 10, 12 and 2 ET, or 8 and 9 before the bell (labels
+ * are in the viewer's clock).
  */
 function computeXTicksSession(
-  [start]: [Date, Date],
-  timeScale: ReturnType<typeof scaleTime>
+  timeScale: ReturnType<typeof scaleTime>,
+  [open, close]: [Date, Date]
 ): XTick[] {
-  return [2, 5, 8].map((h) => {
-    const d = new Date(start.getTime() + h * 3_600_000);
-    return { x: Number(timeScale(d)), label: formatXTick(d, 0) };
-  });
+  const domain = timeScale.domain() as Date[];
+  const premarket = domain[domain.length - 1] <= open;
+  return (premarket ? [-1.5, -0.5] : [0.5, 2.5, 4.5])
+    .map((h) => new Date(open.getTime() + h * 3_600_000))
+    .filter((d) => d < close)
+    .map((d) => ({ x: Number(timeScale(d)), label: formatXTick(d, 0) }));
 }
 
 /**
