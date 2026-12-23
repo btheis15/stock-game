@@ -78,9 +78,12 @@ Hierarchy:
 | Hero number (price, total) | 34-48px | 600 | Tabular-nums. The thing the user came to see. |
 | Title | 22px | 600 | "{Player}'s portfolio", page titles |
 | Section header | 15px | 600 | "Holdings", "What's driving it" |
-| Body | 14px | 400-500 | Lists, info rows |
-| Tiny / metadata | 11-13px | 400 | Subtle context, dates, sub-info |
-| Labels (uppercase) | 10-11px | 700 | `tracking-[0.12em] uppercase` — small all-caps labels for "TOP PERFORMERS" / "COMPARE" / etc. |
+| Body | 13-15px | 400-500 | Lists, info rows |
+| Tiny / metadata | 11px | 400 | Subtle context, dates, sub-info |
+| Labels (uppercase) | 11px | 700 | `tracking-[0.12em] uppercase` — small all-caps labels for "TOP PERFORMERS" / "COMPARE" / etc. |
+
+**Six sizes only: 11, 13, 15, 17, 22, 34.** Nothing smaller than 11. If a
+label doesn't fit, shorten the words rather than minting a size.
 
 **Use `tabular-nums` everywhere a number is shown.** It's a one-line CSS
 property that aligns digits in a column so prices don't jiggle as they
@@ -88,7 +91,7 @@ update. This is the single highest-leverage typography choice in a numeric
 dashboard.
 
 **Avoid full-uppercase except for tiny tracking-wide labels.** Title-case
-hero text. Sentence-case body. Reserve `text-[10px] uppercase tracking-wider`
+hero text. Sentence-case body. Reserve `text-[11px] uppercase tracking-wider`
 for the tiny metadata-style headers above sections.
 
 ### §2.3. Spacing & layout
@@ -235,7 +238,7 @@ Three flavors:
 | Bordered + dim text | "secondary" / "ranked" status | `2ND`, `3RD`, `4TH` |
 | Icon-led pill (colored dot + label) | live state | `● LIVE`, `● MARKET CLOSED` |
 
-Always tiny (`text-[9-11px]`), uppercase, letter-spacing wide
+Always tiny (`text-[11px]`), uppercase, letter-spacing wide
 (`tracking-wider`), padded `px-1.5 py-0.5`.
 
 ### §4.6. Live state badge
@@ -459,13 +462,19 @@ them missing):
 10. **Skeleton→content fade-up** (`.content-in`) and height-animated
     expand/collapse (`.reveal`, the grid-rows 0fr↔1fr technique).
 
-Numbers DO count up now (`<AnimatedNumber>`, ~450ms ease-out) and ranked
+Digits ROLL to new values (`<AnimatedNumber>`), flashing green or red when
+fresh prices land, chart lines morph between ranges, and ranked
 rows FLIP to new slots (`<AnimatedRow>`), with one absolute rule: while a
 scrub is active, values render RAW and rows snap — nothing eases behind
 the finger.
 
 The one thing that **still doesn't** animate, intentionally: anything
-per-frame in JS on the chart's scrub path.
+per-frame in JS on the chart's scrub path. The range morph is JS, but touching
+the chart ends it on the spot.
+
+**Haptics** (`lib/haptics.ts`): tick for a selection or crossing a landmark,
+medium when pull-to-refresh arms, success for a save or a new leader. Always
+paired with something visible, since many phones won't play them.
 
 The rule is unchanged in spirit: motion must earn its place. If the user
 wouldn't notice it missing, don't add it. Liveness, feedback, and
@@ -520,9 +529,9 @@ animation finishes, the page is back to an untransformed layout.
   (a pinned action bar below the scroll area — Back/Next/Save rows for
   form sheets), `role="dialog"` + `aria-modal`, body-scroll lock while
   open, **Escape-to-close**.
-- **No drag-to-dismiss.** You close via backdrop tap, a Done control, or
-  Escape. (Drag-to-dismiss was intentionally skipped — it's gesture-budget
-  and older-device risk for little gain here.)
+- **Swipe down to close**, plus backdrop tap, Done and Escape. The drag only
+  starts when the sheet's body is scrolled to the top, and a short drag
+  springs back.
 
 `FilterSheet` (`components/FundsFilter.tsx`), `WhatsNew`
 (`components/WhatsNew.tsx`), `CreateFundModal`, and `EditThesisModal`
@@ -549,7 +558,7 @@ So downstream ports don't over-claim:
   `PortfolioComposition` (view cross-fade), and `PortfolioThesis`
   (accordion). Only `WhatsNew` moved off Framer Motion; its expand/collapse
   is now a CSS `grid-template-rows: 0fr → 1fr` transition.
-- **No drag-to-dismiss on sheets** (see §6.1).
+- **No swipe-to-close from the middle of a scrolled sheet** (see §6.1).
 - **No JS-driven per-frame animation for the chart scrub.** The 16ms gesture
   budget and `touch-action: none` on the chart SVG are unchanged (§5.1, §14).
 
@@ -962,10 +971,10 @@ component contracts that travel cleanly:
 | `<MarketStateBadge>` | `{ live: boolean }` | Live / closed pill with optional pulse. |
 | `<TabBar>` | array of `{ href, label, icon, match }` | Bottom nav. Two-to-four tabs. |
 | `<HeaderBack>` | `{ title? }` | Sticky back button. |
-| `<InstallHint>` | none — self-contained | iOS-only top banner, dismissible. |
+| `<InstallHint>` | none — self-contained | iOS-only card above the tab bar, dismissible. |
 | `<PullToRefresh>` | none — self-contained | Mounts globally; handles both gesture and visibility-resume. |
 | `<Footer>` | `{ lastDate, generatedAt }` | Freshness indicator. |
-| `<Sheet>` | `{ open, onClose, title?, header?, footer?, full?, children }` | iOS bottom-sheet (§6.1). Portals to `<body>`; slide-up/down; Escape + backdrop close; no drag-to-dismiss. Use for filters / forms / info / confirms. |
+| `<Sheet>` | `{ open, onClose, title?, header?, footer?, full?, children }` | iOS bottom-sheet (§6.1). Portals to `<body>`; slide-up/down; swipe-down, Escape + backdrop close. Use for filters / forms / info / confirms. |
 
 ---
 

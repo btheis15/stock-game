@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
+import { haptic } from "@/lib/haptics";
 
 const TRIGGER = 70;
 const MAX_PULL = 110;
@@ -86,7 +87,9 @@ export function PullToRefresh() {
         return;
       }
       if (dy > 0 && window.scrollY === 0) {
-        setPull(Math.min(MAX_PULL, dy * RESISTANCE));
+        const next = Math.min(MAX_PULL, dy * RESISTANCE);
+        if (next > TRIGGER && pull <= TRIGGER) haptic("medium");
+        setPull(next);
       } else if (dy < 0) {
         setPull(0);
       }
@@ -173,8 +176,8 @@ export function PullToRefresh() {
       }}
     >
       {/* Keyed by armed state so the bump replays each time the pull
-          crosses the threshold — the "let go now" cue iOS gives with a
-          haptic tick. */}
+          crosses the threshold, alongside the haptic: phones without web
+          haptics still get a "let go now" cue. */}
       <div
         key={ready || refreshing ? "armed" : "idle"}
         className={`w-10 h-10 rounded-full bg-card-95 border border-hairline flex items-center justify-center shadow-2xl backdrop-blur-md${

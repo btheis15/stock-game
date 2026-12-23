@@ -119,7 +119,7 @@ function AboutCard({ fundamentals: f }: { fundamentals: TickerFundamentals }) {
               <button
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
-                className="mt-2 text-[12px] text-ink-faint hover:text-ink-3"
+                className="mt-2 text-[13px] text-ink-faint hover:text-ink-3"
               >
                 {expanded ? "Show less" : "Show more"}
               </button>
@@ -145,7 +145,7 @@ function AboutCard({ fundamentals: f }: { fundamentals: TickerFundamentals }) {
             href={f.website}
             target="_blank"
             rel="noreferrer"
-            className="inline-block text-[12px] text-ink-muted hover:text-ink-2 underline"
+            className="inline-block text-[13px] text-ink-muted hover:text-ink-2 underline"
           >
             {f.website.replace(/^https?:\/\//, "").replace(/\/$/, "")} ↗
           </a>
@@ -173,7 +173,7 @@ function GranularityTabs({
           key={g}
           type="button"
           onClick={() => onChange(g)}
-          className={`px-4 py-1.5 rounded-full text-[12px] font-semibold transition-colors ${
+          className={`px-4 py-1.5 rounded-full text-[13px] font-semibold transition-colors ${
             value === g
               ? "bg-zinc-100 text-zinc-900"
               : "text-ink-muted hover:text-ink-2"
@@ -206,7 +206,7 @@ function FinancialsSection({
       <div className="rounded-2xl bg-card border border-hairline p-4">
         <FinancialsLegend />
         {recent.length === 0 ? (
-          <p className="text-[12px] text-ink-faint mt-4">
+          <p className="text-[13px] text-ink-faint mt-4">
             No {g} data available.
           </p>
         ) : (
@@ -226,7 +226,7 @@ function FinancialsSection({
             <button
               type="button"
               onClick={() => setShowTable((v) => !v)}
-              className="mt-3 text-[12px] text-ink-faint hover:text-ink-3"
+              className="mt-3 text-[13px] text-ink-faint hover:text-ink-3"
             >
               {showTable ? "Hide numbers" : "Show numbers"}
             </button>
@@ -272,7 +272,7 @@ function FinancialsTable({
               {fields.map(([k, v]) => (
                 <div key={k} className="flex items-baseline justify-between">
                   <dt className="text-[11px] text-ink-faint">{k}</dt>
-                  <dd className="text-[12px] tabular-nums text-ink-2">{v}</dd>
+                  <dd className="text-[13px] tabular-nums text-ink-2">{v}</dd>
                 </div>
               ))}
             </dl>
@@ -584,7 +584,7 @@ function EarningsSection({
       <div className="rounded-2xl bg-card border border-hairline p-4">
         <EarningsLegend />
         {recent.length === 0 ? (
-          <p className="text-[12px] text-ink-faint mt-4">
+          <p className="text-[13px] text-ink-faint mt-4">
             No quarterly earnings data available.
           </p>
         ) : (
@@ -599,7 +599,7 @@ function EarningsSection({
             <button
               type="button"
               onClick={() => setShowTable((v) => !v)}
-              className="mt-3 text-[12px] text-ink-faint hover:text-ink-3"
+              className="mt-3 text-[13px] text-ink-faint hover:text-ink-3"
             >
               {showTable ? "Hide numbers" : "Show numbers"}
             </button>
@@ -635,7 +635,7 @@ function EarningsTable({ rows }: { rows: EarningsRow[] }) {
               {fields.map(([k, v]) => (
                 <div key={k} className="flex items-baseline justify-between">
                   <dt className="text-[11px] text-ink-faint">{k}</dt>
-                  <dd className="text-[12px] tabular-nums text-ink-2">{v}</dd>
+                  <dd className="text-[13px] tabular-nums text-ink-2">{v}</dd>
                 </div>
               ))}
             </dl>

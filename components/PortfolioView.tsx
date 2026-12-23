@@ -35,6 +35,11 @@ import {
   type CompEntity,
   type IntradayResult,
 } from "./comparisonOverlays";
+import { TickerBadge } from "./TickerBadge";
+import { PlayerBadges } from "./Records";
+import { ChevronRightIcon, VersusIcon } from "./Icons";
+import { computeRecords } from "@/lib/rank-history";
+import { computeRivalry } from "@/lib/rivalry";
 import { spinoffRowSuffix } from "./SpinoffNote";
 
 export type { CompSeries } from "./comparisonOverlays";
@@ -243,6 +248,30 @@ export function PortfolioView({
       scrub,
     });
 
+  const records = useMemo(
+    () =>
+      computeRecords({
+        [userId]: series,
+        ...Object.fromEntries(players.map((p) => [p.id, p.daily])),
+      }),
+    [userId, series, players]
+  );
+  const rivalry = useMemo(
+    () =>
+      computeRivalry(
+        userId,
+        [
+          { id: userId, value: currentValue },
+          ...players.map((p) => ({
+            id: p.id,
+            value: currentValueOf(p.intraday, p.daily) ?? 0,
+          })),
+        ],
+        holdings
+      ),
+    [userId, currentValue, players, holdings]
+  );
+
   const sorted = useMemo(
     () =>
       [...holdings].sort(
@@ -270,6 +299,7 @@ export function PortfolioView({
     <div className="pb-24" style={{ "--accent": accent } as CSSProperties}>
       <PriceHeader
         dataAt={isIntraday ? undefined : generatedAt}
+        freshKey={generatedAt}
         ticker={user.name.toUpperCase()}
         title={`${user.name}'s portfolio`}
         value={value}
@@ -311,7 +341,29 @@ export function PortfolioView({
         range={range}
       />
 
-      <div className="px-4 mt-3">
+      {rivalry && (
+        <Link
+          href={`/portfolio/${rivalry.rival}`}
+          className="press mx-4 mt-2 flex items-center gap-3 rounded-2xl bg-card border border-hairline px-4 py-3"
+        >
+          <span style={{ color: accentFor(USERS[rivalry.rival], p3) }}>
+            <VersusIcon className="w-5 h-5" />
+          </span>
+          <span className="flex-1 min-w-0">
+            <span className="block text-[15px] font-semibold text-ink tabular-nums">
+              {rivalry.headline}
+            </span>
+            <span className="block text-[13px] text-ink-faint tabular-nums">
+              {rivalry.detail}
+            </span>
+          </span>
+          <ChevronRightIcon className="w-4 h-4 text-ink-faint" />
+        </Link>
+      )}
+
+      <PlayerBadges records={records} userId={userId} />
+
+      <div className="px-4 mt-4">
         <h2 className="text-[15px] font-semibold text-ink-3 mb-2">Holdings</h2>
         {dayRecords && (
           <div className="flex gap-2 mb-2 text-[11px] font-medium tabular-nums">
@@ -360,11 +412,9 @@ export function PortfolioView({
                   prefetch
                   className="press flex items-center gap-3 px-4 py-3 active:bg-pressed"
                 >
-                  <div className="w-9 h-9 rounded-full bg-raised flex items-center justify-center text-[10px] font-bold text-ink-3">
-                    {h.ticker}
-                  </div>
+                  <TickerBadge ticker={h.ticker} />
                   <div className="flex-1 min-w-0">
-                    <div className="text-[14px] font-semibold text-ink truncate">
+                    <div className="text-[15px] font-semibold text-ink truncate">
                       {TICKER_NAMES[h.ticker] ?? h.ticker}
                     </div>
                     <div className="text-[11px] text-ink-faint tabular-nums">
@@ -375,7 +425,7 @@ export function PortfolioView({
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-[14px] font-semibold text-ink tabular-nums">
+                    <div className="text-[15px] font-semibold text-ink tabular-nums">
                       {fmtUSD(h.currentValue)}
                     </div>
                     <div
@@ -387,7 +437,7 @@ export function PortfolioView({
                   </div>
                 </Link>
                 {whyMoved && (
-                  <div className="pr-4 pb-2.5 -mt-1.5 pl-[64px] text-[11px] text-ink-muted truncate">
+                  <div className="pr-4 pb-2.5 -mt-1.5 pl-[68px] text-[11px] text-ink-muted truncate">
                     {whyMoved}
                   </div>
                 )}

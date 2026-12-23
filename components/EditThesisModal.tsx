@@ -22,6 +22,7 @@
 // insets, body-scroll lock, Escape/backdrop dismiss, dialog a11y, slide-up
 // motion — all comes from <Sheet full>.
 
+import { haptic } from "@/lib/haptics";
 import { useEffect, useMemo, useState } from "react";
 import { THESIS_LIMITS, type Thesis } from "@/lib/thesis-types";
 import { Sheet } from "@/components/Sheet";
@@ -131,6 +132,7 @@ export function EditThesisModal({
         const body = (await res.json().catch(() => ({}))) as { error?: string };
         throw new Error(body.error ?? `Save failed (${res.status})`);
       }
+      haptic("success");
       onSaved();
       onClose();
     } catch (e) {
@@ -150,12 +152,12 @@ export function EditThesisModal({
       doneLabel="Close"
       footer={
         <footer className="flex items-center gap-3 px-5 py-4 border-t border-hairline">
-          <div className="text-[12px] text-ink-faint">
+          <div className="text-[13px] text-ink-faint">
             Saves for everyone to see.
           </div>
           <div className="flex-1" />
           <button
-            className="bg-white text-black font-semibold rounded-full px-5 py-2.5 text-[14px] disabled:opacity-40"
+            className="bg-white text-black font-semibold rounded-full px-5 py-2.5 text-[15px] disabled:opacity-40"
             disabled={saving}
             onClick={save}
           >
@@ -190,7 +192,7 @@ export function EditThesisModal({
           <button
             type="button"
             onClick={() => setShowMeta((v) => !v)}
-            className="text-[12px] text-ink-faint hover:text-ink-3"
+            className="text-[13px] text-ink-faint hover:text-ink-3"
           >
             {showMeta ? "Hide" : "Add"} source &amp; disclaimer{" "}
             <span className="text-ink-ghost">(optional)</span>
@@ -226,7 +228,7 @@ export function EditThesisModal({
               {filledCount}/{tickers.length} written
             </span>
           </div>
-          <p className="text-[12px] text-ink-faint leading-snug">
+          <p className="text-[13px] text-ink-faint leading-snug">
             Tap a holding to add a one-line take and the deeper reasoning.
             Every field is optional — write as many or as few as you like.
           </p>
@@ -273,7 +275,7 @@ export function EditThesisModal({
 
 function SectionLabel({ children }: { children: React.ReactNode }) {
   return (
-    <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-ink-faint">
+    <div className="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-faint">
       {children}
     </div>
   );
@@ -298,7 +300,7 @@ function Field({
 }) {
   return (
     <label className="block">
-      <div className="text-[12px] font-medium text-ink-muted mb-1.5">
+      <div className="text-[13px] font-medium text-ink-muted mb-1.5">
         {label}{" "}
         {optional && <span className="text-ink-ghost">(optional)</span>}
       </div>
@@ -308,7 +310,7 @@ function Field({
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[16px] text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost"
+        className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[17px] text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost"
       />
       {hint && <div className="text-[11px] text-ink-faint mt-1.5">{hint}</div>}
     </label>
@@ -334,14 +336,14 @@ function TextArea({
 }) {
   return (
     <label className="block">
-      <div className="text-[12px] font-medium text-ink-muted mb-1.5">{label}</div>
+      <div className="text-[13px] font-medium text-ink-muted mb-1.5">{label}</div>
       <textarea
         rows={rows}
         maxLength={max}
         value={value}
         placeholder={placeholder}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[16px] leading-relaxed text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost resize-y"
+        className="w-full bg-card-solid border border-hairline rounded-xl px-3 py-3 text-[17px] leading-relaxed text-ink placeholder:text-ink-ghost focus:outline-none focus:border-edge-ghost resize-y"
       />
       <div className="flex items-center justify-between mt-1.5">
         {hint ? (
@@ -385,11 +387,11 @@ function PickEditor({
         aria-expanded={open}
         className="w-full flex items-center gap-3 px-3.5 py-3 text-left active:bg-card-40 transition-colors"
       >
-        <div className="w-9 h-9 rounded-full bg-raised flex items-center justify-center text-[10px] font-bold text-ink-3 shrink-0">
+        <div className="w-9 h-9 rounded-full bg-raised flex items-center justify-center text-[11px] font-bold text-ink-3 shrink-0">
           {ticker}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[14px] font-semibold text-ink truncate">{name}</div>
+          <div className="text-[15px] font-semibold text-ink truncate">{name}</div>
           <div className="text-[11px] text-ink-faint truncate">
             {filled
               ? draft.summary.trim() || "Reasoning added"
@@ -438,7 +440,7 @@ function PickEditor({
 function ThesisIntro({ accentColor }: { accentColor: string }) {
   return (
     <div className="rounded-xl bg-card-50 border border-hairline p-4">
-      <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-ink-faint mb-1.5">
+      <div className="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-faint mb-1.5">
         What&rsquo;s a thesis?
       </div>
       <p className="text-[13px] text-ink-3 leading-relaxed">
@@ -447,7 +449,7 @@ function ThesisIntro({ accentColor }: { accentColor: string }) {
         take on each stock. It shows up at the bottom of your portfolio page
         for everyone to read.
       </p>
-      <p className="text-[12px] text-ink-faint leading-relaxed mt-3">
+      <p className="text-[13px] text-ink-faint leading-relaxed mt-3">
         Write a big-picture theme up top, then a quick take on each holding
         below. Everything is optional and you can come back to edit it anytime
         — saving updates the page for everyone.

@@ -48,7 +48,7 @@ export function PortfolioThesis({
         <button
           type="button"
           onClick={() => setEditing(true)}
-          className="inline-flex items-center gap-1.5 rounded-full border border-edge-strong bg-card-60 pl-2 pr-2.5 py-1 text-[12px] font-semibold text-ink-3 hover:text-ink hover:border-edge-ghost active:bg-raised transition-colors"
+          className="inline-flex items-center gap-1.5 rounded-full border border-edge-strong bg-card-60 pl-2 pr-2.5 py-1 text-[13px] font-semibold text-ink-3 hover:text-ink hover:border-edge-ghost active:bg-raised transition-colors"
         >
           <PencilIcon />
           {hasContent ? "Edit" : "Add thesis"}
@@ -110,7 +110,7 @@ function EmptyState({
         style={{ background: `radial-gradient(circle, ${accentColor}1f, transparent 70%)` }}
       />
       <div className="relative">
-        <p className="text-[14px] font-semibold text-ink-2">No thesis yet</p>
+        <p className="text-[15px] font-semibold text-ink-2">No thesis yet</p>
         <p className="text-[13px] leading-relaxed text-ink-muted mt-1.5 max-w-xs mx-auto">
           Share the <span className="text-ink-2">why</span> behind {userName}&rsquo;s
           picks — a big-picture theme plus a quick take on each holding.
@@ -148,7 +148,7 @@ function ThesisIntro({ thesis, accentColor }: { thesis: Thesis; accentColor: str
       <div className="relative">
         {thesis.theme && (
           <div
-            className="inline-flex items-center gap-2 px-2 py-1 rounded-full text-[10px] font-semibold uppercase tracking-wide"
+            className="inline-flex items-center gap-2 px-2 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide"
             style={{ backgroundColor: `${accentColor}1f`, color: accentColor }}
           >
             <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accentColor }} />
@@ -167,7 +167,7 @@ function ThesisIntro({ thesis, accentColor }: { thesis: Thesis; accentColor: str
               <button
                 type="button"
                 onClick={() => setExpanded((v) => !v)}
-                className="text-[12px] text-ink-faint hover:text-ink-3"
+                className="text-[13px] text-ink-faint hover:text-ink-3"
               >
                 {expanded ? "Show less" : "Read full thesis"}
               </button>
@@ -176,7 +176,7 @@ function ThesisIntro({ thesis, accentColor }: { thesis: Thesis; accentColor: str
         )}
 
         {thesis.source && (
-          <div className="mt-3 flex items-center gap-1.5 text-[10px] uppercase tracking-wide text-ink-faint">
+          <div className="mt-3 flex items-center gap-1.5 text-[11px] uppercase tracking-wide text-ink-faint">
             <span style={{ color: accentColor }}>✎</span>
             <span>{thesis.source}</span>
           </div>
@@ -211,13 +211,13 @@ function PickRow({
           hasFull ? "active:bg-pressed" : "cursor-default"
         }`}
       >
-        <div className="w-9 h-9 rounded-full bg-raised flex items-center justify-center text-[10px] font-bold text-ink-3 flex-shrink-0">
+        <div className="w-9 h-9 rounded-full bg-raised flex items-center justify-center text-[11px] font-bold text-ink-3 flex-shrink-0">
           {ticker}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="text-[14px] font-semibold text-ink truncate">{name}</div>
+          <div className="text-[15px] font-semibold text-ink truncate">{name}</div>
           {!open && pick.summary && (
-            <div className="text-[12px] leading-snug text-ink-muted mt-0.5 line-clamp-2">
+            <div className="text-[13px] leading-snug text-ink-muted mt-0.5 line-clamp-2">
               {pick.summary}
             </div>
           )}
@@ -245,14 +245,14 @@ function PickRow({
           >
             <div className="px-4 pb-4 pl-16">
               {pick.summary && (
-                <p className="text-[12px] font-semibold text-ink-3 mb-1.5">
+                <p className="text-[13px] font-semibold text-ink-3 mb-1.5">
                   {pick.summary}
                 </p>
               )}
               <p className="text-[13px] leading-relaxed text-ink-muted">{pick.full}</p>
               <Link
                 href={`/stock/${ticker}`}
-                className="inline-block mt-2.5 text-[12px] font-medium"
+                className="inline-block mt-2.5 text-[13px] font-medium"
                 style={{ color: accentColor }}
               >
                 View {ticker} →

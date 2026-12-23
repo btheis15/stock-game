@@ -55,6 +55,8 @@ interface Props {
   compareTo?: { label: string; pct: number; color: string } | null;
   /** ISO timestamp of the latest price data; enables the "Prices as of" stale note. */
   dataAt?: string;
+  /** Snapshot timestamp; the price flashes when it changes along with this. */
+  freshKey?: string;
 }
 
 export function PriceHeader({
@@ -68,6 +70,7 @@ export function PriceHeader({
   fractionDigits = 2,
   compareTo,
   dataAt,
+  freshKey,
 }: Props) {
   // Client-only (after mount) so SSR markup never disagrees with the clock.
   const [freshness, setFreshness] = useState<string | null>(null);
@@ -97,9 +100,10 @@ export function PriceHeader({
           value={value}
           format={(n) => fmtUSD(n, fractionDigits)}
           animate={scrubDate == null}
+          freshKey={freshKey}
         />
       </div>
-      <div className="flex items-center gap-2 mt-0.5 text-[14px] font-medium" style={{ color }}>
+      <div className="flex items-center gap-2 mt-0.5 text-[15px] font-medium" style={{ color }}>
         <Triangle up={positive} />
         <span>{fmtSignedUSD(delta, fractionDigits)}</span>
         <span className="opacity-90">({fmtPct(pct)})</span>
@@ -111,7 +115,7 @@ export function PriceHeader({
         <div className="mt-0.5 text-[11px] font-medium text-ink-faint">{freshness}</div>
       )}
       {compareTo && (
-        <div className="flex items-center gap-2 mt-1 text-[12px] font-medium text-ink-muted">
+        <div className="flex items-center gap-2 mt-1 text-[13px] font-medium text-ink-muted">
           <div
             className="w-2 h-2 rounded-full shrink-0"
             style={{ backgroundColor: compareTo.color }}

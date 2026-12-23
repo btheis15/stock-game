@@ -17,7 +17,7 @@ export default function NotFound() {
       </p>
       <Link
         href="/"
-        className="press inline-flex items-center mt-6 px-5 py-2.5 rounded-full bg-white text-black text-[14px] font-semibold"
+        className="press inline-flex items-center mt-6 px-5 py-2.5 rounded-full bg-white text-black text-[15px] font-semibold"
       >
         Back to the game
       </Link>

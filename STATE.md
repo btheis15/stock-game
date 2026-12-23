@@ -232,7 +232,10 @@ Functions exported:
 | `buildFundHoldingRows(fund, data)` | Same `HoldingRow` shape for a fund's drill-down (`FundView`); shares from fund weights. Also carries `name` from the snapshot — fund-only tickers (not in `TICKER_NAMES`) rely on the Yahoo name `fetch-prices` now stores in `TickerSeries.name`. |
 | `filterRange(points, range)` | Slice daily points to last N days; for 1D returns full set (caller substitutes intraday). |
 | `rangeBounds(tradingDates, range)` | Start/end date strings of a range. 1D = (last-2 trading day, last trading day). |
-| `sessionBoundsForDate(intradayDateUTC)` | UTC `[start, end]` for the extended US session (7:00 AM – 6:00 PM ET) on that date (DST heuristic). |
+| `sessionBoundsForDate(intradayDateUTC)` | UTC `[start, end]` for the extended US session (7:00 AM – 6:00 PM ET) on that date (true DST via Intl). |
+| `regularSessionForDate(date)` | UTC `[open, close]` of the regular session, 1 PM on early-close days. Drives the chart's session shading. |
+| `latestPrice(series)` | Last intraday bar, else last close. THE current price: hero, holdings, donut, movers and lists all use it, so totals agree. |
+| `fmtPts(n)` / `fmtWeightPct(f)` | "0.17 pts" for gaps between returns / unsigned allocation %. |
 | `isMarketLive(intraday)` | True iff most-recent bar < 30 min old; naturally handles weekends/holidays. |
 | `getMarketSessionState(now?)` | `"premarket" \| "open" \| "afterhours" \| "closed"` (DST-aware via IANA `America/New_York`; **holiday-aware** via `lib/market-calendar.ts` — full-closure holidays report `"closed"` all day, early-close half days use the 1:00 PM ET close). Drives theme + badge. |
 | `isUsMarketOpen(now?)` | Backward-compat wrapper = `getMarketSessionState() === "open"`. |
@@ -294,6 +297,7 @@ app/loading.tsx       Root Suspense fallback (tab-route skeleton). Lets the shel
 components/
   ScrubChart.tsx      Pointer-driven scrub chart. Props:
                         series: ChartSeries[]               (1 for a detail view; several in Compare — players + baseline + fund overlays)
+                          .label?                           (name drawn at the line's end; reserves a 48px gutter)
                         baseline?: number                   (dashed reference line)
                         xDomain?: [Date, Date]              (force full-day axis for 1D)
                         liveEndpoint?: boolean              (pulsing concentric ring on last point)
@@ -310,6 +314,14 @@ components/
                           gets one equal-width slot regardless of timestamp. Used by 1W so
                           overnight + weekend gaps collapse and the line stays continuous,
                           Robinhood-style.
+                      Only ONE area fill: the highest line when normalized (baseline 0), else series[0].
+                      Range switches MORPH the old lines into the new (`useMorph`, rAF on path
+                      strings; pointerdown finishes it instantly, so it never overlaps a scrub).
+                      Scrub: floating date tag, everything past the finger dimmed. A second finger
+                      measures the change between the two points (`measureFrom`, change pill).
+                      Haptic ticks when a scrub crosses the baseline or a lead change.
+                      1D shades pre-market / after-hours (`--chart-session`, from
+                      `regularSessionForDate`) and ticks at round hours.
                       X-axis tick labels render along the bottom strip (PAD_BOTTOM=28 reserves
                       the space). `computeXTicksTime` picks 3–5 evenly distributed positions
                       with span-aware formatting (hour / weekday / month-day / month / month-year).
@@ -342,7 +354,7 @@ components/
                       dark regardless of theme.
   PriceHeader.tsx     Big number + signed delta + % vs baseline; optional ticker label and scrub date. A muted sub-line reads "At close · Tue, Oct 27" whenever the market is closed; optional `dataAt` (ISO) adds "Prices as of 2:15 PM ET" when open and data is >30 min old (client-only, refreshed each minute, hidden while scrubbing). Root carries `data-price-header`, the scroll-timeline anchor for HeaderBack's compact title.
   Footer.tsx          "Data through {date}" + "Snapshot generated {ts}". Pulled from PriceData.
-  InstallHint.tsx     iOS-Safari-only top banner: "Add to Home Screen". localStorage dismiss.
+  InstallHint.tsx     iOS-Safari-only card above the tab bar: "Add to Home Screen". localStorage dismiss.
   Sheet.tsx           Reusable iOS bottom-sheet primitive (the shared replacement for the
                       hand-copied modal shells). Portals to document.body so it's immune to
                       ancestor transforms (matters now that route transitions apply transforms
@@ -352,11 +364,11 @@ components/
                       gives full height (for forms; adds top safe-area padding). Grab handle,
                       optional custom-header slot, optional `footer` slot (pinned action bar
                       below the scroll area — Back/Next/Save rows for form sheets),
-                      role=dialog + aria-modal, body-scroll lock, Escape-to-close. NO
-                      drag-to-dismiss — close via backdrop tap / Done / Escape. Converted so
-                      far: FilterSheet (components/FundsFilter.tsx), WhatsNew, CreateFundModal,
-                      EditThesisModal (the latter two as `full` sheets with `footer`). STILL on
-                      its own hand-rolled shell (not yet migrated): ManageFundsSheet.
+                      role=dialog + aria-modal, body-scroll lock, Escape-to-close. Swipe
+                      down to close (only from a scrolled-to-top body; opt a control out
+                      with `data-no-drag`). Used by every overlay: FilterSheet (components/FundsFilter.tsx), WhatsNew, CreateFundModal,
+                      EditThesisModal (the latter two as `full` sheets with `footer`),
+                      ManageFundsSheet, HeadToHead, ClosingBell, and the fund options menu.
   WhatsNew.tsx        "What's new" pill (top-right of the Compare header — bell icon + label;
                       turns green-tinted with an unread dot when there's an unseen update)
                       + slide-up sheet (now rendered via the shared <Sheet> primitive; no
@@ -435,7 +447,11 @@ components/
                       to (value - baseline) / baseline so every line starts at y=0 and the
                       visual order matches the leaderboard ranking. baseline=0 dashed line
                       gives the 0% reference. Headline: "{leader} leads" or "It's a tie".
-                      Range pct + signed gain-difference gap below. Leaderboard renders as
+                      Gap to 2nd in percentage POINTS (`fmtPts`), never dollars: rank is by
+                      range return, so a dollar gap can come out negative. <SeasonStrip />
+                      (day number, days to the golf bet) sits under it. Add/Manage fund live
+                      in the "•••" menu. Below the leaderboard: <ClosingBell />, then the
+                      InsightsCard rail, <RankChart />, <LeadTape />, <SeasonRecords />. Leaderboard renders as
                       a sports-standings style stack of <UserRow>s (rank + color dot + name
                       + gap + value), scales to N players automatically. InsightsCard renders
                       for every range (1D included). The "Compare" eyebrow row carries a
@@ -463,6 +479,7 @@ components/
                       title="Combined breakdown" / aboutTitle="About the combined
                       portfolio" and the combined fund's slate accent.
   PortfolioView.tsx   Per-user. Defaults to 1D. PriceHeader + ScrubChart + RangeTabs +
+                      rivalry line (`lib/rivalry.ts`) + record badges +
                       DigestPanel (portfolio-rollup digest, between RangeTabs and Holdings)
                       + Holdings list.
                       Holdings rows with a ±2%+ 1D move show a muted one-line "why it moved" (`whyItMoved`: first sentence of the ticker's 1D digest, else its newest top-scored source headline; holding 1D windows often have sources but no prose).
@@ -511,8 +528,8 @@ components/
                       list above handle the live numerical side. Narrative lives in
                       `PER_USER_ANALYSIS` in lib/portfolio-composition.ts (hand-written
                       per UserId, edit there to change wording).
-  StockView.tsx       Per-ticker. PriceHeader + ScrubChart + RangeTabs + DigestPanel + N
-                      Position cards (one per owner) + Dividends list (per-share, market-level).
+  StockView.tsx       Per-ticker. PriceHeader + ScrubChart + RangeTabs + DigestPanel + one
+                      PositionsCard (a row per owner: value + return incl. dividends) + Dividends list (per-share, market-level).
                       DigestPanel sits between RangeTabs and the Position cards and re-renders
                       with the active range — exactly the slot where Robinhood shows news on
                       the stock detail screen. Default range on this view is ALL (the other
@@ -522,8 +539,15 @@ components/
                       In 1W: same weekly hourly + compactX treatment as PortfolioView.
                       Force-scrolls to top on mount (skips on hash) so tapping a holding
                       from a scrolled portfolio view doesn't land mid-page.
-  StocksListView.tsx  All picks sorted by % return. Filter chips: All / Brian / Kevin / Rick / Lee / Gene.
-                      Multi-color owner swatch when a ticker is held by 2+ users.
+  StocksListView.tsx  Search, Today / All time switch (default Today; needs `intradayDate`), sort
+                      (gainers / losers / A to Z), player filter chips. The sparkline covers the same
+                      stretch as the % beside it. <TickerBadge> strip = owner colors.
+  ClosingBell.tsx     Day recap: entry card on Compare + swipeable <Sheet> + share image. `buildRecap`
+                      derives it from intraday + the 1D analysis; "Today so far" until the close.
+  RankChart.tsx       Bump chart of overall places over time (`computeRankSamples`).
+  Records.tsx         <SeasonRecords> (Compare) + <PlayerBadges> (portfolio), from `computeRecords`.
+  SeasonStrip.tsx     Season / day number / days to the golf bet (`lib/season.ts`). Client-only text.
+  Icons.tsx, TickerBadge.tsx, Segmented.tsx   Shared line icons, ticker tile, pill switch.
   DigestPanel.tsx     News-digest card composed on /stock/[ticker], /portfolio/[user], and the
                       Compare home view. Position varies per page (between RangeTabs and Position
                       cards on stock detail; between RangeTabs and Holdings on portfolio; ABOVE
@@ -532,7 +556,7 @@ components/
                       more"; expanded view reveals the full digest, a meta strip (range label ·
                       date range · article count · "Updated HH:MM"), and a Sources section
                       (up to 6 article titles linking to the originals). The
-                      "⬡ Summarized by Apple Intelligence" attribution is inlined on the
+                      "⬡ Apple Intelligence" attribution is inlined on the
                       header row (right side, next to the "DAILY BRIEFING" label) so it's
                       always visible without expanding the card.
                       Signal-quality dot at the left edge: green if avgRelevanceScore ≥ 8,
@@ -573,7 +597,7 @@ components/
                       with Estimate / Actual / Surprise. Inner per-period cards use
                       `bg-zinc-800/40` so the theme-flip from globals.css renders readable
                       contrast in dark / light / twilight modes.
-  InsightsCard.tsx    "What's driving it" — per-user cards showing top-3 / bottom-3 movers in
+  InsightsCard.tsx    "What's driving it" — per-user cards on a swipeable rail, top-3 / bottom-3 movers in
                       the active range. Cards re-sort by leaderboard rank for the active range.
                       Card header (user name + pct + place) links to /portfolio/{owner}.
                       Mover rows: TICKER + per-share price next to small name on the left;
@@ -590,6 +614,7 @@ components/
 - Scrub state lifted to parent via `onScrub` callback (refs avoid the React 19 update-loop bug).
 - `liveEndpoint` draws two concentric circles at the most recent point; ring expands and fades (`livePulseRing` keyframe), fill brightness oscillates (`livePulseFill`).
 - Compare (all ranges): `chartSeries.data` is normalized to fractional pct from the range's baseline so every line starts at 0% and the line order matches the leaderboard. Stats rehydrate the dollar value by indexing back into the raw `ranged[u.id]` points by `scrub.index`. baseline=0 is passed for the dashed reference line on every range.
+- **Dividends count everywhere (2026-12-23).** The live and 1W series for the S&P 500 and funds now include accumulated dividend cash, as their daily series always did. Digest 1W/1M bracket percentages still use daily closes, so they can differ slightly from the rows after hours.
 - `xDomain` overrides Visx auto-domain; for 1D we pass `sessionBoundsForDate(intradayDate)` which returns `[07:00 ET, 18:00 ET]` as UTC dates (extended session, pre-market through after-hours), with a coarse DST heuristic (Mar–Nov = EDT).
 - `compactX` switches to an index-based x-scale (one slot per data point) so the 1W view's overnight + weekend gaps disappear. Pointer-handler branches: in compactX mode the inverted x is rounded to the nearest data slot; in time mode the existing bisector logic runs. Tick computation also branches (`computeXTicksTime` vs `computeXTicksCompact`).
 - X-axis tick labels: `--chart-axis-label` CSS var (rgba(255,255,255,0.4) dark / rgba(24,24,27,0.55) light). First and last labels are clamped inward by `LABEL_EDGE_PAD` (12px) so the text doesn't hug the screen edges. The data line / area / scrub still extend edge-to-edge.
@@ -939,10 +964,10 @@ Doesn't affect the app — IPv4 is fine for everything we touch.
 - **`startClose` is sacred.** Do not recompute on incremental fetches. Share counts depend on it.
 - **Visx peer-dep mismatch.** React 19, but visx peers `^16 || ^17 || ^18`. `.npmrc` has `legacy-peer-deps=true` so Vercel installs cleanly.
 - **`touchAction: none` on the chart SVG.** Required for clean scrub. If you ever change this, vertical scroll-finger-drift will release the gesture mid-swipe. Unchanged by the motion layer — the chart scrub is still pointer-driven with a 16ms-per-frame budget and NO React/JS-driven per-frame animation.
-- **Motion layer is CSS-only, transforms/opacity, and must degrade.** The iOS motion (route transitions in `app/template.tsx`, the `<Sheet>` slide, `.press`) is implemented as CSS keyframes/transitions in `globals.css` (tokens: `--ease-ios`, `--ease-out-ios`, `--dur-press:140ms`, `--dur-fade:220ms`, `--dur-slide:320ms`) — no JS animation library was added for it. A GLOBAL `@media (prefers-reduced-motion: reduce)` guard in `globals.css` neutralizes transitions/animations/smooth-scroll (the repo had NO reduced-motion handling before this); any NEW motion must inherit or restate that degrade. Route keyframes use `animation-fill-mode: backwards` ON PURPOSE so no transform lingers at rest — a lingering transform re-roots the inline position:fixed modal (ManageFundsSheet; the other modals now portal to body via `<Sheet>`). `.press` uses transition longhands (incl. color) so it doesn't clobber Tailwind's `transition-colors`. `.press` tap feedback is wired to TabBar links, HeaderBack, RangeTabs pills, FilterToolbar buttons, and the WhatsNew bell/close.
-- **Don't use modal SHEETS for NAVIGATION.** Drilling into a detail page is a real route change (now animated as a push/pop) — NOT a sheet. Sheets/modals (`<Sheet>` + the remaining hand-rolled ManageFundsSheet shell) are for forms, filters, info, and destructive actions only. Tab navigation is a route change too (now a cross-fade), not a slide-up.
+- **Motion layer is CSS-only, transforms/opacity, and must degrade.** The iOS motion (route transitions in `app/template.tsx`, the `<Sheet>` slide, `.press`) is implemented as CSS keyframes/transitions in `globals.css` (tokens: `--ease-ios`, `--ease-out-ios`, `--dur-press:140ms`, `--dur-fade:220ms`, `--dur-slide:320ms`) — no JS animation library was added for it. A GLOBAL `@media (prefers-reduced-motion: reduce)` guard in `globals.css` neutralizes transitions/animations/smooth-scroll (the repo had NO reduced-motion handling before this); any NEW motion must inherit or restate that degrade. Route keyframes use `animation-fill-mode: backwards` ON PURPOSE so no transform lingers at rest — a lingering transform re-roots any inline position:fixed descendant (modals portal to body via `<Sheet>`). `.press` uses transition longhands (incl. color) so it doesn't clobber Tailwind's `transition-colors`. `.press` tap feedback is wired to TabBar links, HeaderBack, RangeTabs pills, FilterToolbar buttons, and the WhatsNew bell/close.
+- **Don't use modal SHEETS for NAVIGATION.** Drilling into a detail page is a real route change (now animated as a push/pop) — NOT a sheet. Sheets/modals (all on `<Sheet>`) are for forms, filters, info, and destructive actions only. Tab navigation is a route change too (now a cross-fade), not a slide-up.
 - **Motion doctrine (superseded + still-true).** The old "the app is mostly static; only the live pulse / holding flash / pull-to-refresh / scrub crosshair animate; tab nav is a plain route change with no slide; don't animate card mount/unmount" rule is SUPERSEDED for navigation + overlays only: the app now has deliberate, purposeful iOS-style transitions (tab fade, drill push/pop) and animated sheets. Animation is now for liveness, feedback, AND purposeful iOS-style transitions — all done in CSS within the perf budget. Still true: card mount/unmount itself is not animated, and the chart scrub stays JS-per-frame-free.
-- **`<Sheet>` has NO drag-to-dismiss.** Close is backdrop tap / Done / Escape. Shared-element / cross-route morph (View Transitions API) was intentionally SKIPPED for older-device compatibility — do not claim it exists. framer-motion was NOT removed from the app (BreakdownDonut / PortfolioComposition / PortfolioThesis still use it); only WhatsNew moved off it.
+- **`<Sheet>` closes by swipe-down, backdrop tap, Done or Escape.** Shared-element / cross-route morph (View Transitions API) was intentionally SKIPPED for older-device compatibility — do not claim it exists. framer-motion was NOT removed from the app (BreakdownDonut / PortfolioComposition / PortfolioThesis still use it); only WhatsNew moved off it.
 - **Cache headers.** `next.config.ts` sets `no-cache, no-store, max-age=0, must-revalidate` on every user-facing document route + the data JSON snapshots. `no-store` (not just `must-revalidate`) is deliberate: iOS home-screen webclips serve a stale cached HTML snapshot on cold launch without revalidating, which strands shipped CSS/markup fixes on the OLD content-hashed bundle. The header config enumerates only document/data routes, so `/_next/static/*` keeps its `immutable` caching. First upgrade off the old header still needs one manual refresh per device; deploys after that land automatically.
 - **`metadataBase`** in `app/layout.tsx` resolves dynamically from `VERCEL_PROJECT_PRODUCTION_URL` → `VERCEL_URL` → localhost fallback. Don't hardcode the vercel.app domain.
 - **Site URL is `stock-game-gamma.vercel.app`.** Vercel assigned this; we don't control it. README + OG metadata don't depend on it (dynamic).
@@ -1014,20 +1039,27 @@ components/                    Client components (mostly)
   ThemeController.tsx          Toggles dark/light/twilight by market session; ?theme= QA override.
   MotionProvider.tsx           MotionConfig reducedMotion="user" for all framer springs.
   AnimatedList.tsx             AnimatedRow — FLIP re-ranking for leaderboard/holdings/stocks rows.
-  AnimatedNumber.tsx           rAF count-up for hero/leaderboard numbers (raw during scrubs).
+  AnimatedNumber.tsx           Rolling digits for hero/leaderboard numbers (raw during scrubs); flashes green/red when `freshKey` (generatedAt) and the value change together.
   Sparkline.tsx                Dumb SVG polyline for list-row trends.
   GolfCountdown.tsx            Brian-vs-Kevin golf side bet: countdown + progress bar to the
                                NEXT annual Feb 5 reckoning (not a single game-end date), plus
                                each one's live total return since game start.
   LeadTape.tsx                 Who-led-when stripe + reign records (lib/rank-history.ts).
+  ClosingBell / RankChart / Records / SeasonStrip / Icons / TickerBadge / Segmented   See §6.
   Celebration.tsx              ALL-time-lead confetti + banner (sessionStorage one-shot).
   HeadToHead.tsx               Two-player VS sheet (chart, win record, shared holdings).
   ShareStandings.tsx           Canvas leaderboard card → iOS share sheet / PNG download.
-  Sheet.tsx                    Reusable iOS bottom-sheet primitive (portal, CSS slide-up/down, content-height or `full` detent, optional pinned `footer` action bar, no drag-to-dismiss). Used by FilterSheet (FundsFilter.tsx), WhatsNew, CreateFundModal + EditThesisModal (`full` + `footer`); ManageFundsSheet still on its own shell.
+  Sheet.tsx                    Reusable iOS bottom-sheet primitive (portal, CSS slide-up/down, swipe-down to close, content-height or `full` detent, optional pinned `footer` action bar). Used by every overlay.
   WhatsNew.tsx                 Bell + "What's new" recent-updates sheet via <Sheet> (last-30-days changelog; accordion is a CSS grid-rows transition, moved off framer-motion).
   RangeTabs / TabBar / HeaderBack / PriceHeader / Footer / InstallHint / PullToRefresh / MarketStateBadge
 
 lib/                           Pure logic, no React
+  haptics.ts                   haptic("tick" | "medium" | "success"). Best effort: Vibration API, else
+                               the iOS switch-checkbox trick, which iOS may stop honoring. Never the
+                               only cue for anything.
+  season.ts                    currentSeason(): day number + days to the Feb 5 golf-bet checkpoint.
+  rivalry.ts                   computeRivalry(): nearest overall rival + the move that closes the gap.
+  share-image.ts               shareCanvas(): canvas → share sheet, or PNG download.
   picks.ts                     Players, tickers, colors, ticker → owners[] map.
   combined.ts                  Builds the synthetic Combined Players fund from the roster
                                (combinedPlayersFund(): unique tickers weighted times-picked /

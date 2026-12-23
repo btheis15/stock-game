@@ -237,19 +237,21 @@ components receive prepared series and only do range-filtering and scrub.
    passed for every range as the 0% reference.
 8. `xDomain: [Date, Date] | undefined` — for 1D, `sessionBoundsForDate(intradayDate)`
    forces the axis to span the full trading session even when only part is filled.
-9. Render header (`{leader.user.name} leads` or `It's a tie`), gap pct +
-   gap $, optional `<MarketStateBadge>`, `<ScrubChart>`, `<RangeTabs>`,
+9. Render header (`{leader.user.name} leads` or `It's a tie`), gap to 2nd in
+   percentage points (never dollars: rank is by return, so a dollar gap can
+   come out negative), `<SeasonStrip>`, optional `<MarketStateBadge>`, `<ScrubChart>`, `<RangeTabs>`,
    `<DigestPanel>` (game-wide briefing scoped to the active range — the
    narrative cause), sports-standings-style leaderboard (`<UserRow>` stack
    — rank + color dot + name + gap-to-leader + value; auto-scales to N
    players; the consequence of what the digest just described),
-   `<InsightsCard>` (rendered for every range including 1D — `app/page.tsx`
+   `<ClosingBell>`, `<RankChart>`, `<LeadTape>`, `<SeasonRecords>`,
+   `<InsightsCard>` (swipeable rail; rendered for every range including 1D — `app/page.tsx`
    precomputes a 1D analysis too), Game rules.
 
    Render order is cause → consequence: the DigestPanel sits ABOVE the
    leaderboard so reading top-down flows chart → range tabs → "what
    happened" → standings. The leaderboard is the *consequence*; the digest
-   is the *story*. The "⬡ Summarized by Apple Intelligence" attribution
+   is the *story*. The "⬡ Apple Intelligence" attribution
    is rendered inline on the digest header (right side of the
    "DAILY BRIEFING" label row), not as a footer block — visible without
    expanding the card.
@@ -293,11 +295,9 @@ components receive prepared series and only do range-filtering and scrub.
    build an `intraday` block via `intradayTickerSeries(series, intradayDate)`.
 3. `live = isMarketLive(series.intraday)` directly on the raw bars.
 4. Chart series, baseline, xDomain logic mirrors PortfolioView.
-5. Below chart: ONE `<PositionCard>` per owner. NVDA and TSLA show two
-   cards each (Kevin's + Rick's); AAPL also shows two (Brian's + Lee's).
-   Each card has its own shares / cost basis / dividends-received /
-   current value / total return. Same numbers when they have the same
-   allocation, different numbers if not.
+5. Below chart: one `<PositionsCard>` with a row per owner (value and total
+   return incl. dividends first, shares and cost under the name) and the
+   shared buy price at the bottom.
 6. Below positions: `<DividendsList>` if `series.dividends?.length > 0`.
    Per-share amounts only — converting to per-position cash is each
    PositionCard's job.
@@ -307,9 +307,8 @@ components receive prepared series and only do range-filtering and scrub.
 **Server**: load PriceData, pass `series: TickerSeries[]` (in `ALL_TICKERS`
 order) to `<StocksListView>`.
 
-**Client**: filter chips (All / Brian / Kevin / Rick / Lee / Gene), sorted by
-total %-return-since-Feb-5 desc. Multi-color owner swatch when 2+ players
-own a ticker. Each row links to `/stock/{ticker}`.
+**Client**: search, Today / All time switch, sort (gainers / losers / A to Z)
+and player filter chips. `<TickerBadge>` carries the owner colors. Each row links to `/stock/{ticker}`.
 
 ### §5.5. Tee Times (`/tee-times`)
 
@@ -556,6 +555,13 @@ modifying it.
 7. If scrubbing, vertical line + filled circle + glow circle at the
    scrubbed point on each line.
 
+**Added 2026-12-23:** `ChartSeries.label` names lines at their ends; one shared
+area fill (the leader's); range switches morph (`useMorph`, ended instantly on
+pointerdown); a floating date tag and dimming past the finger; a second finger
+measures the change between two points; haptic ticks on landmark crossings.
+Memoize the `series` prop WITHOUT scrub in its deps, or the geometry is rebuilt
+on every finger move.
+
 **Critical behavior:**
 - `style={{ touchAction: "none" }}` — without this, vertical-finger-drift
   during a horizontal scrub causes iOS Safari to steal the gesture for
@@ -633,10 +639,9 @@ compared against the detail-route regex `/^\/(stock|portfolio|fund)\//`:
 
 All three are CSS keyframes (`pageFade` / `pagePush` / `pagePop`) with
 **`animation-fill-mode: backwards`**, so NO transform lingers at rest.
-That's deliberate and load-bearing: ManageFundsSheet still renders a
-`position: fixed` modal inline (the other modals now portal to `<body>`
-via `<Sheet>`), and a lingering transform on the wrapper would re-root
-that fixed descendant and misplace it. Don't switch this to a framer-motion `x`/`y` wrapper for
+That's deliberate and load-bearing: any `position: fixed` element rendered inline (modals portal to `<body>` via
+`<Sheet>`, but nothing else has to) would be re-rooted and misplaced by a
+lingering transform on the wrapper. Don't switch this to a framer-motion `x`/`y` wrapper for
 the same reason. **Shared-element / cross-route morph (View Transitions
 API) was intentionally skipped** for older-device compatibility — don't
 claim it exists. (Note: iOS Safari has supported same-document View Transitions since 18.0; the app still deliberately doesn't use them.)
@@ -678,13 +683,15 @@ Behavior:
 - Grab handle, `role="dialog"` + `aria-modal`, body-scroll lock,
   Escape-to-close, safe-area bottom padding. On desktop (sm+) it centers
   as a normal modal card.
-- **No drag-to-dismiss** — close via backdrop tap / Done / Escape only.
-  Don't claim a drag gesture exists.
+- **Swipe down to close** (native touch listeners set `--drag-y`; only from a
+  scrolled-to-top body), plus backdrop tap / Done / Escape. Put
+  `data-no-drag` on anything inside that owns its own vertical gesture.
 
 Already converted to `<Sheet>`: **FilterSheet** (`components/FundsFilter.tsx`),
 **WhatsNew** (`components/WhatsNew.tsx`), **CreateFundModal** and
 **EditThesisModal** (both `full` sheets using the `footer` action-bar slot).
-Still on its own hand-rolled shell: **ManageFundsSheet**.
+ManageFundsSheet, HeadToHead, ClosingBell and the fund options menu use it too;
+no hand-rolled shells remain.
 
 ### Content entrances (added 2026-07-21)
 
@@ -760,8 +767,8 @@ JS springs now cover what CSS can't, all under `<MotionProvider>`
   sort/rank change. CompareView passes `animate={scrub == null}` — rows
   must SNAP while a scrub drives live re-ranking (the §6 16ms budget
   covers everything the scrub updates, not just the chart).
-- **`<AnimatedNumber>`** — rAF count-up (~450ms, cubic ease-out,
-  tabular-nums) on the Compare hero gap, leaderboard values, and the
+- **`<AnimatedNumber>`** — rolling digits, plus a green/red flash when
+  `freshKey` (pass `generatedAt`) and the value change together, on the Compare hero gap, leaderboard values, and the
   PriceHeader hero $. HARD RULE: pass `animate={false}` whenever a scrub
   is active so values render raw, never eased.
 - **RangeTabs** — the active pill is a `layoutId="range-pill"` shared
@@ -863,8 +870,9 @@ report involves the 1D view, work through all 5:
    its bars from the same helper, so the 1D hero value matches 1M/…/ALL rather
    than dropping dividends + the child.
 3. **X-axis**: forced to full session bounds via `xDomain` prop —
-   `sessionBoundsForDate(intradayDate)` returns `[09:30 ET, 16:00 ET]` as
-   UTC dates. The line covers only the elapsed portion.
+   `sessionBoundsForDate(intradayDate)` returns `[07:00 ET, 18:00 ET]` as
+   UTC dates (extended session, truly DST-aware). The chart shades everything
+   outside `regularSessionForDate`. The line covers only the elapsed portion.
 4. **Compare-view normalization**: `chartSeries.data` plots
    `(value - baseline) / baseline` so every player's line starts at 0%.
    This is now done for every range, not just 1D. Stats rehydrate the
@@ -882,9 +890,8 @@ report involves the 1D view, work through all 5:
   daily ranges.
 - Don't enable `liveEndpoint` outside 1D — the "last point" of an ALL
   range chart is just yesterday's close, no pulse needed.
-- Beware of timezones in `sessionBoundsForDate`. Heuristic: month 2-10
-  → EDT (UTC-4), else EST (UTC-5). Wrong on the 4 DST transition days
-  per year; harmless for axis rendering.
+- `sessionBoundsForDate` resolves the ET offset via Intl. Don't go back to a
+  month heuristic: it was an hour off for most of November.
 
 ---
 
@@ -1966,7 +1973,7 @@ This repo has no automated unit tests. Manual verification:
    - **Motion (§6.5):** tab ↔ tab cross-fades; drilling into a
      stock/portfolio/fund slides in from the right (push) and Back
      slides in from the left (pop). No transform lingers at rest —
-     confirm the inline fixed modal (ManageFundsSheet) is still anchored
+     confirm fixed elements (tab bar, install card) are still anchored
      after a transition. Open a `<Sheet>` (FilterSheet / WhatsNew /
      CreateFundModal / EditThesisModal): it slides up, dismisses on
      backdrop tap / Done / Escape by sliding back down. Tappable controls shrink slightly on press.
@@ -1999,6 +2006,11 @@ npm run refresh   # alias for cron-update.sh; safe to run any time
   conventions: `"use client"` only where needed, inline Tailwind, dark
   theme by default, formatters in `lib/portfolio.ts`, components
   colocated by feature. New code should look like the surrounding code.
+- **One current price.** Anything showing "now" goes through `latestPrice()`
+  or the `*PortfolioSeries` helpers. Reading `closes.at(-1)` directly is what
+  made the hero, donut and movers disagree.
+- **Six text sizes: 11, 13, 15, 17, 22, 34.** Line icons come from
+  `components/Icons.tsx`, not emoji. Selections call `haptic("tick")`.
 - **No new dependencies without a reason.** Adding npm packages for
   one-liners is discouraged — there's a working stack and a
   `--legacy-peer-deps` install constraint to live within.

@@ -14,6 +14,7 @@ import { accentFor, useP3 } from "@/lib/color";
 import { fmtPct } from "@/lib/portfolio";
 import type { PortfolioPoint, Range, RangeAnalysis } from "@/lib/types";
 import clsx from "clsx";
+import { haptic } from "@/lib/haptics";
 
 const H2H_RANGES: Range[] = ["1D", "1W", "1M", "3M", "1YR", "ALL"];
 
@@ -40,14 +41,15 @@ export function HeadToHead({
   // chart uses so the visual order matches the standings.
   const chartSeries: ChartSeries[] = useMemo(() => {
     return [
-      { id: aId, color: aColor, user: a },
-      { id: bId, color: bColor, user: b },
-    ].map(({ id, color }) => {
+      { id: aId, color: aColor, label: a.name },
+      { id: bId, color: bColor, label: b.name },
+    ].map(({ id, color, label }) => {
       const pts = series[id] ?? [];
       const base = pts[0]?.value ?? 0;
       return {
         id,
         color,
+        label,
         data: pts.map((pt) => ({
           date: pt.date,
           value: base === 0 ? 0 : (pt.value - base) / base,
@@ -92,14 +94,14 @@ export function HeadToHead({
       </div>
 
       <div className="mt-4 rounded-2xl bg-card border border-hairline overflow-hidden">
-        <div className="px-4 py-2.5 text-[12px] font-semibold text-ink-2 border-b border-hairline">
+        <div className="px-4 py-2.5 text-[13px] font-semibold text-ink-2 border-b border-hairline">
           {record.aWins === record.bWins
             ? `Dead even — ${record.aWins} ranges each`
             : `${record.aWins > record.bWins ? a.name : b.name} leads ${Math.max(record.aWins, record.bWins)} of ${H2H_RANGES.length} ranges`}
         </div>
         <div className="divide-y divide-hairline">
           {record.rows.map((r) => (
-            <div key={r.range} className="flex items-center px-4 py-2 text-[12px] tabular-nums">
+            <div key={r.range} className="flex items-center px-4 py-2 text-[13px] tabular-nums">
               <span className="w-10 text-ink-faint font-semibold">{r.range}</span>
               <span
                 className={clsx("flex-1 text-right font-medium")}
@@ -119,12 +121,12 @@ export function HeadToHead({
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 text-[12px]">
+      <div className="mt-3 grid grid-cols-2 gap-2 text-[13px]">
         {[{ u: a, c: aColor }, { u: b, c: bColor }].map(({ u, c }) => {
           const best = bestPick(u.id);
           return (
             <div key={u.id} className="rounded-2xl bg-card border border-hairline px-3 py-2.5">
-              <div className="text-[10px] font-bold tracking-[0.12em] uppercase text-ink-faint">
+              <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink-faint">
                 {u.name}'s best pick
               </div>
               {best ? (
@@ -143,7 +145,7 @@ export function HeadToHead({
       </div>
 
       {shared.length > 0 && (
-        <div className="mt-3 mb-2 text-[12px] text-ink-faint">
+        <div className="mt-3 mb-2 text-[13px] text-ink-faint">
           Shared holdings:{" "}
           <span className="text-ink-2 font-medium">{shared.join(", ")}</span>
         </div>
@@ -171,9 +173,12 @@ function PickerRow({
           <button
             key={u.id}
             disabled={disabled}
-            onClick={() => onPick(u.id)}
+            onClick={() => {
+              if (!active) haptic("tick");
+              onPick(u.id);
+            }}
             className={clsx(
-              "press px-2.5 py-1 rounded-full text-[12px] font-semibold border shrink-0 transition-colors",
+              "press px-2.5 py-1 rounded-full text-[13px] font-semibold border shrink-0 transition-colors",
               active ? "text-black" : "text-ink-muted border-hairline",
               disabled && "opacity-35"
             )}

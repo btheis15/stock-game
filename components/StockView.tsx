@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, type CSSProperties } from "react";
+import Link from "next/link";
 import { ScrubChart, type ScrubState } from "./ScrubChart";
 import { RangeTabs } from "./RangeTabs";
 import { PriceHeader } from "./PriceHeader";
@@ -11,7 +12,7 @@ import {
   fmtDateShort,
   currentValueOf,
   fmtPct,
-  fmtShares,
+  fmtSignedUSD,
   fmtTimeOfDay,
   fmtUSD,
   intradayTickerSeries,
@@ -103,6 +104,7 @@ export function StockView({ series, intradayDate, generatedAt, fundamentals, own
     <div className="pb-24" style={{ "--accent": accentColor } as CSSProperties}>
       <PriceHeader
         dataAt={isIntraday ? undefined : generatedAt}
+        freshKey={generatedAt}
         ticker={series.ticker}
         title={series.name}
         value={price}
@@ -134,22 +136,17 @@ export function StockView({ series, intradayDate, generatedAt, fundamentals, own
       <SpinoffBanner ticker={series.ticker} />
 
       {owners.length === 0 ? (
-        <div className="px-4 mt-3 text-[12px] text-ink-faint">
+        <div className="px-4 mt-3 text-[13px] text-ink-faint">
           Not held by any player.
         </div>
       ) : (
-        <div className="px-4 mt-3 space-y-3">
-          {owners.map((ownerId) => (
-            <PositionCard
-              key={ownerId}
-              ownerId={ownerId}
-              series={series}
-              currentPrice={price}
-              lastDate={lastDate}
-              sharesOverride={ownerShares?.[ownerId]}
-            />
-          ))}
-        </div>
+        <PositionsCard
+          owners={owners}
+          series={series}
+          currentPrice={price}
+          lastDate={lastDate}
+          ownerShares={ownerShares}
+        />
       )}
 
       <FundamentalsPanel
@@ -169,7 +166,7 @@ export function StockView({ series, intradayDate, generatedAt, fundamentals, own
                 className="flex items-center justify-between px-4 py-3"
               >
                 <span className="text-[13px] text-ink-muted">{fmtDateShort(d.date)}</span>
-                <span className="text-[14px] tabular-nums text-ink">
+                <span className="text-[15px] tabular-nums text-ink">
                   {fmtUSD(d.amount, 4)} per share
                 </span>
               </div>
@@ -181,86 +178,72 @@ export function StockView({ series, intradayDate, generatedAt, fundamentals, own
   );
 }
 
-function PositionCard({
-  ownerId,
+/** Every holder of this stock in one card: what it's worth and what it has
+ *  returned come first, then the price they all got in at. */
+function PositionsCard({
+  owners,
   series,
   currentPrice,
   lastDate,
-  sharesOverride,
+  ownerShares,
 }: {
-  ownerId: UserId;
+  owners: UserId[];
   series: TickerSeries;
   currentPrice: number;
   lastDate: string;
-  sharesOverride?: number;
+  ownerShares?: Record<UserId, number>;
 }) {
-  const owner = USERS[ownerId];
   const p3 = useP3();
-  const ownerAccent = accentFor(owner, p3);
-  const shares = sharesOverride ?? sharesFor(ownerId, series);
-  const divCash = dividendsReceived(series, shares, lastDate);
-  const positionValue = shares * currentPrice + divCash;
-  const costBasis = shares * series.startClose;
-  const pl = positionValue - costBasis;
-  const plPct = costBasis === 0 ? 0 : pl / costBasis;
-
+  const paysDividends = (series.dividends?.length ?? 0) > 0;
   return (
-    <div className="rounded-2xl bg-card border border-hairline overflow-hidden">
-      <div className="flex items-center gap-2 px-4 py-3 border-b border-hairline">
-        <span
-          className="w-2.5 h-2.5 rounded-full"
-          style={{ backgroundColor: ownerAccent }}
-        />
-        <span className="text-[13px] font-semibold text-ink">
-          {owner.name}'s position
-        </span>
-      </div>
-      <div className="divide-y divide-hairline">
-        <Row label="Shares" value={fmtShares(shares)} />
-        <Row label="Cost basis" value={fmtUSD(costBasis)} />
-        <Row label="Bought at" value={fmtUSD(series.startClose, 2)} />
-        <Row label="Last close" value={fmtUSD(series.closes[series.closes.length - 1].close, 2)} />
-        {divCash > 0 && (
-          <Row
-            label="Dividends received"
-            valueNode={
-              <span className="text-ink tabular-nums font-semibold">
-                {fmtUSD(divCash)}
+    <div className="px-4 mt-4">
+      <h2 className="text-[15px] font-semibold text-ink-3 mb-2">
+        {owners.length > 1 ? "Positions" : "Position"}
+      </h2>
+      <div className="rounded-2xl bg-card border border-hairline divide-y divide-hairline overflow-hidden">
+        {owners.map((id) => {
+          const shares = ownerShares?.[id] ?? sharesFor(id, series);
+          const cost = shares * series.startClose;
+          const value =
+            shares * currentPrice + dividendsReceived(series, shares, lastDate);
+          const ret = cost === 0 ? 0 : (value - cost) / cost;
+          return (
+            <Link
+              key={id}
+              href={`/portfolio/${id}`}
+              className="press flex items-center gap-3 px-4 py-3 active:bg-pressed"
+            >
+              <span
+                className="w-2.5 h-2.5 rounded-full shrink-0"
+                style={{ backgroundColor: accentFor(USERS[id], p3) }}
+              />
+              <span className="flex-1 min-w-0">
+                <span className="block text-[15px] font-semibold text-ink">
+                  {USERS[id].name}
+                </span>
+                <span className="block text-[13px] text-ink-faint tabular-nums">
+                  {shares.toFixed(2)} shares, {fmtUSD(cost, 0)} in
+                </span>
               </span>
-            }
-          />
-        )}
-        <Row label="Current value" value={fmtUSD(positionValue)} bold />
-        <Row
-          label="Total return"
-          valueNode={
-            <span style={{ color: pl >= 0 ? "var(--gain)" : "var(--loss)" }} className="font-semibold tabular-nums">
-              {fmtPct(plPct)}
-            </span>
-          }
-        />
+              <span className="text-right">
+                <span className="block text-[17px] font-semibold text-ink tabular-nums">
+                  {fmtUSD(value)}
+                </span>
+                <span
+                  className="block text-[13px] font-medium tabular-nums"
+                  style={{ color: ret >= 0 ? "var(--gain)" : "var(--loss)" }}
+                >
+                  {fmtPct(ret)} ({fmtSignedUSD(value - cost, 0)})
+                </span>
+              </span>
+            </Link>
+          );
+        })}
+        <div className="px-4 py-3 text-[13px] text-ink-faint tabular-nums">
+          Bought at {fmtUSD(series.startClose, 2)} on {fmtDateShort(series.closes[0].date)}
+          {paysDividends && ". Value and return include dividends"}
+        </div>
       </div>
-    </div>
-  );
-}
-
-function Row({
-  label,
-  value,
-  valueNode,
-  bold,
-}: {
-  label: string;
-  value?: string;
-  valueNode?: React.ReactNode;
-  bold?: boolean;
-}) {
-  return (
-    <div className="flex items-center justify-between px-4 py-3">
-      <span className="text-[13px] text-ink-muted">{label}</span>
-      <span className={`text-[14px] tabular-nums text-ink ${bold ? "font-semibold" : ""}`}>
-        {valueNode ?? value}
-      </span>
     </div>
   );
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import clsx from "clsx";
+import { haptic } from "@/lib/haptics";
 
 interface Tab {
   href: string;
@@ -80,6 +81,7 @@ export function TabBar() {
               prefetch
               aria-current={active ? "page" : undefined}
               onClick={(e) => {
+                haptic("tick");
                 // iOS convention: tapping the tab you're already on scrolls
                 // it back to the top. (Tapping it from a drill-in under that
                 // tab still navigates — that's the "pop to root" half.)
@@ -98,10 +100,10 @@ export function TabBar() {
               <span key={active ? "on" : "off"} className={clsx(active && "tab-icon-pop")}>
                 {t.icon}
               </span>
-              <span className="text-[10px] font-medium tracking-wide">{t.label}</span>
+              <span className="text-[11px] font-medium tracking-wide">{t.label}</span>
               <span
                 aria-hidden
-                className="absolute bottom-0.5 w-1 h-1 rounded-full bg-gain transition-opacity"
+                className="absolute -bottom-1.5 w-1 h-1 rounded-full bg-gain transition-opacity"
                 style={{ opacity: active ? 1 : 0, transitionDuration: "var(--dur-fade)" }}
               />
             </Link>

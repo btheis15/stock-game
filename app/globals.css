@@ -66,6 +66,9 @@
   --chart-baseline: rgba(255, 255, 255, 0.12);
   --chart-scrub-line: rgba(255, 255, 255, 0.35);
   --chart-axis-label: rgba(255, 255, 255, 0.4);
+  --chart-session: rgba(255, 255, 255, 0.045);
+  /* "Pre-market" / "After hours" label */
+  --session-extended: #a5b4fc;
   /* iOS-style motion tokens — shared by every CSS animation (route
      transitions, the bottom sheet, press feedback) so curves and durations
      stay consistent. */
@@ -197,7 +200,7 @@ h2, h3 { text-wrap: balance; }
 }
 
 @keyframes sheetOut {
-  from { transform: translateY(0); opacity: 1; }
+  from { transform: translateY(var(--drag-y, 0px)); opacity: 1; }
   to { transform: translateY(100%); opacity: 0.6; }
 }
 
@@ -220,6 +223,11 @@ h2, h3 { text-wrap: balance; }
 }
 
 .sheet-panel {
+  /* Swipe-to-dismiss offset (Sheet.tsx). The exit starts from it, so letting
+     go mid-drag continues the motion instead of jumping back first. */
+  transform: translateY(var(--drag-y, 0px));
+  transition: transform var(--dur-fade) var(--ease-ios);
+  --chart-dim: var(--surface-solid);
   animation: sheetIn var(--dur-slide) var(--ease-ios) backwards;
 }
 
@@ -251,6 +259,49 @@ h2, h3 { text-wrap: balance; }
 .chart-area-in {
   animation: chartAreaIn var(--dur-fade) var(--ease-out-ios) 120ms backwards;
 }
+
+/* Rolling digits — AnimatedNumber.tsx. The new character stays in flow (so
+   width and copy/paste are right); the old one is a pseudo-element sliding
+   away on top. clip-path, not overflow: overflow would move the baseline. */
+.digit-roll {
+  position: relative;
+  display: inline-block;
+  clip-path: inset(0 -1px);
+  --roll: 100%;
+}
+.digit-roll.is-down { --roll: -100%; }
+.digit-in {
+  display: inline-block;
+  animation: digitIn 420ms var(--ease-ios) backwards;
+}
+.digit-out {
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  animation: digitOut 420ms var(--ease-ios) forwards;
+}
+.digit-out::before { content: attr(data-char); }
+@keyframes digitIn {
+  from { transform: translateY(var(--roll)); opacity: 0; }
+}
+@keyframes digitOut {
+  to { transform: translateY(calc(var(--roll) * -1)); opacity: 0; }
+}
+.value-flash-up { animation: valueFlashUp 700ms var(--ease-out-ios); }
+.value-flash-down { animation: valueFlashDown 700ms var(--ease-out-ios); }
+@keyframes valueFlashUp { 0%, 35% { color: var(--gain); } }
+@keyframes valueFlashDown { 0%, 35% { color: var(--loss); } }
+
+/* Horizontal card rails (What's driving it, Closing bell). */
+.snap-rail {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.snap-rail::-webkit-scrollbar { display: none; }
+.snap-rail > * { scroll-snap-align: center; flex-shrink: 0; }
 
 /* Staggered list entrance — children rise in with a small per-row delay.
    Mount-only by design: a re-sort reorders mounted children without
@@ -572,6 +623,8 @@ button {
   --chart-baseline: rgba(24, 24, 27, 0.18);
   --chart-scrub-line: rgba(24, 24, 27, 0.45);
   --chart-axis-label: rgba(24, 24, 27, 0.55);
+  --chart-session: rgba(24, 24, 27, 0.045);
+  --session-extended: #4f46e5;
   color-scheme: light;
 
   /* Semantic tokens — values carried over from the retired per-utility overrides. */
@@ -622,6 +675,8 @@ button {
   --chart-baseline: rgba(199, 210, 254, 0.18);
   --chart-scrub-line: rgba(199, 210, 254, 0.5);
   --chart-axis-label: rgba(199, 210, 254, 0.55);
+  --chart-session: rgba(199, 210, 254, 0.06);
+  --session-extended: #a5b4fc;
   color-scheme: dark;
 
   /* Semantic tokens — values carried over from the retired per-utility overrides. */

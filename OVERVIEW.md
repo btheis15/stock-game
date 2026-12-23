@@ -28,8 +28,9 @@ Four things, on a phone screen:
    Brian green, Kevin blue, Rick orange, Lee purple, Gene pink, plus a grey
    S&P 500 baseline and any opt-in funds (incl. the yellow Legacy Auto
    comparison basket). Drag your finger across the chart
-   and the header above updates with the gap (in dollars and percent) at
-   that exact moment. Below the chart is a sports-standings leaderboard
+   and the header above updates with the gap (in percentage points) at
+   that exact moment. Put a second finger down to measure the change between two
+   moments. A thin strip under the headline counts the days to the golf bet. Below the chart is a sports-standings leaderboard
    showing 1st through last place with each portfolio's current value. A small ▲2 or ▼1 beside a place shows how many spots that player gained or lost since the previous market close. Below that, a **game-wide
    AI briefing** scoped to the active range — three sentences explaining
    *why* the standings look the way they do, citing actual percentages
@@ -49,6 +50,12 @@ Four things, on a phone screen:
    the sheet. The list is curated by hand in `lib/changelog.ts` — only
    genuinely notable, user-facing changes show up, so the feed never floods
    with the every-15-minute data refreshes happening behind the scenes.
+
+   Under the leaderboard, **Closing bell** (called "Today so far" while the market
+   is open) opens a swipeable recap of the day: winner, best pick, worst pick, and
+   overall standings, with a picture to share. Further down, **The race so far**
+   draws everyone's place over time, and **Season records** lists the longest
+   reign, best day and biggest comeback.
 
    Scroll to the bottom of the Compare tab and there's a **Combined
    breakdown** — the same Sector / Industry / Market-cap donut each individual
@@ -72,7 +79,9 @@ Four things, on a phone screen:
    lets you overlay any of the other players, the S&P 500, or any fund (incl.
    Legacy Auto) right on top, with a little legend showing each line's return
    for the range. Each overlay is scaled to start where this player started,
-   so the lines fan out by relative performance. Below the chart, a
+   so the lines fan out by relative performance. Under the chart, one line says
+   how far this player is from their closest rival and what would close the gap,
+   with badges for any season records they hold. Below that, a
    **portfolio briefing**
    summarizing what's happening across that player's holdings for the active
    range — three sentences referencing their actual tickers, with the same
@@ -92,6 +101,9 @@ Four things, on a phone screen:
    side; this card is the editorial layer that stays the same as prices
    move around.
 
+   The **Stocks** tab lists every stock with search, a Today / All time switch,
+   and sorting by top gainers, top losers or A to Z.
+
 3. **Per-stock detail.** Tap any holding row, or any individual stock inside
    a "What's driving it" card, and you see that stock's price chart plus —
    directly below the range tabs — a Robinhood-style **news digest** scoped
@@ -100,12 +112,12 @@ Four things, on a phone screen:
    important storyline" for 1Y, "the defining arc of the company since 2/5"
    for ALL), with a "Show more" tap target that reveals the full prose,
    the underlying article sources (linked to the originals), and the article
-   count. A tiny "⬡ Summarized by Apple Intelligence" credit sits inline on
+   count. A tiny "⬡ Apple Intelligence" credit sits inline on
    the same row as the "DAILY BRIEFING" label (right-aligned), so the
    attribution is always visible without expanding the card. The dot at the
    left of the card is a signal-quality indicator — green when the
    underlying articles average a high relevance score, yellow when
-   middling. Below the digest are "Position" cards for each player who
+   middling. Below the digest, a "Positions" card has a row for each player who
    owns the stock (Kevin and Rick both own NVDA, for example, so NVDA's
    page shows both their positions). Below that, an **About** card with the
    company's description + key statistics (market cap, P/E, EPS, sector,
@@ -142,7 +154,7 @@ that re-scope the data. The Compare and per-player views open on **1D** by
 default.
 
 The **1D view** is special: the x-axis spans the full trading day
-(9:30 AM – 4:00 PM ET), the line shows what's happened so far, and the
+(7 AM to 6 PM ET, with pre-market and after-hours shaded), the line shows what's happened so far, and the
 most-recent point pulses gently while the market is live. A "● Market open"
 or "● Market closed" badge sits just above the chart in 1D so you know
 which state you're in, with a "Last updated" timestamp next to it. When the market is closed, the badge also says when it next opens, like "Opens in 14h 20m" or "Opens Mon 9:30 AM ET".
@@ -170,7 +182,7 @@ detail page (a player, a stock, a fund) slides in from the right like a
 native push, and backing out slides in from the left like a pop — so the
 app reads as a stack of screens, not a series of hard cuts. Sheets (the
 "What's new" feed, the fund filter) slide up from the bottom and back down
-to dismiss, the way an iOS sheet does. It's all deliberate and purposeful —
+to dismiss, or you can swipe them away. It's all deliberate and purposeful —
 navigation is still a real route change underneath, not a fake overlay —
 and all of it is plain CSS, kept light so it stays smooth on older phones.
 If your phone has **Reduce Motion** turned on, the app honors it and the

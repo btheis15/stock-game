@@ -11,6 +11,7 @@ import Link from "next/link";
 import { ScrubChart, type ScrubState } from "./ScrubChart";
 import { RangeTabs } from "./RangeTabs";
 import { AnimatedRow } from "./AnimatedList";
+import { TickerBadge } from "./TickerBadge";
 import { PriceHeader } from "./PriceHeader";
 import { MarketStateBadge } from "./MarketStateBadge";
 import { DigestPanel } from "./DigestPanel";
@@ -32,6 +33,7 @@ import {
   fmtSignedUSD,
   fmtTimeOfDay,
   fmtUSD,
+  fmtWeightPct,
   sessionBoundsForDate,
 } from "@/lib/portfolio";
 import type { HoldingRow, PortfolioPoint, Range } from "@/lib/types";
@@ -216,6 +218,7 @@ export function FundView({
     <div className="pb-24" style={{ "--accent": color } as CSSProperties}>
       <PriceHeader
         dataAt={isIntraday ? undefined : generatedAt}
+        freshKey={generatedAt}
         ticker={creator ? `FUND · BY ${creator.toUpperCase()}` : "COMPARISON FUND"}
         title={name}
         value={value}
@@ -283,20 +286,18 @@ export function FundView({
                   prefetch
                   className="press flex items-center gap-3 px-4 py-3 active:bg-pressed"
                 >
-                  <div className="w-9 h-9 rounded-full bg-raised flex items-center justify-center text-[10px] font-bold text-ink-3">
-                    {h.ticker}
-                  </div>
+                  <TickerBadge ticker={h.ticker} />
                   <div className="flex-1 min-w-0">
-                    <div className="text-[14px] font-semibold text-ink truncate">
+                    <div className="text-[15px] font-semibold text-ink truncate">
                       {h.name}
                     </div>
                     <div className="text-[11px] text-ink-faint tabular-nums">
-                      {fmtPct(weightPct)} • {fmtShares(h.shares)} shares •{" "}
+                      {fmtWeightPct(weightPct)} • {fmtShares(h.shares)} shares •{" "}
                       {fmtUSD(h.currentClose, 2)}
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="text-[14px] font-semibold text-ink tabular-nums">
+                    <div className="text-[15px] font-semibold text-ink tabular-nums">
                       {fmtUSD(h.currentValue)}
                     </div>
                     <div

@@ -14,7 +14,9 @@
 // (opens ManageFundsSheet).
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Sheet } from "@/components/Sheet";
+import { Sheet } from "./Sheet";
+import { MoreIcon, PlusIcon, SlidersIcon } from "./Icons";
+import { haptic } from "@/lib/haptics";
 
 const DEFAULT_STORAGE_KEY = "stockgame.compare.filter";
 
@@ -79,7 +81,8 @@ export function useFundsFilter(storageKey: string = DEFAULT_STORAGE_KEY): {
   return { state, isOn, setOn };
 }
 
-/** The compact pill row that sits above the chart. Filter / Add Fund / Manage. */
+/** The compact row above the chart: the filter pill, plus a "more" menu for
+ *  fund actions on Compare. */
 export function FilterToolbar({
   chips,
   isOn,
@@ -98,66 +101,57 @@ export function FilterToolbar({
   /** Verb in the pill, e.g. "Show" (Compare) or "Compare" (portfolio). */
   label?: string;
 }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
   const visibleCount = chips.filter((c) => isOn(c.id, c.defaultOn)).length;
   return (
     <div className="px-4 mb-2 flex items-center gap-2">
       <button
         onClick={onOpenFilter}
-        className="press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[12px] font-medium bg-raised border border-edge-strong text-ink-2 active:bg-strong transition-colors"
+        className="press inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[13px] font-medium bg-raised border border-edge-strong text-ink-2 active:bg-strong transition-colors"
         aria-label="Open filter"
       >
-        <FilterIcon />
+        <SlidersIcon className="w-3.5 h-3.5" />
         <span>
           {label} {visibleCount} of {chips.length}
         </span>
       </button>
       <div className="flex-1" />
-      {onCreate && (
+      {onCreate && onManage && (
         <button
-          onClick={onCreate}
-          className="press inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-[12px] font-semibold bg-white text-black"
-          aria-label="Add a fund to the game"
+          onClick={() => setMenuOpen(true)}
+          className="press w-9 h-9 -mr-1 rounded-full inline-flex items-center justify-center text-ink-muted active:bg-raised"
+          aria-label="Fund options"
         >
-          <PlusIcon />
-          Add Fund
+          <MoreIcon className="w-5 h-5" />
         </button>
       )}
-      {onManage && (
-        <button
-          onClick={onManage}
-          className="press inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full text-[12px] text-ink-muted"
-          aria-label="Manage funds"
-        >
-          Manage
-        </button>
+      {onCreate && onManage && (
+        <Sheet open={menuOpen} onClose={closeMenu} title="Funds">
+          <div className="rounded-2xl bg-card-50 border border-hairline divide-y divide-hairline overflow-hidden mb-3">
+            {[
+              { name: "Add a fund", hint: "Build your own mix and race it", run: onCreate, Icon: PlusIcon },
+              { name: "Manage funds", hint: "Edit, archive or restore", run: onManage, Icon: SlidersIcon },
+            ].map(({ name, hint, run, Icon }) => (
+              <button
+                key={name}
+                onClick={() => {
+                  setMenuOpen(false);
+                  run();
+                }}
+                className="press w-full flex items-center gap-3 px-4 py-3 text-left active:bg-pressed"
+              >
+                <Icon className="w-5 h-5 text-ink-muted" />
+                <span>
+                  <span className="block text-[15px] font-medium text-ink">{name}</span>
+                  <span className="block text-[13px] text-ink-faint">{hint}</span>
+                </span>
+              </button>
+            ))}
+          </div>
+        </Sheet>
       )}
     </div>
-  );
-}
-
-function FilterIcon() {
-  return (
-    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M4 5h16M7 12h10M10 19h4"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden>
-      <path
-        d="M12 5v14M5 12h14"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }
 
@@ -194,7 +188,7 @@ export function FilterSheet({
         if (!list || list.length === 0) return null;
         return (
           <div key={group} className="mb-5">
-            <div className="text-[10px] font-bold tracking-[0.16em] uppercase text-ink-faint mb-2">
+            <div className="text-[11px] font-bold tracking-[0.16em] uppercase text-ink-faint mb-2">
               {group}
             </div>
             <ul className="rounded-xl bg-card-50 border border-hairline divide-y divide-hairline">
@@ -203,7 +197,10 @@ export function FilterSheet({
                 return (
                   <li key={c.id}>
                     <button
-                      onClick={() => setOn(c.id, !on)}
+                      onClick={() => {
+                        haptic("tick");
+                        setOn(c.id, !on);
+                      }}
                       className="w-full flex items-center gap-3 px-3 py-3 active:bg-card-40 transition-colors"
                       aria-pressed={on}
                     >
@@ -225,7 +222,7 @@ export function FilterSheet({
       })}
       {grouped.Funds.length === 0 && (
         <div className="text-[11px] text-ink-faint leading-snug -mt-3">
-          No funds yet — tap <span className="text-ink-3">Add Fund</span> above to create one.
+          No funds yet. Add one from the menu above the Compare chart.
         </div>
       )}
     </Sheet>

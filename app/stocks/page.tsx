@@ -26,5 +26,10 @@ export default async function Page() {
     .map((t) => data.tickers[t])
     .filter((s) => s != null)
     .map((s) => spinoffDisplaySeries(s!, data));
-  return <StocksListView series={series} />;
+  return (
+    <StocksListView
+      series={series}
+      intradayDate={data.intradayDate ?? data.tradingDates[data.tradingDates.length - 1]}
+    />
+  );
 }

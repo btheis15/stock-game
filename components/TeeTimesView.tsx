@@ -86,7 +86,7 @@ export function TeeTimesView() {
       </div>
 
       <div className="px-4 mt-3">
-        <div className="text-[10px] font-bold tracking-[0.12em] uppercase text-ink-faint mb-2">
+        <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink-faint mb-2">
           Quick book
         </div>
         <div className="rounded-2xl bg-card border border-hairline divide-y divide-hairline overflow-hidden">
@@ -106,7 +106,7 @@ export function TeeTimesView() {
 
         <a
           href={`tel:${INSHALLA_PHONE_TEL}`}
-          className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-card border border-hairline text-ink font-semibold text-[14px] py-3 active:bg-raised transition-colors"
+          className="mt-2 flex items-center justify-center gap-2 rounded-2xl bg-card border border-hairline text-ink font-semibold text-[15px] py-3 active:bg-raised transition-colors"
         >
           <PhoneIcon />
           <span>Call pro shop</span>
@@ -117,7 +117,7 @@ export function TeeTimesView() {
       </div>
 
       <div className="px-4 mt-6">
-        <div className="text-[10px] font-bold tracking-[0.12em] uppercase text-ink-faint mb-2">
+        <div className="text-[11px] font-bold tracking-[0.12em] uppercase text-ink-faint mb-2">
           Daily Deals
         </div>
         {/*
@@ -139,7 +139,7 @@ export function TeeTimesView() {
           <div className="flex-1 min-w-0">
             <div className="flex items-center gap-2">
               <span className="text-[15px] font-semibold text-ink">View Daily Deals</span>
-              <span className="text-[9px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-gain text-black">
+              <span className="text-[11px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-gain text-black">
                 Save
               </span>
             </div>
@@ -147,7 +147,7 @@ export function TeeTimesView() {
               Discounted Inshalla tee times via Sagacity Golf
             </div>
           </div>
-          <div className="text-ink-faint text-[18px] leading-none ml-3">↗</div>
+          <div className="text-ink-faint text-[17px] leading-none ml-3">↗</div>
         </a>
       </div>
 
@@ -187,7 +187,7 @@ function DayLink({ date, label }: { date: Date; label: string }) {
         <div className="text-[15px] font-semibold text-ink">{label}</div>
         <div className="text-[11px] text-ink-faint">{fullDate}</div>
       </div>
-      <div className="text-ink-faint text-[18px] leading-none ml-3">↗</div>
+      <div className="text-ink-faint text-[17px] leading-none ml-3">↗</div>
     </a>
   );
 }
