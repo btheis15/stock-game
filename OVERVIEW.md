@@ -30,7 +30,7 @@ Four things, on a phone screen:
    comparison basket). Drag your finger across the chart
    and the header above updates with the gap (in percentage points) at
    that exact moment. Put a second finger down to measure the change between two
-   moments. A thin strip under the headline says when this year of the game ends and who's buying the golf, with a joke every other day that fits how the bet is going ("Year 1 ends in 44 days. Kevin wants Pebble Beach."). Below the chart is a sports-standings leaderboard
+   moments. A thin strip under the headline says when this year of the game ends and who's buying the golf, with a new joke every day that fits how the bet is going ("Year 1 ends in 44 days. Kevin wants Pebble Beach."). Below the chart is a sports-standings leaderboard
    showing 1st through last place with each portfolio's current value. A small ▲2 or ▼1 beside a place shows how many spots that player gained or lost since the previous market close. Below that, a **game-wide
    AI briefing** scoped to the active range — three sentences explaining
    *why* the standings look the way they do, citing actual percentages
