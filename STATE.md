@@ -447,7 +447,8 @@ components/
                       to (value - baseline) / baseline so every line starts at y=0 and the
                       visual order matches the leaderboard ranking. baseline=0 dashed line
                       gives the 0% reference. Headline: "{leader} leads" or "It's a tie".
-                      Gap to 2nd in percentage POINTS (`fmtPts`), never dollars: rank is by
+                      Hero number is the leader's range return in %. Under it, the
+                      gap to 2nd in percentage POINTS (`fmtPts`), never dollars: rank is by
                       range return, so a dollar gap can come out negative. <SeasonStrip />
                       (year-end countdown + golf-bet line) sits under it. Add/Manage fund live
                       in the "•••" menu. Below the leaderboard: <ClosingBell />, then the
