@@ -514,10 +514,14 @@ export function CompareView({
                 textShadow: `0 0 22px color-mix(in srgb, ${leader.color} 35%, transparent)`,
               }}
             >
-              <AnimatedNumber value={gapPct} format={fmtPts} animate={scrub == null} freshKey={generatedAt} />
+              <AnimatedNumber value={leader.pct} format={fmtPct} animate={scrub == null} freshKey={generatedAt} />
             </div>
             <div className="text-[15px] font-medium text-ink-muted mt-0.5">
-              {stats.length > 1 ? `ahead of ${second.name}` : "Only one line showing"}
+              {stats.length < 2
+                ? "Only one line showing"
+                : gapPct === 0
+                ? `Even with ${second.name}`
+                : `${fmtPts(gapPct)} ahead of ${second.name}`}
               {scrubLabel && <span className="text-ink-faint"> • {scrubLabel}</span>}
             </div>
           </>

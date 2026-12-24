@@ -237,8 +237,9 @@ components receive prepared series and only do range-filtering and scrub.
    passed for every range as the 0% reference.
 8. `xDomain: [Date, Date] | undefined` — for 1D, `sessionBoundsForDate(intradayDate)`
    forces the axis to span the full trading session even when only part is filled.
-9. Render header (`{leader.user.name} leads` or `It's a tie`), gap to 2nd in
-   percentage points (never dollars: rank is by return, so a dollar gap can
+9. Render header (`{leader.user.name} leads` or `It's a tie`), the leader's range
+   return in % as the hero number, the gap to 2nd in percentage points on the
+   small line under it (never dollars: rank is by return, so a dollar gap can
    come out negative), `<SeasonStrip>`, optional `<MarketStateBadge>`, `<ScrubChart>`, `<RangeTabs>`,
    `<DigestPanel>` (game-wide briefing scoped to the active range — the
    narrative cause), sports-standings-style leaderboard (`<UserRow>` stack
